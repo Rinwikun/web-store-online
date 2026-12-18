@@ -167,6 +167,11 @@ export function createSupabaseModel({ name, collection, defaults = () => ({}), h
             return Number(data || 0);
         }
         static async exists(filter = {}) { const row = await Model.findOne(filter).select('_id').lean(); return row ? { _id: row._id } : null; }
+        static async distinct(field, filter = {}) {
+            const documents = await Model.find(filter).lean();
+            const values = documents.map((document) => document[field]).filter((value) => value !== undefined && value !== null);
+            return [...new Set(values)];
+        }
         static async create(input) { const document = new Model(input); return document.save(); }
         static async insertMany(inputs = []) { const result = []; for (const input of inputs) result.push(await Model.create(input)); return result; }
         static async findByIdAndUpdate(id, update, options = {}) { return Model.findOneAndUpdate({ _id: String(id) }, update, options); }

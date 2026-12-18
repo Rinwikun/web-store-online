@@ -26,7 +26,7 @@ const fail = (res, message, status = 400) =>
 
 export async function get(req, res, next) {
     try {
-        const settings = await ShopSettings.getSingleton().lean();
+        const settings = await ShopSettings.getSingleton();
         return ok(res, settings);
     } catch (err) {
         next(err);
