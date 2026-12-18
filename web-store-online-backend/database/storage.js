@@ -10,11 +10,11 @@ export async function ensureStorageBuckets() {
     throwSupabaseError(error, 'List Supabase Storage buckets');
     const buckets = new Map((data || []).map((bucket) => [bucket.name, bucket]));
     if (!buckets.has(PRODUCT_BUCKET)) {
-        const result = await supabase.storage.createBucket(PRODUCT_BUCKET, { public: true, fileSizeLimit: '100MiB' });
+        const result = await supabase.storage.createBucket(PRODUCT_BUCKET, { public: true, fileSizeLimit: '100MB' });
         throwSupabaseError(result.error, 'Create product media bucket');
     }
     if (!buckets.has(PROOF_BUCKET)) {
-        const result = await supabase.storage.createBucket(PROOF_BUCKET, { public: false, fileSizeLimit: '5MiB' });
+        const result = await supabase.storage.createBucket(PROOF_BUCKET, { public: false, fileSizeLimit: '5MB' });
         throwSupabaseError(result.error, 'Create order proof bucket');
     }
 }
