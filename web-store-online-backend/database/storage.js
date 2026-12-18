@@ -9,12 +9,14 @@ export async function ensureStorageBuckets() {
     const { data, error } = await supabase.storage.listBuckets();
     throwSupabaseError(error, 'List Supabase Storage buckets');
     const buckets = new Map((data || []).map((bucket) => [bucket.name, bucket]));
+    // Batas bucket tidak boleh melebihi batas file proyek, jadi kedua bucket
+    // mewarisi batas yang diatur di Supabase Storage Settings.
     if (!buckets.has(PRODUCT_BUCKET)) {
-        const result = await supabase.storage.createBucket(PRODUCT_BUCKET, { public: true, fileSizeLimit: '100MB' });
+        const result = await supabase.storage.createBucket(PRODUCT_BUCKET, { public: true });
         throwSupabaseError(result.error, 'Create product media bucket');
     }
     if (!buckets.has(PROOF_BUCKET)) {
-        const result = await supabase.storage.createBucket(PROOF_BUCKET, { public: false, fileSizeLimit: '5MB' });
+        const result = await supabase.storage.createBucket(PROOF_BUCKET, { public: false });
         throwSupabaseError(result.error, 'Create order proof bucket');
     }
 }
