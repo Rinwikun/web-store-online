@@ -6,6 +6,10 @@ export default async function handler(request, response) {
         return app(request, response);
     } catch (error) {
         console.error('[API] Request initialization failed:', error.message);
-        return response.status(503).json({ success: false, message: 'API database is not ready.' });
+        return response.status(503).json({
+            success: false,
+            message: 'API database is not ready.',
+            reason: error.message,
+        });
     }
 }
