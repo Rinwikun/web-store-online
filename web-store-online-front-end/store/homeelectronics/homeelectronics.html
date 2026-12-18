@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='2' y='2' width='60' height='60' rx='14' fill='%2337602c'/><path d='M18 40 L22 24 L42 24 L46 40 Z' fill='none' stroke='white' stroke-width='3' stroke-linejoin='round'/><circle cx='26' cy='48' r='4' fill='white'/><circle cx='42' cy='48' r='4' fill='white'/><path d='M22 28 L42 28' stroke='%23c0f0ad' stroke-width='3' stroke-linecap='round'/></svg>">
+    <title>Elektronik Rumah - WEB STORE ONLINE</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Work+Sans:wght@300;400;500;600&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    
+    <!-- Configuration -->
+    <script src="../constants/store-config.js"></script>
+    <script src="../constants/path.js"></script>
+    <!--Language-->
+    <script src="../constants/id.js"></script>
+    <script src="../constants/en.js"></script>
+    <script src="../constants/string-loader.js"></script>
+    <!--Sistem Navigasi Otomatis (Modular)-->
+    <script src="../constants/layout-loader.js"></script>
+    <script src="../constants/page-content.js"></script>
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary": "#5d5f5b",
+                        "inverse-on-surface": "#f3f0eb",
+                        "secondary-container": "#e0e0db",
+                        "background": "#fcf9f4",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#31302d",
+                        "surface-container": "#f0ede9",
+                        "tertiary": "#744e26",
+                        "surface": "#fcf9f4",
+                        "primary": "#37602c",
+                        "outline-variant": "#c2c9bb",
+                        "on-tertiary-fixed": "#2c1600",
+                        "on-secondary-fixed": "#1a1c19",
+                        "tertiary-container": "#90663b",
+                        "surface-variant": "#e5e2dd",
+                        "on-primary-fixed": "#022100",
+                        "primary-fixed-dim": "#a4d393",
+                        "tertiary-fixed": "#ffdcbd",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#c0f0ad",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed-variant": "#28501e",
+                        "on-background": "#1c1c19",
+                        "surface-container-high": "#eae8e3",
+                        "on-secondary-container": "#62635f",
+                        "surface-dim": "#dcdad5",
+                        "on-tertiary-container": "#fff0e5",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-primary": "#a4d393",
+                        "secondary-fixed": "#e3e3de",
+                        "on-surface-variant": "#42493e",
+                        "on-surface": "#1c1c19",
+                        "tertiary-fixed-dim": "#f0bd8b",
+                        "surface-container-highest": "#e5e2dd",
+                        "surface-bright": "#fcf9f4",
+                        "on-primary-container": "#d3ffc1",
+                        "surface-tint": "#3f6833",
+                        "primary-container": "#4f7942",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#454744",
+                        "surface-container-low": "#f6f3ee",
+                        "secondary-fixed-dim": "#c6c7c2",
+                        "on-tertiary-fixed-variant": "#623f18",
+                        "outline": "#73796d",
+                        "on-error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "48px",
+                        "margin-mobile": "16px",
+                        "base": "8px",
+                        "container-max": "1280px",
+                        "stack-sm": "12px",
+                        "gutter": "24px",
+                        "stack-md": "24px",
+                        "margin-desktop": "48px"
+                    },
+                    "fontFamily": {
+                        "headline-xl": ["Manrope"],
+                        "headline-md": ["Manrope"],
+                        "label-md": ["Work Sans"],
+                        "headline-lg-mobile": ["Manrope"],
+                        "body-md": ["Work Sans"],
+                        "body-lg": ["Work Sans"],
+                        "label-sm": ["Work Sans"],
+                        "headline-lg": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "500" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #fcf9f4;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #c2c9bb;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body class="font-body-md text-on-surface">
+    <!-- Top Navigation Bar -->
+    <div data-component="topbar"></div>
+    <main class="max-w-[1400px] mx-auto px-4 md:px-16 pt-4 pb-16">
+        <div class="mb-8 lg:mb-12"> 
+            <div data-component="pageheader" data-page-id="ELECTRONICS"></div>
+        </div>
+        
+        <div class="flex flex-col md:flex-row gap-8 mt-10 items-start w-full">
+        <!-- Sidebar Filters -->
+                <aside class="w-full md:w-64 flex-shrink-0 space-y-6">
+                    <div data-category-filters class="bg-surface-container-low p-6 rounded-2xl border border-outline-variant/40 space-y-6">
+                        <!-- Dynamic Filter View rendered from Category filterSchema by product-grid.js -->
+                    </div>
+                </aside>
+        
+        <!-- Product Main Area -->
+                <div class="w-full flex-1">
+                    <!-- Header & Sorting -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-8 gap-4">
+                        <div>
+                            <h1 class="font-headline-lg text-headline-lg text-on-surface font-bold">Elektronik Rumah</h1>
+                            <p class="font-body-md text-on-surface-variant">Menampilkan <span data-product-count class="font-bold text-on-surface">0</span> produk berkualitas</p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="font-label-md text-on-surface-variant whitespace-nowrap">Urutkan Berdasarkan:</span>
+                            <select data-sort-select
+                                class="bg-surface border border-outline-variant rounded-xl px-4 py-2 font-label-md text-on-surface focus:ring-primary focus:border-primary outline-none cursor-pointer">
+                                <option value="popular">Terpopuler</option>
+                                <option value="price-asc">Harga: Rendah ke Tinggi</option>
+                                <option value="price-desc">Harga: Tinggi ke Rendah</option>
+                                <option value="newest">Terbaru</option>
+                            </select>
+                        </div>
+                    </div>
+                    <!-- Grid produk asli dari backend (kategori Home Electronics) -->
+                    <div data-product-grid data-template="wide" data-category="Home Electronics" data-limit="12"
+                        class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-gutter"></div>
+                    <!-- Pagination (dinamis dari backend) -->
+                    <div data-pagination class="mt-16 flex items-center justify-center gap-2"></div>
+                </div>
+        </div>
+    </main>
+    <!-- Footer -->
+    <div data-component="footer"></div>
+    <!-- Data produk asli dari backend -->
+    <script src="../constants/store-api.js"></script>
+    <script src="../constants/product-grid.js"></script>
+    <script>
+        // Minimal interaction for sorting and wishlist
+        document.querySelectorAll('article button span[data-icon="favorite"]').forEach(btn => {
+            btn.parentElement.addEventListener('click', (e) => {
+                e.preventDefault();
+                const icon = btn.parentElement.querySelector('.material-symbols-outlined');
+                const isFilled = icon.style.fontVariationSettings.includes("'FILL' 1");
+                icon.style.fontVariationSettings = isFilled ? "'FILL' 0" : "'FILL' 1";
+                icon.style.color = isFilled ? '#37602c' : '#ba1a1a';
+            });
+        });
+
+        // Search highlight interaction
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('ring-2', 'ring-primary/20');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('ring-2', 'ring-primary/20');
+        });
+        document.querySelectorAll('[data-path]').forEach(element => {
+            const key = element.dataset.path;
+            
+            // 1. Tetap pasang atribut href asli agar ramah SEO dan UX (klik kanan open in new tab tetap berfungsi)
+            if (window.PATH && window.PATH[key]) {
+                element.href = window.PATH[key];
+            }
+
+            // 2. Intersepsi aksi klik untuk memicu animasi transisi keluar (Fade Out)
+            element.addEventListener('click', function (e) {
+                const pathKey = this.getAttribute('data-path');
+                const targetUrl = window.PATH ? window.PATH[pathKey] : null; 
+                
+                // Validasi: Pastikan rute target terdaftar dan bukan halaman saat ini
+                if (targetUrl && window.location.pathname !== new URL(targetUrl, window.location.origin).pathname) {
+                    e.preventDefault(); // Tahan pemindahan halaman instan bawaan browser
+                    
+                    // Pasang kelas animasi keluar pada elemen body
+                    document.body.classList.remove("page-transition-active");
+                    document.body.classList.add("page-transition-exit");
+                    
+                    // Eksekusi perpindahan halaman setelah durasi transisi visual selesai (250ms)
+                    setTimeout(() => {
+                        window.location.href = targetUrl;
+                    }, 300); 
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

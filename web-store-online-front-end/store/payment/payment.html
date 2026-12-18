@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html class="light" lang="en" style="">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>WEB STORE ONLINE - Secure Bank Transfer</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0%25' y1='0%25' x2='0%25' y2='100%25'><stop offset='0%25' stop-color='%234f7942'/><stop offset='100%25' stop-color='%2337602c'/></linearGradient></defs><rect width='64' height='64' rx='14' fill='url(%23g)'/><path d='M18 22 L16 46 L48 46 L46 22 Z' fill='none' stroke='white' stroke-width='3' stroke-linejoin='round'/><path d='M24 16 L40 16 L42 22 L22 22 Z' fill='none' stroke='white' stroke-width='3' stroke-linejoin='round'/><circle cx='27' cy='34' r='3' fill='white'/><circle cx='37' cy='34' r='3' fill='white'/></svg>">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;family=Work+Sans:wght@400;500;600&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet">
+
+    <!-- Configuration -->
+    <script src="../constants/store-config.js"></script>
+    <script src="../constants/path.js"></script>
+    <!--Language-->
+    <script src="../constants/id.js"></script>
+    <script src="../constants/en.js"></script>
+    <script src="../constants/string-loader.js"></script>
+    <!--Sistem Navigasi Otomatis (Modular)-->
+    <script src="../constants/layout-loader.js"></script>
+    <!-- Data & Keranjang -->
+    <script src="../constants/store-api.js"></script>
+    <script src="../constants/cart.js"></script>
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#f0ede9",
+                        "surface-container-low": "#f6f3ee",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#fff0e5",
+                        "secondary-fixed-dim": "#c6c7c2",
+                        "primary-fixed-dim": "#a4d393",
+                        "on-secondary-fixed-variant": "#454744",
+                        "on-secondary-fixed": "#1a1c19",
+                        "outline": "#73796d",
+                        "inverse-primary": "#a4d393",
+                        "tertiary-container": "#90663b",
+                        "surface-tint": "#3f6833",
+                        "on-tertiary-fixed": "#2c1600",
+                        "primary": "#37602c",
+                        "tertiary": "#744e26",
+                        "inverse-on-surface": "#f3f0eb",
+                        "secondary": "#5d5f5b",
+                        "primary-container": "#4f7942",
+                        "on-surface": "#1c1c19",
+                        "on-tertiary-fixed-variant": "#623f18",
+                        "on-secondary": "#ffffff",
+                        "surface": "#fcf9f4",
+                        "on-secondary-container": "#62635f",
+                        "on-surface-variant": "#42493e",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#e3e3de",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed-variant": "#28501e",
+                        "surface-dim": "#dcdad5",
+                        "secondary-container": "#e0e0db",
+                        "on-error-container": "#93000a",
+                        "tertiary-fixed-dim": "#f0bd8b",
+                        "primary-fixed": "#c0f0ad",
+                        "outline-variant": "#c2c9bb",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-bright": "#fcf9f4",
+                        "on-background": "#1c1c19",
+                        "on-primary-fixed": "#022100",
+                        "surface-container-highest": "#e5e2dd",
+                        "on-primary-container": "#d3ffc1",
+                        "background": "#fcf9f4",
+                        "surface-variant": "#e5e2dd",
+                        "tertiary-fixed": "#ffdcbd",
+                        "error": "#ba1a1a",
+                        "inverse-surface": "#31302d",
+                        "surface-container-high": "#eae8e3"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "48px",
+                        "margin-mobile": "16px",
+                        "base": "8px",
+                        "stack-sm": "12px",
+                        "margin-desktop": "48px",
+                        "container-max": "1280px",
+                        "stack-md": "24px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Manrope"],
+                        "body-lg": ["Work Sans"],
+                        "body-md": ["Work Sans"],
+                        "label-sm": ["Work Sans"],
+                        "label-md": ["Work Sans"],
+                        "headline-md": ["Manrope"],
+                        "headline-lg-mobile": ["Manrope"],
+                        "headline-xl": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+
+        body {
+            background-color: #fcf9f4;
+            color: #1c1c19;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+
+        .organic-blur {
+            backdrop-filter: blur(24px);
+            background-color: rgba(252, 249, 244, 0.8);
+        }
+
+        .copy-feedback {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .copy-feedback.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body class="font-body-md text-body-md selection:bg-primary-fixed selection:text-on-primary-fixed">
+    <!-- Header (Shared Component: TopNavBar) -->
+    <header class="w-full top-0 bg-background dark:bg-background border-b border-outline-variant/10 sticky z-50">
+        <nav
+            class="flex justify-center items-center py-stack-sm px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+            <span class="font-headline-md text-headline-md tracking-tight font-bold text-primary dark:text-primary-fixed-dim" id="nav-store-name">WEB STORE ONLINE</span>
+        </nav>
+    </header>
+    <main class="max-w-[800px] mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg">
+        <!-- Transaction Status Header -->
+        <div class="text-center mb-stack-lg animate-in fade-in slide-in-from-bottom-4 duration-700">
+            <div
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary-container text-on-secondary-container font-label-md mb-stack-sm">
+                <span class="material-symbols-outlined text-[18px]">lock</span>
+                <span>Pembayaran Aman</span>
+            </div>
+            <h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-2 text-on-surface">Selesaikan Pembayaran</h1>
+            <p class="text-on-surface-variant max-w-md mx-auto">Transfer nominal tepat di bawah ini untuk memproses pesanan Anda.</p>
+        </div>
+        <!-- Countdown Timer Section -->
+        <section
+            class="bg-surface-container-low rounded-xl p-stack-md mb-stack-md text-center border border-outline-variant/10">
+            <div class="flex items-center justify-center gap-4 text-primary">
+                <span class="material-symbols-outlined text-[32px]"
+                    style="font-variation-settings: 'FILL' 1;">schedule</span>
+                <div class="text-left">
+                    <p class="font-label-sm uppercase tracking-widest text-on-surface-variant">Sisa Waktu Bayar</p>
+                    <p class="font-headline-md text-headline-md font-bold" id="countdown">23:44:33</p>
+                </div>
+            </div>
+        </section>
+        <!-- Bento Grid Layout for Payment Details -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+            <!-- Amount Card -->
+            <div
+                class="bg-surface-container rounded-xl p-stack-md border border-outline-variant/20 flex flex-col justify-between">
+                <div>
+                    <h3 class="font-label-sm uppercase tracking-widest text-on-surface-variant mb-stack-sm">Jumlah yang Harus Ditransfer</h3>
+                    <div class="flex items-baseline gap-1">
+                        <span class="text-headline-md font-extrabold text-primary" id="payment-amount">Rp 0</span>
+                    </div>
+                    <p class="text-label-sm text-on-surface-variant mt-2" id="payment-order-id"></p>
+                </div>
+                <div
+                    class="mt-stack-md p-stack-sm bg-primary-container/5 rounded-lg border border-primary-container/10">
+                    <p class="text-label-sm text-primary flex items-center gap-2">
+                        <span class="material-symbols-outlined text-[16px]">info</span>
+                        Transfer nominal tepat untuk verifikasi instan
+                    </p>
+                </div>
+            </div>
+            <!-- Bank Details Card -->
+            <div class="bg-surface-container rounded-xl p-stack-md border border-outline-variant/20">
+                <h3 class="font-label-sm uppercase tracking-widest text-on-surface-variant mb-stack-sm">Bank Tujuan Transfer</h3>
+                <div class="flex items-center gap-4 mb-stack-md">
+                    <div class="w-12 h-12 rounded-lg bg-white flex items-center justify-center shadow-sm">
+                        <span class="material-symbols-outlined text-primary text-[24px]">account_balance</span>
+                    </div>
+                    <div>
+                        <p class="font-label-md text-on-surface" id="bank-name-display">Bank Central Asia (BCA)</p>
+                        <p class="text-body-md font-bold text-on-surface" id="account-holder-display">—</p>
+                    </div>
+                </div>
+                <div class="relative group">
+                    <div
+                        class="flex items-center justify-between p-stack-sm bg-white rounded-lg border border-outline-variant/30">
+                        <span class="font-body-lg font-semibold tracking-wider" id="account-number">0831-5524-11</span>
+                        <button class="text-primary hover:opacity-70 active:scale-95 transition-all p-1"
+                            onclick="copyText('account-number', 'copy-success-1')">
+                            <span class="material-symbols-outlined">content_copy</span>
+                        </button>
+                    </div>
+                    <span class="copy-feedback absolute -bottom-6 left-2 text-[10px] text-primary font-label-sm"
+                        id="copy-success-1">Copied to clipboard</span>
+                </div>
+            </div>
+            <!-- Proof Upload (Asymmetric Bento Span) -->
+            <div class="md:col-span-2 bg-white rounded-xl p-stack-md border border-outline-variant/30">
+                <h3 class="font-label-md text-on-surface mb-stack-sm">Unggah Bukti Transfer</h3>
+                <div class="border-2 border-dashed border-outline-variant rounded-xl p-stack-lg text-center cursor-pointer hover:border-primary hover:bg-primary/5 transition-all group"
+                    id="dropzone">
+                    <input accept="image/*" class="hidden" id="file-upload" type="file">
+                    <div class="flex flex-col items-center">
+                        <div
+                            class="w-16 h-16 rounded-full bg-surface-container-low flex items-center justify-center mb-stack-sm group-hover:scale-110 transition-transform">
+                            <span
+                                class="material-symbols-outlined text-[32px] text-on-surface-variant">photo_camera</span>
+                        </div>
+                        <p class="font-label-md text-on-surface">Klik atau seret foto bukti bayar ke sini</p>
+                        <p class="text-label-sm text-on-surface-variant mt-1">Mendukung JPG, PNG hingga 5MB</p>
+                    </div>
+                </div>
+                <div class="hidden mt-stack-md" id="preview-container">
+                    <div
+                        class="flex items-center gap-4 p-stack-sm bg-surface-container rounded-lg border border-outline-variant/20">
+                        <button type="button"
+                            class="w-14 h-14 rounded-lg bg-cover bg-center cursor-pointer flex-shrink-0 relative group focus:outline-none focus:ring-2 focus:ring-primary overflow-hidden"
+                            id="image-preview"
+                            onclick="openProofLightbox()"
+                            title="Klik untuk memperbesar"
+                            style="">
+                            <span class="absolute inset-0 flex items-center justify-center bg-black/0 group-hover:bg-black/35 transition-all">
+                                <span class="material-symbols-outlined text-white text-[18px] opacity-0 group-hover:opacity-100 drop-shadow">zoom_in</span>
+                            </span>
+                        </button>
+                        <div class="flex-1 min-w-0">
+                            <p class="font-label-md text-on-surface truncate" id="proof-file-name">payment_receipt.jpg</p>
+                            <p class="text-[10px] text-on-surface-variant mt-0.5">Klik gambar untuk memperbesar &bull; Siap dikirim</p>
+                        </div>
+                        <button class="text-error hover:opacity-70 p-1 flex-shrink-0" onclick="removeUpload()">
+                            <span class="material-symbols-outlined text-[20px]">close</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Proof Image Lightbox -->
+        <div id="proof-lightbox" style="display:none;" class="fixed inset-0 z-[200] flex items-center justify-center bg-black/90 backdrop-blur-sm" onclick="closeProofLightbox()">
+            <button type="button"
+                class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/10 hover:bg-white/25 flex items-center justify-center text-white transition-all z-10"
+                onclick="closeProofLightbox(); event.stopPropagation();">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+            <img id="proof-lightbox-img" src="" alt="Bukti Pembayaran"
+                class="max-w-[90vw] max-h-[90vh] rounded-xl object-contain shadow-2xl cursor-default"
+                onclick="event.stopPropagation()">
+        </div>
+        <!-- Action Button -->
+        <div class="mt-stack-lg">
+            <button id="confirm-payment" disabled
+                class="w-full bg-primary text-on-primary py-stack-md rounded-xl font-label-md text-lg hover:opacity-90 active:scale-[0.98] transition-all shadow-lg shadow-primary/10 flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
+                <span class="">Konfirmasi Pembayaran</span>
+                <span class="material-symbols-outlined">chevron_right</span>
+            </button>
+            <p class="mt-2 text-center text-label-sm text-on-surface-variant" data-payment-hint>
+                Unggah bukti transfer terlebih dahulu untuk mengaktifkan tombol konfirmasi.
+            </p>
+            <p class="hidden mt-2 text-center text-label-sm text-error" data-payment-error></p>
+            <div class="hidden mt-stack-md rounded-xl bg-primary-container/10 border border-primary-container/20 p-stack-md text-center" data-payment-success>
+                <span class="material-symbols-outlined text-primary text-[40px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                <p class="font-headline-md text-headline-md text-on-surface mt-2">Pembayaran Terkonfirmasi</p>
+                <p class="text-label-md text-on-surface-variant mt-1">Terima kasih! Pesanan Anda sedang diproses.</p>
+                <a class="inline-block mt-stack-sm bg-primary text-on-primary px-6 py-3 rounded-full font-label-md hover:bg-surface-tint transition-all" href="../home/index.html">Kembali ke Beranda</a>
+            </div>
+            <!-- Notifikasi pesanan dibatalkan oleh admin -->
+            <div class="hidden mt-stack-md rounded-xl bg-error-container/20 border border-error/30 p-stack-md text-center" data-payment-cancelled>
+                <span class="material-symbols-outlined text-error text-[40px]" style="font-variation-settings: 'FILL' 1;">cancel</span>
+                <p class="font-headline-md text-headline-md text-on-surface mt-2">Pesanan Dibatalkan</p>
+                <p class="text-label-md text-on-surface-variant mt-1">Pesanan ini telah dibatalkan oleh admin.</p>
+                <div class="mt-3 p-3 bg-error-container/30 rounded-lg text-left text-sm text-on-error-container border border-error/20">
+                    <p class="font-semibold mb-1 flex items-center gap-1.5">
+                        <span class="material-symbols-outlined text-[14px]">info</span>
+                        Alasan Pembatalan:
+                    </p>
+                    <p data-cancel-reason class="leading-relaxed">—</p>
+                </div>
+                <a class="inline-block mt-stack-sm bg-primary text-on-primary px-6 py-3 rounded-full font-label-md hover:bg-surface-tint transition-all" href="../home/index.html">Kembali ke Beranda</a>
+            </div>
+            <p class="text-center mt-stack-sm text-label-sm text-on-surface-variant">
+                Dengan mengkonfirmasi, Anda menyetujui <a class="underline hover:text-primary" href="#" data-path="TERMS">Kebijakan Pembayaran</a> kami.
+            </p>
+        </div>
+    </main>
+    <!-- Footer (Shared Component) -->
+    <footer
+        class="w-full mt-stack-lg bg-surface-container-low dark:bg-surface-container-low border-t border-outline-variant/10">
+        <div
+            class="flex flex-col md:flex-row justify-between items-center py-stack-md px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+            <div class="mb-stack-sm md:mb-0">
+                <span class="font-headline-md text-headline-md text-primary" id="footer-store-name">WEB STORE ONLINE</span>
+                <p class="font-label-sm text-label-sm text-secondary dark:text-secondary-fixed-dim mt-1" id="footer-copyright">© 2026 WEB STORE ONLINE. Secure Checkout.</p>
+            </div>
+            <div class="flex gap-stack-md">
+                <a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors"
+                    href="#" data-path="PRIVACY_POLICY">Kebijakan Privasi</a>
+                <a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors"
+                    href="#" data-path="TERMS">Syarat &amp; Ketentuan</a>
+                <a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors"
+                    href="#" data-path="HOME">Beranda</a>
+            </div>
+        </div>
+    </footer>
+    <script>
+        // ── Data Pesanan ─────────────────────────────────────────────────
+        let currentOrder = null;
+        let currentProofDataUrl = null; // Untuk lightbox bukti transfer
+
+        function formatRp(value) {
+            return "Rp " + (Number(value) || 0).toLocaleString("id-ID");
+        }
+
+        function showPaymentError(message) {
+            const el = document.querySelector("[data-payment-error]");
+            el.textContent = message || "";
+            el.classList.toggle("hidden", !message);
+        }
+
+        function getOrderIdFromUrl() {
+            return new URLSearchParams(window.location.search).get("order") || "";
+        }
+
+        async function loadOrder() {
+            const orderId =
+                getOrderIdFromUrl() ||
+                sessionStorage.getItem("wso_pending_order") ||
+                "";
+            if (!orderId) {
+                showPaymentError("Pesanan tidak ditemukan. Silakan lakukan checkout terlebih dahulu.");
+                document.getElementById("confirm-payment").disabled = true;
+                return;
+            }
+            try {
+                const order = await StoreAPI.getOrderById(orderId);
+                currentOrder = order;
+                document.getElementById("payment-amount").textContent = formatRp(order.totalAmount);
+                document.getElementById("payment-order-id").textContent = "Order ID: " + order.orderId;
+
+                // Deteksi pesanan dibatalkan → tampilkan alasan dari admin
+                if (order.orderStatus === "CANCELLED" || order.paymentStatus === "FAILED") {
+                    const reason = (order.cancelReason || "").trim() ||
+                        (order.notes || "").replace(/^Ditolak oleh admin:\s*/i, "").trim();
+                    renderCancelled(reason);
+                    return;
+                }
+
+                startCountdownFromOrder(order);
+                restoreProofFromSession();
+
+                if (order.paymentStatus === "PAID") renderSuccess();
+            } catch (err) {
+                showPaymentError("Pesanan tidak ditemukan. Periksa kembali Order ID Anda.");
+                document.getElementById("confirm-payment").disabled = true;
+            }
+        }
+
+        function renderCancelled(reason) {
+            // Sembunyikan seluruh area upload & tombol
+            const confirmBtn = document.getElementById("confirm-payment");
+            const hint = document.querySelector("[data-payment-hint]");
+            const dropzone = document.getElementById("dropzone");
+            const previewContainer = document.getElementById("preview-container");
+            if (confirmBtn) confirmBtn.classList.add("hidden");
+            if (hint) hint.classList.add("hidden");
+            if (dropzone) dropzone.closest(".md\\:col-span-2")?.classList.add("hidden");
+            if (previewContainer) previewContainer.classList.add("hidden");
+
+            // Sembunyikan timer juga
+            const timerSection = document.querySelector("#countdown")?.closest("section");
+            if (timerSection) timerSection.classList.add("hidden");
+
+            // Tampilkan notifikasi pembatalan
+            const cancelBox = document.querySelector("[data-payment-cancelled]");
+            if (cancelBox) {
+                cancelBox.classList.remove("hidden");
+                const reasonEl = cancelBox.querySelector("[data-cancel-reason]");
+                if (reasonEl) reasonEl.textContent = reason || "Tidak ada keterangan tambahan.";
+            }
+            showPaymentError("");
+        }
+
+        function startCountdownFromOrder(order) {
+            const created = order && order.createdAt ? new Date(order.createdAt).getTime() : Date.now();
+            const deadline = created + 24 * 60 * 60 * 1000;
+            let remaining = Math.max(0, Math.floor((deadline - Date.now()) / 1000));
+            startTimer(remaining, document.querySelector("#countdown"));
+        }
+
+        function renderSuccess() {
+            document.querySelector("[data-payment-success]").classList.remove("hidden");
+            const btn = document.getElementById("confirm-payment");
+            btn.classList.add("hidden");
+            const hint = document.querySelector("[data-payment-hint]");
+            if (hint) hint.classList.add("hidden");
+            // Sembunyikan dropzone tapi biarkan timer tetap jalan
+            const dropzone = document.getElementById("dropzone");
+            const previewContainer = document.getElementById("preview-container");
+            if (dropzone) dropzone.closest(".md\\:col-span-2")?.classList.add("hidden");
+            if (previewContainer) previewContainer.classList.add("hidden");
+            showPaymentError("");
+            sessionStorage.removeItem("wso_pending_order");
+        }
+
+        function setConfirmEnabled(enabled) {
+            const btn = document.getElementById("confirm-payment");
+            const hint = document.querySelector("[data-payment-hint]");
+            // Jangan ubah state jika pesanan sudah terbayar atau dibatalkan
+            if (btn && btn.classList.contains("hidden")) return;
+            if (btn) btn.disabled = !enabled;
+            if (hint) hint.classList.toggle("hidden", enabled);
+        }
+
+        document.getElementById("confirm-payment").addEventListener("click", async function () {
+            showPaymentError("");
+            if (!currentOrder) {
+                showPaymentError("Pesanan belum dimuat. Coba muat ulang halaman.");
+                return;
+            }
+            const file = fileInput.files && fileInput.files[0];
+            if (!file) {
+                showPaymentError("Unggah bukti transfer terlebih dahulu.");
+                return;
+            }
+            const btn = this;
+            btn.disabled = true;
+            btn.style.opacity = "0.6";
+            try {
+                // 1. Unggah bukti transfer, lalu 2. tandai pesanan terbayar
+                await StoreAPI.uploadTransferProof(currentOrder.orderId, file);
+                await StoreAPI.updateOrderStatus(currentOrder.orderId, {
+                    paymentStatus: "PAID",
+                    orderStatus: "PROCESSING",
+                });
+                renderSuccess();
+            } catch (err) {
+                showPaymentError(err && err.message ? err.message : "Gagal konfirmasi pembayaran. Coba lagi.");
+                btn.disabled = false;
+                btn.style.opacity = "1";
+            }
+        });
+
+        loadOrder();
+
+        // Countdown Timer Logic — satu instance, tidak pernah dibersihkan saat upload
+        let _countdownInterval = null;
+        function startTimer(duration, display) {
+            if (_countdownInterval) clearInterval(_countdownInterval);
+            var timer = Math.max(0, Math.floor(duration));
+            function tick() {
+                var h = Math.floor(timer / 3600);
+                var m = Math.floor((timer % 3600) / 60);
+                var s = timer % 60;
+                display.textContent =
+                    (h < 10 ? "0" + h : h) + ":" +
+                    (m < 10 ? "0" + m : m) + ":" +
+                    (s < 10 ? "0" + s : s);
+                if (timer <= 0) {
+                    clearInterval(_countdownInterval);
+                    display.textContent = "00:00:00";
+                    display.closest("section") && display.closest("section").classList.add("opacity-60");
+                    return;
+                }
+                timer--;
+            }
+            tick(); // tampilkan langsung sebelum interval pertama
+            _countdownInterval = setInterval(tick, 1000);
+        }
+
+        // Copy to clipboard functionality
+        function copyText(elementId, feedbackId) {
+            const text = document.getElementById(elementId).innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                const feedback = document.getElementById(feedbackId);
+                feedback.classList.add('show');
+                setTimeout(() => {
+                    feedback.classList.remove('show');
+                }, 2000);
+            });
+        }
+
+        // File upload simulation
+        const dropzone = document.getElementById('dropzone');
+        const fileInput = document.getElementById('file-upload');
+        const previewContainer = document.getElementById('preview-container');
+
+        dropzone.addEventListener('click', () => fileInput.click());
+
+        fileInput.addEventListener('change', function () {
+            if (this.files && this.files[0]) {
+                showPreview(this.files[0]);
+            }
+        });
+
+        function showPreview(file) {
+            dropzone.classList.add('hidden');
+            previewContainer.classList.remove('hidden');
+            setConfirmEnabled(true);
+            const nameEl = document.getElementById('proof-file-name');
+            if (nameEl) nameEl.textContent = file.name;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                currentProofDataUrl = e.target.result;
+                document.getElementById('image-preview').style.backgroundImage = "url('" + e.target.result + "')";
+                // Simpan ke sessionStorage agar tetap ada saat refresh
+                const orderId = getOrderIdFromUrl() || sessionStorage.getItem('wso_pending_order') || 'draft';
+                sessionStorage.setItem('wso_proof_' + orderId, e.target.result);
+                sessionStorage.setItem('wso_proof_name_' + orderId, file.name);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removeUpload() {
+            fileInput.value = '';
+            dropzone.classList.remove('hidden');
+            previewContainer.classList.add('hidden');
+            setConfirmEnabled(false);
+            currentProofDataUrl = null;
+            // Hapus dari sessionStorage
+            const orderId = getOrderIdFromUrl() || sessionStorage.getItem('wso_pending_order') || 'draft';
+            sessionStorage.removeItem('wso_proof_' + orderId);
+            sessionStorage.removeItem('wso_proof_name_' + orderId);
+        }
+
+        // Dropzone drag-and-drop effects
+        dropzone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropzone.classList.add('bg-primary/10', 'border-primary');
+        });
+
+        dropzone.addEventListener('dragleave', () => {
+            dropzone.classList.remove('bg-primary/10', 'border-primary');
+        });
+
+        dropzone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropzone.classList.remove('bg-primary/10', 'border-primary');
+            if (e.dataTransfer.files.length) {
+                fileInput.files = e.dataTransfer.files;
+                showPreview(e.dataTransfer.files[0]);
+            }
+        });
+        document.querySelectorAll('[data-path]').forEach(element => {
+            const key = element.dataset.path;
+            
+            // 1. Tetap pasang atribut href asli agar ramah SEO dan UX (klik kanan open in new tab tetap berfungsi)
+            if (window.PATH && window.PATH[key]) {
+                element.href = window.PATH[key];
+            }
+
+            // 2. Intersepsi aksi klik untuk memicu animasi transisi keluar (Fade Out)
+            element.addEventListener('click', function (e) {
+                const pathKey = this.getAttribute('data-path');
+                const targetUrl = window.PATH ? window.PATH[pathKey] : null; 
+                
+                // Validasi: Pastikan rute target terdaftar dan bukan halaman saat ini
+                if (targetUrl && window.location.pathname !== new URL(targetUrl, window.location.origin).pathname) {
+                    e.preventDefault(); // Tahan pemindahan halaman instan bawaan browser
+                    
+                    // Pasang kelas animasi keluar pada elemen body
+                    document.body.classList.remove("page-transition-active");
+                    document.body.classList.add("page-transition-exit");
+                    
+                    // Eksekusi perpindahan halaman setelah durasi transisi visual selesai (250ms)
+                    setTimeout(() => {
+                        window.location.href = targetUrl;
+                    }, 300); 
+                }
+            });
+        });
+
+        // ── Restore Proof dari sessionStorage (setelah refresh) ──────────────
+        function restoreProofFromSession() {
+            const orderId = getOrderIdFromUrl() || sessionStorage.getItem('wso_pending_order') || 'draft';
+            const savedData = sessionStorage.getItem('wso_proof_' + orderId);
+            if (!savedData) return;
+            const savedName = sessionStorage.getItem('wso_proof_name_' + orderId) || 'bukti_pembayaran.jpg';
+            currentProofDataUrl = savedData;
+            dropzone.classList.add('hidden');
+            previewContainer.classList.remove('hidden');
+            setConfirmEnabled(true);
+            const previewDiv = document.getElementById('image-preview');
+            if (previewDiv) previewDiv.style.backgroundImage = "url('" + savedData + "')";
+            const nameEl = document.getElementById('proof-file-name');
+            if (nameEl) nameEl.textContent = savedName;
+        }
+
+        // ── Lightbox Bukti Transfer ────────────────────────────────────────────
+        function openProofLightbox() {
+            if (!currentProofDataUrl) return;
+            const lightbox = document.getElementById('proof-lightbox');
+            const img = document.getElementById('proof-lightbox-img');
+            if (lightbox && img) {
+                img.src = currentProofDataUrl;
+                lightbox.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeProofLightbox() {
+            const lightbox = document.getElementById('proof-lightbox');
+            if (lightbox) {
+                lightbox.style.display = 'none';
+                document.body.style.overflow = '';
+            }
+        }
+
+        // Tutup lightbox dengan tombol Escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeProofLightbox();
+        });
+
+        // ── Info Bank dari Backend (settingsstore) ────────────────────────────
+        const BANK_LABELS = {
+            bca:     'Bank Central Asia (BCA)',
+            mandiri: 'Bank Mandiri',
+            bni:     'Bank Negara Indonesia (BNI)',
+            bri:     'Bank Rakyat Indonesia (BRI)',
+        };
+
+        function loadPaymentInfo() {
+            fetch('http://localhost:5000/api/admin/shop-settings', { headers: { Accept: 'application/json' } })
+                .then(function(res) { return res.ok ? res.json() : null; })
+                .then(function(payload) {
+                    const s = payload && payload.data;
+                    if (!s) return;
+                    const bankNameEl      = document.getElementById('bank-name-display');
+                    const accountHolderEl = document.getElementById('account-holder-display');
+                    const accountNumberEl = document.getElementById('account-number');
+                    if (bankNameEl && s.bankName)
+                        bankNameEl.textContent = BANK_LABELS[s.bankName] || s.bankName;
+                    if (accountHolderEl && s.accountHolder)
+                        accountHolderEl.textContent = s.accountHolder;
+                    if (accountNumberEl && s.accountNumber)
+                        accountNumberEl.textContent = s.accountNumber;
+                })
+                .catch(function() { /* Gunakan nilai fallback yang sudah ada di HTML */ });
+        }
+
+        // ── Nama Toko dari window.NAME_STORE_LOCAL ───────────────────────────
+        function applyStoreNameToPage(name) {
+            if (!name || typeof name !== 'string') return;
+            const nav = document.getElementById('nav-store-name');
+            const footer = document.getElementById('footer-store-name');
+            const copyright = document.getElementById('footer-copyright');
+            if (nav) nav.textContent = name;
+            if (footer) footer.textContent = name;
+            if (copyright) copyright.textContent = '\u00a9 2026 ' + name + '. Secure Checkout.';
+            document.title = document.title.replace('WEB STORE ONLINE', name);
+        }
+
+        // Patch applyStoreName agar juga update elemen halaman ini
+        (function patchApplyStoreName() {
+            const _orig = window.applyStoreName;
+            window.applyStoreName = function(name) {
+                if (typeof _orig === 'function') _orig(name);
+                applyStoreNameToPage(name);
+            };
+        })();
+
+        document.addEventListener('DOMContentLoaded', function() {
+            applyStoreNameToPage(window.NAME_STORE_LOCAL);
+            loadPaymentInfo();
+        });
+    </script>
+</body>
+
+</html>

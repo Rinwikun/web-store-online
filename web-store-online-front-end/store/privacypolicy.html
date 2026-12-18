@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Kebijakan Privasi | WEB STORE ONLINE</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0%25' y1='0%25' x2='0%25' y2='100%25'><stop offset='0%25' stop-color='%234f7942'/><stop offset='100%25' stop-color='%2337602c'/></linearGradient></defs><rect width='64' height='64' rx='14' fill='url(%23g)'/><path d='M18 22 L16 46 L48 46 L46 22 Z' fill='none' stroke='white' stroke-width='3' stroke-linejoin='round'/><path d='M24 16 L40 16 L42 22 L22 22 Z' fill='none' stroke='white' stroke-width='3' stroke-linejoin='round'/><circle cx='27' cy='34' r='3' fill='white'/><circle cx='37' cy='34' r='3' fill='white'/></svg>">
+    <!-- Material Symbols -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Google Fonts: Manrope & Work Sans -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600&amp;family=Work+Sans:wght@400;500;600&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#62635f",
+                        "surface-container-highest": "#e5e2dd",
+                        "surface-container-low": "#f6f3ee",
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface": "#fcf9f4",
+                        "error-container": "#ffdad6",
+                        "primary": "#37602c",
+                        "on-background": "#1c1c19",
+                        "inverse-surface": "#31302d",
+                        "outline": "#73796d",
+                        "on-primary-fixed-variant": "#28501e",
+                        "primary-fixed-dim": "#a4d393",
+                        "on-secondary-fixed": "#1a1c19",
+                        "primary-fixed": "#c0f0ad",
+                        "on-tertiary-fixed": "#2c1600",
+                        "secondary-container": "#e0e0db",
+                        "surface-container-high": "#eae8e3",
+                        "on-tertiary-fixed-variant": "#623f18",
+                        "on-surface-variant": "#42493e",
+                        "on-surface": "#1c1c19",
+                        "inverse-primary": "#a4d393",
+                        "tertiary": "#744e26",
+                        "surface-bright": "#fcf9f4",
+                        "on-primary-container": "#d3ffc1",
+                        "tertiary-container": "#90663b",
+                        "surface-container": "#f0ede9",
+                        "secondary-fixed-dim": "#c6c7c2",
+                        "outline-variant": "#c2c9bb",
+                        "on-tertiary-container": "#fff0e5",
+                        "surface-variant": "#e5e2dd",
+                        "on-primary-fixed": "#022100",
+                        "surface-tint": "#3f6833",
+                        "secondary": "#5d5f5b",
+                        "tertiary-fixed-dim": "#f0bd8b",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-container": "#4f7942",
+                        "background": "#fcf9f4",
+                        "surface-dim": "#dcdad5",
+                        "tertiary-fixed": "#ffdcbd",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#e3e3de",
+                        "on-secondary-fixed-variant": "#454744",
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "inverse-on-surface": "#f3f0eb"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "stack-md": "24px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "margin-desktop": "48px",
+                        "container-max": "1280px",
+                        "stack-sm": "12px",
+                        "stack-lg": "48px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Work Sans"],
+                        "headline-xl": ["Manrope"],
+                        "headline-lg-mobile": ["Manrope"],
+                        "body-lg": ["Work Sans"],
+                        "headline-md": ["Manrope"],
+                        "label-sm": ["Work Sans"],
+                        "headline-lg": ["Manrope"],
+                        "label-md": ["Work Sans"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "500" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .sidebar-link.active {
+            color: #37602c;
+            font-weight: 600;
+            border-left: 2px solid #37602c;
+            padding-left: 14px;
+        }
+
+        .sidebar-link {
+            transition: all 0.2s ease;
+            border-left: 2px solid transparent;
+            padding-left: 16px;
+        }
+    </style>
+</head>
+
+<body class="bg-surface text-on-surface font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed">
+    <!-- TopNavBar (Component) -->
+    <div data-component="topbar"></div>
+    <!-- Page Header / Hero -->
+    <section class="bg-surface-container-low py-stack-lg border-b border-outline-variant/10">
+        <div class="px-margin-desktop w-full max-w-container-max mx-auto">
+            <nav class="flex items-center gap-2 mb-stack-sm text-on-surface-variant font-label-sm text-label-sm">
+                <a class="hover:text-primary" href="#" data-path="HOME">Beranda</a>
+                <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+                <span class="text-on-surface">Kebijakan Privasi</span>
+            </nav>
+            <h1 class="font-headline-xl text-headline-xl text-primary mb-4">Kebijakan Privasi</h1>
+            <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                Komitmen kami untuk melindungi data pribadi Anda dan memastikan pengalaman berbelanja yang aman di
+                ekosistem <span data-string="appName"></span>.
+            </p>
+        </div>
+    </section>
+    <!-- Main Content Grid -->
+    <main class="px-margin-desktop w-full max-w-container-max mx-auto py-stack-lg">
+        <div class="flex flex-col md:flex-row gap-gutter relative">
+            <!-- Left Column: Sticky Sidebar -->
+            <aside class="w-full md:w-1/4 h-fit md:sticky md:top-28">
+                <div class="p-6 bg-surface-container-lowest rounded-xl border border-outline-variant/20">
+                    <h4 class="font-label-md text-label-md text-primary uppercase tracking-widest mb-6">Daftar Isi</h4>
+                    <ul class="flex flex-col gap-4">
+                        <li>
+                            <a class="sidebar-link block text-on-surface-variant hover:text-primary font-body-md text-body-md"
+                                href="#informasi-koleksi">1. Informasi Koleksi</a>
+                        </li>
+                        <li>
+                            <a class="sidebar-link block text-on-surface-variant hover:text-primary font-body-md text-body-md"
+                                href="#penggunaan-data">2. Penggunaan Data</a>
+                        </li>
+                        <li>
+                            <a class="sidebar-link block text-on-surface-variant hover:text-primary font-body-md text-body-md"
+                                href="#keamanan-informasi">3. Keamanan Informasi</a>
+                        </li>
+                        <li>
+                            <a class="sidebar-link block text-on-surface-variant hover:text-primary font-body-md text-body-md"
+                                href="#cookies">4. Cookies</a>
+                        </li>
+                        <li>
+                            <a class="sidebar-link block text-on-surface-variant hover:text-primary font-body-md text-body-md"
+                                href="#hak-pengguna">5. Hak Pengguna</a>
+                        </li>
+                    </ul>
+                </div>
+            </aside>
+            <!-- Right Column: Main Content -->
+            <article class="w-full md:w-3/4">
+                <div class="mb-12">
+                    <span
+                        class="inline-block px-4 py-1.5 bg-secondary-container text-on-secondary-container rounded-full font-label-sm text-label-sm mb-6">
+                        Terakhir Diperbarui: Juli 2026
+                    </span>
+                    <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed mb-12">
+                        Di <span data-string="appName"></span>, privasi Anda adalah prioritas utama kami.
+                        Kebijakan Privasi ini menjelaskan bagaimana kami mengumpulkan, menggunakan, dan melindungi
+                        informasi pribadi Anda saat Anda menggunakan situs web kami dan layanan terkait. Dengan
+                        menggunakan layanan kami, Anda menyetujui praktik yang dijelaskan dalam kebijakan ini.
+                    </p>
+                    <!-- Section 1 -->
+                    <section class="mb-16 scroll-mt-32" id="informasi-koleksi">
+                        <h2 class="font-headline-md text-headline-md text-on-surface mb-6 flex items-center gap-3">
+                            <span
+                                class="w-8 h-8 rounded bg-primary-container text-on-primary-container flex items-center justify-center text-sm font-bold">1</span>
+                            Informasi yang Kami Kumpulkan
+                        </h2>
+                        <div class="space-y-6 text-on-surface-variant">
+                            <p>Kami mengumpulkan berbagai jenis informasi untuk menyediakan dan meningkatkan layanan
+                                kami kepada Anda:</p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                                <div class="p-6 bg-surface-container-low rounded-lg">
+                                    <h3 class="font-label-md text-label-md text-primary mb-3">Informasi Identitas</h3>
+                                    <p class="text-sm">Nama lengkap, alamat pengiriman, alamat email, dan nomor telepon
+                                        yang Anda berikan saat melakukan pendaftaran atau pembelian.</p>
+                                </div>
+                                <div class="p-6 bg-surface-container-low rounded-lg">
+                                    <h3 class="font-label-md text-label-md text-primary mb-3">Informasi Transaksi</h3>
+                                    <p class="text-sm">Detail tentang pembayaran yang Anda lakukan dan detail lain dari
+                                        produk serta layanan yang telah Anda beli dari kami.</p>
+                                </div>
+                            </div>
+                            <p class="mt-4">Selain data yang Anda berikan secara aktif, kami juga mengumpulkan data
+                                teknis seperti alamat IP, jenis browser, dan informasi perangkat untuk keamanan dan
+                                optimalisasi performa situs.</p>
+                        </div>
+                    </section>
+                    <!-- Section 2 -->
+                    <section class="mb-16 scroll-mt-32" id="penggunaan-data">
+                        <h2 class="font-headline-md text-headline-md text-on-surface mb-6 flex items-center gap-3">
+                            <span
+                                class="w-8 h-8 rounded bg-primary-container text-on-primary-container flex items-center justify-center text-sm font-bold">2</span>
+                            Bagaimana Kami Menggunakan Data Anda
+                        </h2>
+                        <div class="space-y-4 text-on-surface-variant">
+                            <p>Tujuan utama kami mengumpulkan data adalah untuk memberikan pengalaman belanja yang mulus
+                                dan personal. Data Anda digunakan untuk:</p>
+                            <ul class="list-none space-y-3">
+                                <li class="flex items-start gap-3">
+                                    <span class="material-symbols-outlined text-primary mt-1">check_circle</span>
+                                    <span>Memproses pesanan Anda dan mengelola pengiriman produk.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="material-symbols-outlined text-primary mt-1">check_circle</span>
+                                    <span>Mengirimkan pemberitahuan terkait status pesanan dan layanan pelanggan.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="material-symbols-outlined text-primary mt-1">check_circle</span>
+                                    <span>Memberikan rekomendasi produk yang dipersonalisasi berdasarkan riwayat
+                                        browsing Anda.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="material-symbols-outlined text-primary mt-1">check_circle</span>
+                                    <span>Meningkatkan desain dan fungsionalitas aplikasi kami melalui analisis data
+                                        anonim.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </section>
+                    <!-- Section 3 -->
+                    <section class="mb-16 scroll-mt-32" id="keamanan-informasi">
+                        <h2 class="font-headline-md text-headline-md text-on-surface mb-6 flex items-center gap-3">
+                            <span
+                                class="w-8 h-8 rounded bg-primary-container text-on-primary-container flex items-center justify-center text-sm font-bold">3</span>
+                            Keamanan Informasi
+                        </h2>
+                        <div class="p-8 bg-primary-container/10 rounded-xl border-l-4 border-primary">
+                            <p class="font-body-md text-on-surface-variant italic mb-4">
+                                "Kami menerapkan standar keamanan industri yang ketat untuk melindungi data Anda dari
+                                akses, perubahan, pengungkapan, atau penghancuran yang tidak sah."
+                            </p>
+                            <p class="text-sm text-on-surface-variant">
+                                Semua transaksi pembayaran diproses melalui penyedia gateway pembayaran yang aman dan
+                                tidak disimpan atau diproses di server kami secara langsung. Kami menggunakan enkripsi
+                                SSL (Secure Socket Layer) untuk memastikan transmisi data yang aman antara browser Anda
+                                dan server kami.
+                            </p>
+                        </div>
+                    </section>
+                    <!-- Section 4 -->
+                    <section class="mb-16 scroll-mt-32" id="cookies">
+                        <h2 class="font-headline-md text-headline-md text-on-surface mb-6 flex items-center gap-3">
+                            <span
+                                class="w-8 h-8 rounded bg-primary-container text-on-primary-container flex items-center justify-center text-sm font-bold">4</span>
+                            Cookies dan Teknologi Pelacakan
+                        </h2>
+                        <div class="space-y-4 text-on-surface-variant">
+                            <p>Kami menggunakan cookies untuk meningkatkan pengalaman pengguna. Cookies adalah file
+                                kecil yang ditempatkan di perangkat Anda yang memungkinkan kami mengenali preferensi
+                                Anda.</p>
+                            <div class="grid grid-cols-1 gap-4">
+                                <div class="flex gap-4 p-4 border border-outline-variant/30 rounded-lg">
+                                    <span class="material-symbols-outlined text-tertiary">cookie</span>
+                                    <div>
+                                        <h4 class="font-label-md text-label-md text-on-surface">Cookies Esensial</h4>
+                                        <p class="text-sm">Diperlukan agar situs web dapat berfungsi dengan benar,
+                                            termasuk login dan keranjang belanja.</p>
+                                    </div>
+                                </div>
+                                <div class="flex gap-4 p-4 border border-outline-variant/30 rounded-lg">
+                                    <span class="material-symbols-outlined text-tertiary">analytics</span>
+                                    <div>
+                                        <h4 class="font-label-md text-label-md text-on-surface">Cookies Analitik</h4>
+                                        <p class="text-sm">Membantu kami memahami bagaimana pengunjung berinteraksi
+                                            dengan situs kami secara kolektif.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <!-- Section 5 -->
+                    <section class="mb-16 scroll-mt-32" id="hak-pengguna">
+                        <h2 class="font-headline-md text-headline-md text-on-surface mb-6 flex items-center gap-3">
+                            <span
+                                class="w-8 h-8 rounded bg-primary-container text-on-primary-container flex items-center justify-center text-sm font-bold">5</span>
+                            Hak Pengguna
+                        </h2>
+                        <div class="space-y-6 text-on-surface-variant">
+                            <p>Sebagai pengguna, Anda memiliki hak-hak berikut terkait data pribadi Anda:</p>
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between p-4 bg-surface-container-high rounded-lg">
+                                    <span class="font-label-md text-label-md">Hak untuk Mengakses</span>
+                                    <span class="material-symbols-outlined text-primary">visibility</span>
+                                </div>
+                                <div class="flex items-center justify-between p-4 bg-surface-container-high rounded-lg">
+                                    <span class="font-label-md text-label-md">Hak untuk Memperbaiki</span>
+                                    <span class="material-symbols-outlined text-primary">edit_note</span>
+                                </div>
+                                <div class="flex items-center justify-between p-4 bg-surface-container-high rounded-lg">
+                                    <span class="font-label-md text-label-md">Hak untuk Menghapus</span>
+                                    <span class="material-symbols-outlined text-primary">delete_forever</span>
+                                </div>
+                            </div>
+                            <p class="text-sm mt-6">
+                                Jika Anda ingin menggunakan salah satu dari hak-hak ini atau memiliki pertanyaan tentang
+                                privasi Anda, silakan hubungi tim dukungan kami.
+                            </p>
+                        </div>
+                    </section>
+                </div>
+            </article>
+        </div>
+    </main>
+    <!-- Footer (Component) -->
+    <div data-component="footer"></div>
+
+    <!-- Configuration -->
+    <script src="./constants/store-config.js"></script>
+    <script src="./constants/path.js"></script>
+    <script src="./constants/id.js"></script>
+    <script src="./constants/en.js"></script>
+    <script src="./constants/string-loader.js"></script>
+    <script src="./constants/layout-loader.js"></script>
+    <script>
+        // Scroll-spy untuk sidebar
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.sidebar-link');
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    if (pageYOffset >= (section.offsetTop - 150)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').includes(current)) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

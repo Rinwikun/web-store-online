@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html class="light" lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>WEB STORE ONLINE | Manajemen Produk</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+    <!-- Configuration -->
+    <script src="../security/auth-guard.js"></script>
+    <script src="../constants/store-config.js"></script>
+    <script src="../constants/path.js"></script>
+    <!-- Language -->
+    <script src="../constants/id.js"></script>
+    <script src="../constants/en.js"></script>
+    <script src="../constants/string-loader.js"></script>
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#37602c", "primary-container": "#4f7942", "on-primary": "#ffffff",
+                        "on-primary-container": "#d3ffc1", "secondary": "#5d5f5b",
+                        "secondary-container": "#e0e0db", "on-secondary-container": "#62635f",
+                        "tertiary": "#744e26", "error": "#ba1a1a", "error-container": "#ffdad6",
+                        "on-error": "#ffffff", "on-error-container": "#93000a",
+                        "background": "#fcf9f4", "on-background": "#1c1c19",
+                        "surface": "#fcf9f4", "on-surface": "#1c1c19",
+                        "surface-variant": "#e5e2dd", "on-surface-variant": "#42493e",
+                        "outline": "#73796d", "outline-variant": "#c2c9bb",
+                        "surface-container-lowest": "#ffffff", "surface-container-low": "#f6f3ee",
+                        "surface-container": "#f0ede9", "surface-container-high": "#eae8e3",
+                        "surface-container-highest": "#e5e2dd",
+                        "primary-fixed": "#c0f0ad", "primary-fixed-dim": "#a4d393",
+                        "inverse-surface": "#31302d", "inverse-on-surface": "#f3f0eb",
+                        "inverse-primary": "#a4d393"
+                    },
+                    borderRadius: { DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", "2xl": "1rem", full: "9999px" },
+                    fontFamily: {
+                        "headline-lg": ["Manrope"], "headline-md": ["Manrope"],
+                        "label-md": ["Work Sans"], "label-sm": ["Work Sans"], "body-md": ["Work Sans"]
+                    },
+                    fontSize: {
+                        "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.01em", fontWeight: "600" }],
+                        "headline-md": ["24px", { lineHeight: "32px", fontWeight: "500" }],
+                        "label-md":    ["14px", { lineHeight: "20px", letterSpacing: "0.01em", fontWeight: "500" }],
+                        "label-sm":    ["12px", { lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "600" }],
+                        "body-md":     ["16px", { lineHeight: "24px", fontWeight: "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-background text-on-surface">
+
+    <!-- Sidebar -->
+    <aside class="fixed left-0 top-0 h-screen w-64 bg-surface-container-low border-r border-outline-variant flex flex-col p-4 space-y-2 z-50">
+        <div class="px-2 py-4 mb-6">
+            <p class="font-label-md text-label-md text-on-surface-variant opacity-70" data-string="mini">Loading...</p>
+            <h1 class="font-headline-lg text-headline-lg font-bold tracking-tight text-primary" data-string="appName">Loading...</h1>
+            <p class="font-label-md text-label-md text-on-surface-variant opacity-70" data-string="companyIdentity">Loading...</p>
+        </div>
+        <nav class="flex-grow space-y-1" id="sidebar-nav" data-sidebar-nav data-active-nav="PRODUCT">
+            <!-- Navigation items dimuat otomatis oleh components/sidebar-nav.js -->
+        </nav>
+        <button onclick="window.location.href = window.PATH.PROFILE;" class="w-full text-left">
+            <div class="p-0,5 bg-surface-container mt-auto">
+                <div class="flex items-center gap-3 p-2 rounded-lg bg-surface-container-highest">
+                    <div data-admin-avatar
+                        class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-xs">AD</div>
+                    <div class="flex flex-col min-w-0">
+                        <span data-admin-username class="text-label-sm font-bold truncate">Memuat...</span>
+                        <span class="text-[10px] text-on-surface-variant opacity-70" data-string="admin.overview.sa"></span>
+                        <span data-admin-email class="font-label-sm text-label-sm text-on-surface-variant truncate">Memuat...</span>
+                    </div>
+                </div>
+            </div>
+        </button>
+        <!-- Shared Sidebar Components -->
+        <script src="../components/sidebar-nav.js"></script>
+        <script src="../components/sidebar-profile.js"></script>
+    </aside>
+
+    <!-- Top Header -->
+    <header class="flex justify-between items-center w-full pl-72 pr-8 h-16 sticky top-0 z-40 bg-surface border-b border-outline-variant">
+        <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-primary">inventory</span>
+            <h2 class="font-headline-md text-headline-md font-bold text-primary" data-string="admin.manajemenproduk.judul">Manajemen Produk</h2>
+        </div>
+        <div class="flex items-center gap-2">
+            <button id="refreshBtn" type="button"
+                class="p-2 text-on-surface-variant hover:bg-surface-container rounded-lg transition-colors" title="Refresh">
+                <span class="material-symbols-outlined">refresh</span>
+            </button>
+            <button type="button" onclick="window.location.href = window.PATH.MASTERP_DATA"
+                class="flex items-center gap-2 px-3 py-2 rounded-lg border border-outline-variant text-sm text-on-surface-variant hover:bg-surface-container transition-colors">
+                <span class="material-symbols-outlined text-[18px]">dataset</span>
+                Master Data
+            </button>
+            <button type="button" onclick="window.location.href = window.PATH.ADDPRODUCT"
+                class="flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-lg font-label-md hover:opacity-90 active:scale-95 transition-all shadow-sm">
+                <span class="material-symbols-outlined text-[20px]">add</span>
+                <span data-string="admin.manajemenproduk.tambahProduk">Tambah Produk</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="pl-64 min-h-screen">
+        <div class="px-8 pt-6 pb-10">
+
+            <!-- Stats Row -->
+            <div class="grid grid-cols-4 gap-5 mb-8">
+                <div class="bg-surface-container-low border border-outline-variant p-5 rounded-xl">
+                    <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-2" data-string="admin.manajemenproduk.totalProdukAktif">Total Produk Aktif</p>
+                    <div class="flex items-baseline gap-2">
+                        <span id="statActive" class="font-headline-md text-headline-md font-bold text-on-surface">—</span>
+                        <span class="material-symbols-outlined text-primary text-[18px]">inventory</span>
+                    </div>
+                </div>
+                <div class="bg-surface-container-low border border-outline-variant p-5 rounded-xl">
+                    <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-2">Draft</p>
+                    <div class="flex items-baseline gap-2">
+                        <span id="statDraft" class="font-headline-md text-headline-md font-bold text-on-surface-variant">—</span>
+                        <span class="material-symbols-outlined text-on-surface-variant text-[18px]">edit_note</span>
+                    </div>
+                </div>
+                <div class="bg-surface-container-low border border-outline-variant p-5 rounded-xl">
+                    <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-2" data-string="admin.manajemenproduk.stokmenipis">Stok Menipis</p>
+                    <div class="flex items-baseline gap-2">
+                        <span id="statLowStock" class="font-headline-md text-headline-md font-bold text-error">—</span>
+                        <span class="material-symbols-outlined text-error text-[18px]">warning</span>
+                    </div>
+                </div>
+                <div class="bg-surface-container-low border border-outline-variant p-5 rounded-xl">
+                    <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-2">Tanpa Kategori</p>
+                    <div class="flex items-baseline gap-2">
+                        <span id="statUncategorized" class="font-headline-md text-headline-md font-bold text-tertiary">—</span>
+                        <span class="material-symbols-outlined text-tertiary text-[18px]">label_off</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter & Search Toolbar -->
+            <div class="flex flex-wrap items-center gap-3 mb-4">
+                <!-- Search -->
+                <div class="relative flex-1 min-w-[220px] max-w-sm">
+                    <span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-on-surface-variant text-[18px]">search</span>
+                    <input id="searchInput" type="text"
+                        placeholder="Cari nama, SKU, ID produk..."
+                        class="w-full pl-9 pr-4 py-2 text-sm bg-surface-container-low border border-outline-variant rounded-lg outline-none focus:ring-2 focus:ring-primary/20" />
+                </div>
+
+                <!-- Category filter -->
+                <select id="categoryFilter"
+                    class="text-sm px-3 py-2 bg-surface-container-low border border-outline-variant rounded-lg outline-none cursor-pointer min-w-[160px]">
+                    <option value="">Semua Kategori</option>
+                </select>
+
+                <!-- Status filter -->
+                <select id="statusFilter"
+                    class="text-sm px-3 py-2 bg-surface-container-low border border-outline-variant rounded-lg outline-none cursor-pointer">
+                    <option value="">Semua Status</option>
+                    <option value="PUBLISHED">Published</option>
+                    <option value="DRAFT">Draft</option>
+                    <option value="ARCHIVED">Archived</option>
+                </select>
+
+                <!-- Sort -->
+                <select id="sortSelect"
+                    class="text-sm px-3 py-2 bg-surface-container-low border border-outline-variant rounded-lg outline-none cursor-pointer">
+                    <option value="default">Terbaru</option>
+                    <option value="nameAsc">Nama A-Z</option>
+                    <option value="nameDesc">Nama Z-A</option>
+                    <option value="sellingAsc">Harga ↑</option>
+                    <option value="sellingDesc">Harga ↓</option>
+                    <option value="stockAsc">Stok ↑</option>
+                    <option value="stockDesc">Stok ↓</option>
+                </select>
+
+                <!-- Active filters badge -->
+                <span id="activeFilterBadge" class="hidden text-xs bg-primary-container/30 text-primary px-2 py-1 rounded-full font-bold"></span>
+                <button id="clearFiltersBtn" type="button"
+                    class="hidden text-xs text-on-surface-variant hover:text-error transition-colors underline">
+                    Reset filter
+                </button>
+            </div>
+
+            <!-- Table Card -->
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead class="bg-surface-container-low border-b border-outline-variant">
+                            <tr>
+                                <th class="px-5 py-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider w-14"></th>
+                                <th class="px-5 py-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Produk</th>
+                                <th class="px-5 py-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Kategori</th>
+                                <th class="px-5 py-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right">Harga Jual</th>
+                                <th class="px-5 py-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-center">Stok</th>
+                                <th class="px-5 py-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-center">Status</th>
+                                <th class="px-5 py-3 font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider text-right">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productTableBody" class="divide-y divide-outline-variant/40">
+                            <tr>
+                                <td colspan="7" class="text-center py-16 text-on-surface-variant text-sm">
+                                    <span class="material-symbols-outlined animate-spin text-primary text-3xl block mb-2">refresh</span>
+                                    Memuat data...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Table Footer / Pagination -->
+                <div class="px-5 py-3 bg-surface-container-low border-t border-outline-variant flex items-center justify-between text-sm">
+                    <div class="flex items-center gap-4">
+                        <span id="tableInfo" class="text-on-surface-variant text-xs">—</span>
+                        <div class="flex items-center gap-2">
+                            <label class="text-xs text-on-surface-variant">Baris per halaman:</label>
+                            <select id="pageSizeSelect" class="text-xs bg-transparent border border-outline-variant rounded px-2 py-0.5 outline-none cursor-pointer">
+                                <option value="20">20</option>
+                                <option value="50">50</option>
+                                <option value="100">100</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <button id="firstPageBtn" type="button" class="p-1.5 hover:bg-surface-container-high rounded disabled:opacity-30 transition-colors" disabled>
+                            <span class="material-symbols-outlined text-[18px]">first_page</span>
+                        </button>
+                        <button id="prevPageBtn" type="button" class="p-1.5 hover:bg-surface-container-high rounded disabled:opacity-30 transition-colors" disabled>
+                            <span class="material-symbols-outlined text-[18px]">chevron_left</span>
+                        </button>
+                        <div id="pageNumbers" class="flex gap-1"></div>
+                        <button id="nextPageBtn" type="button" class="p-1.5 hover:bg-surface-container-high rounded disabled:opacity-30 transition-colors">
+                            <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+                        </button>
+                        <button id="lastPageBtn" type="button" class="p-1.5 hover:bg-surface-container-high rounded disabled:opacity-30 transition-colors">
+                            <span class="material-symbols-outlined text-[18px]">last_page</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script type="module" src="./manajemenproduk.js"></script>
+</body>
+</html>

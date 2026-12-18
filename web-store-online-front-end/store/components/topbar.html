@@ -1,0 +1,36 @@
+<header class="bg-surface sticky top-0 z-50 transition-all duration-300 border-b border-outline/5 shadow-sm">
+    <nav class="flex justify-between items-center px-4 md:px-16 w-full max-w-[1400px] mx-auto h-20">
+            <!-- Brand -->
+        <a class="font-headline-lg text-headline-lg font-bold tracking-tight text-primary" data-path="HOME" data-string="appName" id="title"></a>
+            <!-- Desktop Nav Links -->
+        <div class="hidden md:flex items-center space-x-8">
+            <a class="text-on-surface-variant font-medium hover:text-primary-container transition-colors duration-200 font-label-md text-label-md"
+                data-path="STORAGE" data-string="user.topbar.pageone"></a>
+            <a class="text-on-surface-variant font-medium hover:text-primary-container transition-colors duration-200 font-label-md text-label-md"
+                data-path="CLEANINGTOOLS" data-string="user.topbar.pagetwo"></a>
+            <a class="text-on-surface-variant font-medium hover:text-primary-container transition-colors duration-200 font-label-md text-label-md"
+                data-path="CONVENIENCE" data-string="user.topbar.pagethree"></a>
+            <a class="text-on-surface-variant font-medium hover:text-primary-container transition-colors duration-200 font-label-md text-label-md"
+                data-path="HOMELECTRONICS" data-string="user.topbar.pagefour"></a>
+            <a class="text-on-surface-variant font-medium hover:text-primary-container transition-colors duration-200 font-label-md text-label-md"
+                data-path="KITCHEN" data-string="user.topbar.pagefive"></a>
+            <a class="text-on-surface-variant font-medium hover:text-primary-container transition-colors duration-200 font-label-md text-label-md"
+                data-path="BATHROOM" data-string="user.topbar.pagesix"></a>    
+        </div>
+            <!-- Trailing Actions -->
+        <div class="flex items-center space-x-4 md:space-x-6">
+            <button class="material-symbols-outlined text-primary hover:opacity-80 transition-all"
+                    data-icon="search">search</button>
+            <button class="relative material-symbols-outlined text-primary hover:opacity-80 transition-all" data-icon="shopping_cart" onclick="window.location.href = window.PATH.SHOPPINGCART">shopping_cart
+                <span class="absolute -top-1 -right-1 bg-tertiary-container text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold" style="display:none"></span>
+            </button>
+            <button class="hidden sm:flex items-center space-x-3 relative material-symbols-outlined text-primary hover:opacity-80 transition-all" data-icon="language" onclick="window.location.href = window.PATH.LANGUAGE">language</button>
+            <button class="hidden sm:flex items-center space-x-3 relative material-symbols-outlined text-primary hover:opacity-80 transition-all" data-icon="account_circle" onclick="window.location.href = window.PATH.ACCOUNT">account_circle</button>
+            <div class="hidden sm:flex items-center space-x-3" data-topbar-auth>
+                <button id="topbar-login-btn" class="px-5 py-2 font-label-md text-label-md text-primary hover:bg-surface-container transition-colors rounded-lg" onclick="window.location.href = window.PATH.LOGIN_REGISTER;">Login</button>
+                <button id="topbar-register-btn" class="px-5 py-2 font-label-md text-label-md bg-primary text-white hover:bg-primary-container transition-all rounded-lg active:scale-95" onclick="window.location.href = window.PATH.LOGIN_REGISTER;">Daftar</button>
+            </div>
+            <button class="md:hidden material-symbols-outlined text-primary" data-icon="menu">menu</button>
+        </div>
+    </nav>
+</header>

@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html class="light" lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title data-string="title"></title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Work+Sans:wght@400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@100..900&family=Work+Sans:wght@100..900&display=swap"
+        rel="stylesheet" />
+    <!-- Configuration -->
+    <script src="../security/auth-guard.js"></script>
+    <script src="../constants/store-config.js"></script>
+    <script src="../constants/path.js"></script>
+    <!--Language-->
+    <script src="../constants/id.js"></script>
+    <script src="../constants/en.js"></script>
+    <script src="../constants/string-loader.js"></script>
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#e3e3de",
+                        "inverse-on-surface": "#f3f0eb",
+                        "primary-fixed": "#c0f0ad",
+                        "inverse-surface": "#31302d",
+                        "surface": "#fcf9f4",
+                        "surface-dim": "#dcdad5",
+                        "secondary-container": "#e0e0db",
+                        "error-container": "#ffdad6",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-container": "#fff0e5",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#90663b",
+                        "on-primary-container": "#d3ffc1",
+                        "surface-container-high": "#eae8e3",
+                        "on-surface": "#1c1c19",
+                        "on-secondary-container": "#62635f",
+                        "on-tertiary-fixed": "#2c1600",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#f0bd8b",
+                        "secondary-fixed-dim": "#c6c7c2",
+                        "secondary": "#5d5f5b",
+                        "surface-variant": "#e5e2dd",
+                        "on-primary-fixed": "#022100",
+                        "on-secondary-fixed": "#1a1c19",
+                        "primary-container": "#4f7942",
+                        "tertiary-fixed": "#ffdcbd",
+                        "background": "#fcf9f4",
+                        "surface-container-highest": "#e5e2dd",
+                        "primary": "#37602c",
+                        "on-background": "#1c1c19",
+                        "outline-variant": "#c2c9bb",
+                        "error": "#ba1a1a",
+                        "surface-tint": "#3f6833",
+                        "outline": "#73796d",
+                        "surface-container-low": "#f6f3ee",
+                        "primary-fixed-dim": "#a4d393",
+                        "on-error": "#ffffff",
+                        "on-surface-variant": "#42493e",
+                        "surface-bright": "#fcf9f4",
+                        "surface-container": "#f0ede9",
+                        "on-primary-fixed-variant": "#28501e",
+                        "inverse-primary": "#a4d393",
+                        "on-tertiary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "12px",
+                        "gutter": "24px",
+                        "margin-desktop": "48px",
+                        "stack-lg": "48px",
+                        "margin-mobile": "16px",
+                        "base": "8px",
+                        "stack-md": "24px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Manrope"],
+                        "body-lg": ["Work Sans"],
+                        "headline-xl": ["Manrope"],
+                        "label-md": ["Work Sans"],
+                        "body-md": ["Work Sans"],
+                        "headline-md": ["Manrope"],
+                        "label-sm": ["Work Sans"],
+                        "headline-lg-mobile": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "500" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        body {
+            background-color: #fcf9f4;
+            color: #1c1c19;
+            font-family: 'Work Sans', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="overflow-x-hidden bg-background text-on-surface">
+    <!-- SideNavBar -->
+    <aside
+        class="fixed left-0 top-0 h-screen w-64 bg-surface-container-low border-r border-outline-variant flex flex-col p-4 space-y-2 z-50">
+        <div class="px-2 py-4 mb-6">
+            <p class="font-label-md text-label-md text-on-surface-variant opacity-70" data-string="mini">Loading...</p>
+            <h1 class="font-headline-lg text-headline-lg font-bold tracking-tight text-primary" data-string="appName"
+                font-bold>Loading...</h1>
+            <p class="font-label-md text-label-md text-on-surface-variant opacity-70" data-string="companyIdentity">
+                Loading...</p>
+        </div>
+        <nav class="flex-grow space-y-1" id="sidebar-nav" data-sidebar-nav data-active-nav="DASHBOARD">
+            <!-- Navigation items dimuat otomatis oleh components/sidebar-nav.js -->
+        </nav>
+        <!--ADMIN PROFIL-->
+        <button onclick="window.location.href = window.PATH.PROFILE;" class="w-full text-left">
+            <div class="p-0,5 bg-surface-container mt-auto">
+                <div class="flex items-center gap-3 p-2 rounded-lg bg-surface-container-highest">
+                    <div id="sidebar-avatar" data-admin-avatar
+                        class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-xs">
+                        AD</div>
+                    <div class="flex flex-col min-w-0">
+                        <span id="sidebar-username" data-admin-username class="text-label-sm font-bold truncate">Memuat...</span>
+                        <span class="text-[10px] text-on-surface-variant opacity-70"
+                            data-string="admin.overview.sa"></span>
+                        <span id="sidebar-email" data-admin-email
+                            class="font-label-sm text-label-sm text-on-surface-variant truncate">Memuat...</span>
+                    </div>
+                </div>
+            </div>
+        </button>
+        <!-- Shared Sidebar Components -->
+        <script src="../components/sidebar-nav.js"></script>
+        <script src="../components/sidebar-profile.js"></script>
+    </aside>
+    <!-- Main Content Area -->
+    <main class="ml-64 min-h-screen flex flex-col bg-background">
+        <!-- Top Bar -->
+        <header
+            class="h-20 bg-surface flex items-center justify-between px-margin-desktop border-b border-outline-variant sticky top-0 z-40">
+            <div class="flex items-center gap-stack-sm">
+                <h1 class="font-headline-md text-headline-md text-on-surface" data-string="welcome"></h1>
+            </div>
+            <div class="flex items-center gap-6">
+                <button id="topbar-lang-btn" title="Ganti bahasa"
+                    class="relative p-2 text-on-surface-variant hover:bg-surface-container rounded-full transition-colors">
+                    <span class="material-symbols-outlined">language</span>
+                </button>
+                <button id="topbar-notif-btn" title="Pesanan tertunda"
+                    class="relative p-2 text-on-surface-variant hover:bg-surface-container rounded-full transition-colors">
+                    <span class="material-symbols-outlined">notifications</span>
+                    <span id="notif-badge"
+                        class="absolute top-1 right-1 min-w-[16px] h-4 px-1 bg-error text-on-error text-[10px] font-bold rounded-full border-2 border-surface items-center justify-center"
+                        style="display:none"></span>
+                </button>
+                <div class="h-8 w-px bg-outline-variant"></div>
+                <div class="flex items-center gap-3">
+                    <div class="text-right hidden sm:block">
+                        <p id="topbar-username" class="text-label-md font-bold text-on-surface">Memuat...</p>
+                        <p class="text-[10px] text-on-surface-variant">Online</p>
+                    </div>
+                    <div id="topbar-avatar"
+                        class="w-10 h-10 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center font-bold text-sm text-on-surface-variant">
+                        <span class="material-symbols-outlined text-on-surface-variant">account_circle</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <div class="p-margin-desktop flex-1">
+            <!-- Header Section -->
+            <header class="mb-stack-lg flex justify-between items-end">
+                <div>
+                    <h2 class="font-headline-lg text-headline-lg text-on-surface" data-string="admin.sidebar.overview">
+                    </h2>
+                    <p class="font-body-md text-body-md text-on-surface-variant" data-string="admin.overview.monitor">
+                    </p>
+                </div>
+                <div class="flex gap-stack-sm">
+                    <button id="period-toggle-btn" title="Klik untuk ganti rentang waktu"
+                        class="px-4 py-2 border border-outline text-on-surface rounded-lg font-label-md text-label-md flex items-center gap-2 hover:bg-surface-container-high transition-colors">
+                        <span class="material-symbols-outlined text-[20px]">calendar_today</span>
+                        <span id="period-label" data-string="admin.overview.ld"></span>
+                    </button>
+                    <button id="export-report-btn"
+                        class="px-4 py-2 bg-primary text-on-primary rounded-lg font-label-md text-label-md flex items-center gap-2 hover:opacity-90 transition-opacity">
+                        <span class="material-symbols-outlined text-[20px]">download</span>
+                        <span data-string="admin.overview.er"></span>
+                    </button>
+                </div>
+            </header>
+            <!-- Metric Grid -->
+            <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter mb-stack-lg">
+                <!-- Metric Card 1 -->
+                <div
+                    class="p-6 bg-surface-container-lowest rounded-xl border border-outline-variant/30 flex flex-col gap-2">
+                    <div class="flex justify-between items-start">
+                        <span class="p-2 bg-primary-container/10 text-primary rounded-lg">
+                            <span class="material-symbols-outlined">payments</span>
+                        </span>
+                        <span id="stat-revenue-badge"
+                            class="font-label-sm text-label-sm text-primary flex items-center">
+                            <span class="material-symbols-outlined text-sm">hourglass_empty</span> Memuat...
+                        </span>
+                    </div>
+                    <p class="font-label-md text-label-md text-on-surface-variant mt-2"
+                        data-string="admin.overview.totalPendapatan"></p>
+                    <h3 id="stat-revenue" class="font-headline-md text-headline-md font-bold">Memuat...</h3>
+                </div>
+                <!-- Metric Card 2 -->
+                <div
+                    class="p-6 bg-surface-container-lowest rounded-xl border border-outline-variant/30 flex flex-col gap-2">
+                    <div class="flex justify-between items-start">
+                        <span class="p-2 bg-tertiary-container/10 text-tertiary rounded-lg">
+                            <span class="material-symbols-outlined">shopping_bag</span>
+                        </span>
+                        <span id="stat-orders-badge" class="font-label-sm text-label-sm text-primary flex items-center">
+                            <span class="material-symbols-outlined text-sm">hourglass_empty</span> Memuat...
+                        </span>
+                    </div>
+                    <p class="font-label-md text-label-md text-on-surface-variant mt-2"
+                        data-string="admin.overview.totalPesanan"></p>
+                    <h3 id="stat-orders" class="font-headline-md text-headline-md font-bold">Memuat...</h3>
+                </div>
+                <!-- Metric Card 3 -->
+                <div
+                    class="p-6 bg-surface-container-lowest rounded-xl border border-outline-variant/30 flex flex-col gap-2">
+                    <div class="flex justify-between items-start">
+                        <span class="p-2 bg-error-container/20 text-error rounded-lg">
+                            <span class="material-symbols-outlined">inventory</span>
+                        </span>
+                        <span id="stat-outofstock-badge"
+                            class="font-label-sm text-label-sm text-error flex items-center">
+                            <span class="material-symbols-outlined text-sm">warning</span> Memuat...
+                        </span>
+                    </div>
+                    <p class="font-label-md text-label-md text-on-surface-variant mt-2"
+                        data-string="admin.overview.totalProdukHabis"></p>
+                    <h3 id="stat-outofstock" class="font-headline-md text-headline-md font-bold">Memuat...</h3>
+                </div>
+                <!-- Metric Card 4 -->
+                <div
+                    class="p-6 bg-surface-container-lowest rounded-xl border border-outline-variant/30 flex flex-col gap-2">
+                    <div class="flex justify-between items-start">
+                        <span class="p-2 bg-secondary-container text-secondary rounded-lg">
+                            <span class="material-symbols-outlined">person</span>
+                        </span>
+                        <span id="stat-users-badge" class="font-label-sm text-label-sm text-primary flex items-center">
+                            <span class="material-symbols-outlined text-sm">person_add</span> Memuat...
+                        </span>
+                    </div>
+                    <p class="font-label-md text-label-md text-on-surface-variant mt-2"
+                        data-string="admin.overview.totalUser"></p>
+                    <h3 id="stat-users" class="font-headline-md text-headline-md font-bold">Memuat...</h3>
+                </div>
+            </section>
+            <!-- Asymmetric Content Layout -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+                <!-- Recent Activity Table (Span 2) -->
+                <section
+                    class="lg:col-span-2 bg-surface-container-low rounded-2xl p-6 border border-outline-variant/20">
+                    <div class="flex justify-between items-center mb-6">
+                        <h4 class="font-headline-md text-headline-md" data-string="admin.overview.atlog"></h4>
+                        <button id="see-all-activity-btn"
+                            class="text-primary font-label-md text-label-md hover:underline transition-all cursor-pointer"
+                            data-string="admin.overview.seeAll"></button>
+                    </div>
+                    <div class="overflow-hidden">
+                        <table class="w-full text-left">
+                            <thead>
+                                <tr class="border-b border-outline-variant text-on-surface-variant">
+                                    <th class="pb-4 font-label-sm text-label-sm uppercase tracking-widest"
+                                        data-string="admin.overview.a"></th>
+                                    <th class="pb-4 font-label-sm text-label-sm uppercase tracking-widest"
+                                        data-string="admin.overview.d"></th>
+                                    <th class="pb-4 font-label-sm text-label-sm uppercase tracking-widest text-right"
+                                        data-string="admin.overview.w">
+                                    </th>
+                                </tr>
+                            </thead>
+                            <!-- Aktivitas terbaru: pesanan asli dari backend -->
+                            <tbody id="activity-tbody" class="divide-y divide-outline-variant/40">
+                                <tr>
+                                    <td colspan="3" class="py-4 text-sm text-on-surface-variant">Memuat aktivitas
+                                        terbaru...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                <!-- Side Bento Column -->
+                <aside class="flex flex-col gap-gutter">
+                    <!-- Low Stock Alert Card -->
+                    <div class="bg-error-container/10 border border-error/20 rounded-2xl p-6 flex flex-col gap-4">
+                        <div class="flex items-center gap-2 text-error">
+                            <span class="material-symbols-outlined">warning</span>
+                            <h5 class="font-label-md text-label-md font-bold">Peringatan Stok</h5>
+                        </div>
+                        <div id="lowstock-list" class="space-y-3">
+                            <p class="text-sm text-on-surface-variant">Memuat data stok...</p>
+                        </div>
+                        <button id="restock-now-btn"
+                            class="mt-2 w-full py-2 bg-error text-on-error rounded-lg text-sm font-bold hover:opacity-90 transition-opacity cursor-pointer"
+                            data-string="admin.overview.restockNow">
+                        </button>
+                    </div>
+                    <!-- Quick Actions Card -->
+                    <div
+                        class="bg-surface-container-high rounded-2xl p-6 border border-outline-variant/30 flex flex-col gap-4">
+                        <h5 class="font-label-md text-label-md font-bold text-on-surface-variant uppercase tracking-widest"
+                            data-string="admin.overview.quickActions"></h5>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button id="qa-add-product"
+                                class="flex flex-col items-center justify-center gap-2 p-4 bg-surface rounded-xl border border-outline-variant hover:border-primary transition-all group cursor-pointer">
+                                <span
+                                    class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">add_box</span>
+                                <span class="text-xs font-bold text-center" data-string="admin.overview.pn"></span>
+                            </button>
+                            <button id="qa-orders"
+                                class="flex flex-col items-center justify-center gap-2 p-4 bg-surface rounded-xl border border-outline-variant hover:border-primary transition-all group cursor-pointer">
+                                <span
+                                    class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">list_alt</span>
+                                <span class="text-xs font-bold text-center"
+                                    data-string="admin.overview.cekPesanan"></span>
+                            </button>
+                            <button id="qa-customers"
+                                class="flex flex-col items-center justify-center gap-2 p-4 bg-surface rounded-xl border border-outline-variant hover:border-primary transition-all group cursor-pointer">
+                                <span
+                                    class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">person_add</span>
+                                <span class="text-xs font-bold text-center"
+                                    data-string="admin.overview.addPelanggan"></span>
+                            </button>
+                            <button id="qa-research"
+                                class="flex flex-col items-center justify-center gap-2 p-4 bg-surface rounded-xl border border-outline-variant hover:border-primary transition-all group cursor-pointer">
+                                <span
+                                    class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">analytics</span>
+                                <span class="text-xs font-bold text-center"
+                                    data-string="admin.overview.lihatRiset"></span>
+                            </button>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+    <!-- Ambient Micro-interactions -->
+    <script>
+        // ===== DATA DASHBOARD ASLI DARI BACKEND =====
+        const DASH_API = 'http://localhost:5000/api';
+        let dashOrdersAll = [];
+        let dashPeriod30 = true;
+
+        async function dashFetchJson(url) {
+            const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
+            const json = await res.json();
+            if (!json.success) throw new Error(json.message || 'Gagal memuat data');
+            return json.data;
+        }
+
+        function dashSetText(id, text) {
+            const el = document.getElementById(id);
+            if (el) el.textContent = text;
+        }
+
+        function dashSetBadge(id, text, icon) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.innerHTML = '<span class="material-symbols-outlined text-sm">' + icon + '</span> ' + text;
+        }
+
+        // Hitung ulang metrik pesanan sesuai rentang waktu terpilih (30 hari / semua)
+        function dashRefreshOrderStats() {
+            const cutoff = dashPeriod30 ? Date.now() - 30 * 24 * 60 * 60 * 1000 : 0;
+            const scoped = dashOrdersAll.filter((o) => new Date(o.createdAt).getTime() >= cutoff);
+            const revenue = scoped
+                .filter((o) => o.orderStatus !== 'CANCELLED')
+                .reduce((sum, o) => sum + Number(o.totalAmount || 0), 0);
+            dashSetText('stat-revenue', dashFormatIDR(revenue));
+            dashSetText('stat-orders', scoped.length.toLocaleString('id-ID'));
+            const pending = dashOrdersAll.filter((o) => o.orderStatus === 'PENDING').length;
+            const completed = dashOrdersAll.filter((o) => o.orderStatus === 'COMPLETED').length;
+            dashSetBadge('stat-revenue-badge', completed + ' selesai', 'task_alt');
+            dashSetBadge('stat-orders-badge', pending + ' tertunda', 'hourglass_empty');
+            // Badge notifikasi = jumlah pesanan tertunda
+            const badge = document.getElementById('notif-badge');
+            if (badge) {
+                badge.textContent = String(pending);
+                badge.style.display = pending > 0 ? 'flex' : 'none';
+            }
+        }
+
+        // Ekspor laporan pesanan asli ke file CSV
+        function dashExportCsv() {
+            if (!dashOrdersAll.length) return;
+            const rows = [['Order ID', 'Pelanggan', 'Email', 'Telepon', 'Status', 'Total', 'Tanggal']];
+            dashOrdersAll.forEach((o) => rows.push([
+                o.orderId, o.customerName, o.customerEmail, o.customerPhone,
+                o.orderStatus, o.totalAmount, new Date(o.createdAt).toLocaleString('id-ID')
+            ]));
+            const csv = rows.map((r) => r.map((v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"').join(',')).join('\n');
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+            link.download = 'laporan-pesanan.csv';
+            link.click();
+            URL.revokeObjectURL(link.href);
+        }
+
+        // Navigasi tombol-tombol dashboard ke halaman terkait
+        function dashWireButtons() {
+            const navActions = {
+                'topbar-notif-btn': 'ORDER',
+                'see-all-activity-btn': 'ORDER',
+                'restock-now-btn': 'MASTER_DATA',
+                'qa-add-product': 'MASTER_DATA',
+                'qa-orders': 'ORDER',
+                'qa-customers': 'USER',
+                'qa-research': 'MASTER_DATA'
+            };
+            Object.keys(navActions).forEach((id) => {
+                const el = document.getElementById(id);
+                if (el) el.addEventListener('click', () => {
+                    const key = navActions[id];
+                    if (window.PATH && window.PATH[key]) window.location.href = window.PATH[key];
+                });
+            });
+
+            // Ganti rentang waktu: 30 hari terakhir <-> semua waktu
+            const periodBtn = document.getElementById('period-toggle-btn');
+            if (periodBtn) periodBtn.addEventListener('click', () => {
+                dashPeriod30 = !dashPeriod30;
+                const label = document.getElementById('period-label');
+                if (label) {
+                    const isEn = window.CURRENT_LANGUAGE !== 'id';
+                    label.textContent = dashPeriod30
+                        ? (isEn ? 'Last 30 Days' : '30 Hari Terakhir')
+                        : (isEn ? 'All Time' : 'Semua Waktu');
+                }
+                dashRefreshOrderStats();
+            });
+
+            // Ekspor laporan CSV
+            const exportBtn = document.getElementById('export-report-btn');
+            if (exportBtn) exportBtn.addEventListener('click', dashExportCsv);
+
+            // Ganti bahasa (id <-> en) memakai mekanisme string-loader yang sudah ada
+            const langBtn = document.getElementById('topbar-lang-btn');
+            if (langBtn) langBtn.addEventListener('click', () => {
+                const current = localStorage.getItem('web_store_online_lang') || 'en';
+                localStorage.setItem('web_store_online_lang', current === 'id' ? 'en' : 'id');
+                window.location.reload();
+            });
+        }
+
+        function dashEscape(value) {
+            return String(value == null ? '' : value)
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        function dashFormatIDR(value) {
+            return 'IDR ' + Number(value || 0).toLocaleString('id-ID');
+        }
+
+        function dashRelativeTime(iso) {
+            const minutes = Math.floor((Date.now() - new Date(iso).getTime()) / 60000);
+            if (minutes < 1) return 'Baru saja';
+            if (minutes < 60) return minutes + ' menit yang lalu';
+            const hours = Math.floor(minutes / 60);
+            if (hours < 24) return hours + ' jam yang lalu';
+            return Math.floor(hours / 24) + ' hari yang lalu';
+        }
+
+        function dashRenderActivity(orders) {
+            const tbody = document.getElementById('activity-tbody');
+            if (!tbody) return;
+            if (!orders.length) {
+                tbody.innerHTML = '<tr><td colspan="3" class="py-4 text-sm text-on-surface-variant">Belum ada pesanan masuk.</td></tr>';
+                return;
+            }
+            const statusStyle = {
+                PENDING: 'bg-secondary-container text-on-secondary-container',
+                PROCESSING: 'bg-primary-container text-on-primary-container',
+                COMPLETED: 'bg-tertiary-container text-on-tertiary-container',
+                CANCELLED: 'bg-error-container text-on-error-container'
+            };
+            tbody.innerHTML = orders.map((o) => {
+                const name = dashEscape(o.customerName || 'Pelanggan');
+                const initial = name.substring(0, 1).toUpperCase();
+                const style = statusStyle[o.orderStatus] || statusStyle.PENDING;
+                const itemCount = (o.items || []).reduce((n, it) => n + Number(it.qty || 1), 0);
+                return '<tr class="group hover:bg-surface-variant/30 transition-colors">' +
+                    '<td class="py-4"><div class="flex items-center gap-3">' +
+                    '<div class="w-8 h-8 rounded-full ' + style + ' flex items-center justify-center font-bold text-xs">' + initial + '</div>' +
+                    '<div><p class="font-label-md text-label-md font-bold">' + name + '</p>' +
+                    '<p class="text-xs text-on-surface-variant">' + dashEscape(o.orderStatus || '-') + '</p></div>' +
+                    '</div></td>' +
+                    '<td class="py-4"><p class="font-body-md text-body-md">Pesanan <span class="font-semibold">#' +
+                    dashEscape(o.orderId) + '</span> (' + itemCount + ' item · ' + dashFormatIDR(o.totalAmount) + ')</p></td>' +
+                    '<td class="py-4 text-right"><p class="text-xs text-on-surface-variant">' + dashRelativeTime(o.createdAt) + '</p></td>' +
+                    '</tr>';
+            }).join('');
+        }
+
+        function dashRenderLowStock(products) {
+            const wrap = document.getElementById('lowstock-list');
+            if (!wrap) return;
+            if (!products.length) {
+                wrap.innerHTML = '<p class="text-sm text-on-surface-variant">Semua stok produk aman.</p>';
+                return;
+            }
+            wrap.innerHTML = products.map((p) => {
+                const stock = Number(p.stock || 0);
+                const min = Number(p.minimumStock || 0);
+                const pct = min > 0 ? Math.min(100, Math.round((stock / min) * 100)) : 0;
+                return '<div class="flex justify-between items-center text-sm">' +
+                    '<span class="text-on-surface">' + dashEscape(p.name || 'Produk') + '</span>' +
+                    '<span class="font-bold text-error">' + stock + ' pcs</span></div>' +
+                    '<div class="w-full bg-error-container/30 h-1.5 rounded-full overflow-hidden">' +
+                    '<div class="bg-error h-full" style="width:' + pct + '%"></div></div>';
+            }).join('');
+        }
+
+        async function loadDashboardData() {
+            // Pesanan: pendapatan, total, aktivitas terbaru
+            try {
+                const orderData = await dashFetchJson(DASH_API + '/admin/orders?limit=200');
+                dashOrdersAll = orderData.orders || [];
+                dashRefreshOrderStats();
+                dashRenderActivity(dashOrdersAll.slice(0, 5));
+            } catch (e) {
+                console.error('Gagal memuat data pesanan:', e);
+                dashSetText('stat-revenue', '—');
+                dashSetText('stat-orders', '—');
+            }
+
+            // Produk: stok habis & stok rendah
+            try {
+                const products = await dashFetchJson(DASH_API + '/admin/master-products?limit=200');
+                const outOfStock = products.filter((p) => Number(p.stock) === 0);
+                const lowStock = products
+                    .filter((p) => Number(p.stock) <= Number(p.minimumStock || 0))
+                    .sort((a, b) => Number(a.stock) - Number(b.stock));
+                dashSetText('stat-outofstock', String(outOfStock.length));
+                dashSetBadge('stat-outofstock-badge', outOfStock.length + ' Produk', 'warning');
+                dashRenderLowStock(lowStock.slice(0, 4));
+            } catch (e) {
+                console.error('Gagal memuat data produk:', e);
+                dashSetText('stat-outofstock', '—');
+            }
+
+            // Pelanggan
+            try {
+                const custData = await dashFetchJson(DASH_API + '/admin/customers?limit=1');
+                dashSetText('stat-users', Number((custData.stats && custData.stats.total) || 0).toLocaleString('id-ID'));
+                dashSetBadge('stat-users-badge', ((custData.stats && custData.stats.active) || 0) + ' aktif', 'person_add');
+            } catch (e) {
+                console.error('Gagal memuat data pelanggan:', e);
+                dashSetText('stat-users', '—');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // ===== LOAD ADMIN DATA DARI STORAGE =====
+            const adminRaw = localStorage.getItem('adminData') || sessionStorage.getItem('adminData');
+            if (adminRaw) {
+                try {
+                    const admin = JSON.parse(adminRaw);
+                    const initials = (admin.username || 'AD').substring(0, 2).toUpperCase();
+
+                    // Sidebar
+                    const sidebarAvatar = document.getElementById('sidebar-avatar');
+                    const sidebarUsername = document.getElementById('sidebar-username');
+                    const sidebarEmail = document.getElementById('sidebar-email');
+                    if (sidebarAvatar) sidebarAvatar.textContent = initials;
+                    if (sidebarUsername) sidebarUsername.textContent = admin.username || 'Admin';
+                    if (sidebarEmail) sidebarEmail.textContent = admin.email || '-';
+
+                    // Topbar
+                    const topbarUsername = document.getElementById('topbar-username');
+                    const topbarAvatar = document.getElementById('topbar-avatar');
+                    if (topbarUsername) topbarUsername.textContent = admin.username || 'Administrator';
+                    if (topbarAvatar) topbarAvatar.innerHTML = `<span class='font-bold text-sm'>${initials}</span>`;
+                } catch (e) {
+                    console.warn('Gagal parsing adminData:', e);
+                }
+            } else {
+                // Jika tidak ada data sesi, redirect ke login
+                window.location.href = '../login.html';
+            }
+
+            // ===== MUAT DATA ASLI DASHBOARD =====
+            dashWireButtons();
+            loadDashboardData();
+
+            // ===== ANIMASI ENTRANCE =====
+            const cards = document.querySelectorAll('section > div, section > aside > div, main > header');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(10px)';
+                card.style.transition = 'all 0.5s ease-out';
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 100 * index);
+            });
+
+            // ===== RIPPLE EFFECT =====
+            const buttons = document.querySelectorAll('button');
+            buttons.forEach(btn => {
+                btn.addEventListener('click', function (e) {
+                    const rect = this.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+
+                    const ripple = document.createElement('span');
+                    ripple.style.position = 'absolute';
+                    ripple.style.width = '1px';
+                    ripple.style.height = '1px';
+                    ripple.style.background = 'rgba(255,255,255,0.3)';
+                    ripple.style.left = `${x}px`;
+                    ripple.style.top = `${y}px`;
+                    ripple.style.borderRadius = '50%';
+                    ripple.style.transform = 'scale(0)';
+                    ripple.style.transition = 'transform 0.5s ease-out, opacity 0.5s';
+                    ripple.style.pointerEvents = 'none';
+
+                    this.style.position = 'relative';
+                    this.style.overflow = 'hidden';
+                    this.appendChild(ripple);
+
+                    setTimeout(() => {
+                        ripple.style.transform = 'scale(200)';
+                        ripple.style.opacity = '0';
+                    }, 10);
+
+                    setTimeout(() => ripple.remove(), 600);
+                });
+            });
+        });
+
+        // ===== DATA-PATH NAVIGATION =====
+        document.querySelectorAll("[data-path]").forEach(link => {
+            const key = link.dataset.path;
+            if (window.PATH && window.PATH[key]) {
+                link.href = window.PATH[key];
+            }
+        });
+    </script>
+</body>
+
+</html>

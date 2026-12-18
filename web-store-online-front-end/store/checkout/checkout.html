@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html class="light" lang="id" style="">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Checkout - WEB STORE ONLINE</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;family=Work+Sans:wght@400;500;600&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet">
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed": "#022100",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#5d5f5b",
+                        "on-secondary-container": "#62635f",
+                        "tertiary-fixed": "#ffdcbd",
+                        "primary-fixed-dim": "#a4d393",
+                        "on-background": "#1c1c19",
+                        "error": "#ba1a1a",
+                        "error-container": "#ffdad6",
+                        "primary-fixed": "#c0f0ad",
+                        "primary-container": "#4f7942",
+                        "secondary-fixed": "#e3e3de",
+                        "surface-container": "#f0ede9",
+                        "on-tertiary-container": "#fff0e5",
+                        "surface-bright": "#fcf9f4",
+                        "on-tertiary-fixed-variant": "#623f18",
+                        "background": "#fcf9f4",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed-variant": "#454744",
+                        "surface-container-high": "#eae8e3",
+                        "surface": "#fcf9f4",
+                        "surface-variant": "#e5e2dd",
+                        "tertiary": "#744e26",
+                        "outline-variant": "#c2c9bb",
+                        "surface-container-highest": "#e5e2dd",
+                        "on-surface": "#1c1c19",
+                        "primary": "#37602c",
+                        "surface-tint": "#3f6833",
+                        "outline": "#73796d",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#a4d393",
+                        "on-error-container": "#93000a",
+                        "surface-dim": "#dcdad5",
+                        "on-secondary-fixed": "#1a1c19",
+                        "tertiary-container": "#90663b",
+                        "inverse-on-surface": "#f3f0eb",
+                        "on-tertiary-fixed": "#2c1600",
+                        "inverse-surface": "#31302d",
+                        "surface-container-low": "#f6f3ee",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#c6c7c2",
+                        "tertiary-fixed-dim": "#f0bd8b",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-container": "#d3ffc1",
+                        "on-primary-fixed-variant": "#28501e",
+                        "secondary-container": "#e0e0db",
+                        "on-surface-variant": "#42493e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "stack-md": "24px",
+                        "stack-lg": "48px",
+                        "gutter": "24px",
+                        "stack-sm": "12px",
+                        "margin-mobile": "16px",
+                        "margin-desktop": "48px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Manrope"],
+                        "body-md": ["Work Sans"],
+                        "headline-lg": ["Manrope"],
+                        "label-sm": ["Work Sans"],
+                        "label-md": ["Work Sans"],
+                        "headline-xl": ["Manrope"],
+                        "headline-lg-mobile": ["Manrope"],
+                        "body-lg": ["Work Sans"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        body {
+            background-color: #fcf9f4;
+            color: #1c1c19;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .form-input-focus:focus {
+            outline: none;
+            border-color: #37602c;
+            box-shadow: 0 0 0 1px #37602c;
+        }
+
+        .shipping-card.active {
+            border-color: #37602c;
+            background-color: rgba(55, 96, 44, 0.05);
+        }
+    </style>
+</head>
+
+<body class="font-body-md text-body-md">
+    <!-- Top Navigation Anchor (As per JSON) -->
+    <header class="w-full top-0 bg-background border-b border-outline-variant/10 z-50">
+        <div
+            class="flex justify-center items-center py-stack-sm px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+            <h1 class="font-headline-md text-headline-md tracking-tight font-bold text-primary"><a
+                    class="font-headline-lg text-headline-lg font-bold tracking-tight text-primary"
+                    href="https://app-companion-430619.appspot.com/projects/17556730236004705682?pli=1&amp;usegapi=1&amp;jsh=m%3B%2F_%2Fscs%2Fabc-static%2F_%2Fjs%2Fk%3Dgapi.lb.en.9vdPKhB0RUg.O%2Fd%3D1%2Frs%3DAHpOoo97anj7zZ432JcN58tqJJp_A6WeOw%2Fm%3D__features__#"
+                    style="--tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / 0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; color: rgb(55, 96, 44); font-size: 32px; line-height: 40px; --tw-text-opacity: 1; outline: none !important; box-shadow: none !important;">WEB STORE ONLINE</a></h1>
+        </div>
+    </header>
+    <main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-stack-md md:py-stack-lg">
+        <!-- Guest Checkout Banner -->
+        <div
+            class="mb-stack-md p-stack-sm rounded-lg bg-surface-container-low border border-outline-variant/10 flex items-center gap-base">
+            <span class="material-symbols-outlined text-primary">person_outline</span>
+            <p class="font-label-md text-on-surface-variant">
+                Checkout sebagai Tamu. Tidak perlu akun untuk melakukan pembelian.
+            </p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+            <!-- Left Column: Checkout Forms -->
+            <div class="lg:col-span-8 space-y-stack-lg">
+                <!-- Section 1: Alamat Pengiriman -->
+                <section>
+                    <div class="flex items-center gap-base mb-stack-md">
+                        <span class="material-symbols-outlined text-primary"
+                            style="font-variation-settings: &quot;FILL&quot; 1;">location_on</span>
+                        <h2 class="font-headline-md text-headline-md text-on-surface">Alamat Pengiriman</h2>
+                    </div>
+                    <div class="bg-surface-container-lowest rounded-xl p-stack-md shadow-sm space-y-base">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-base">
+                            <div class="space-y-1">
+                                <label class="font-label-sm text-on-surface-variant" for="nama_lengkap">Nama
+                                    Lengkap</label>
+                                <input
+                                    class="w-full bg-surface-container-low border border-outline-variant/20 rounded-lg p-3 font-body-md form-input-focus transition-all"
+                                    id="nama_lengkap" placeholder="Masukkan nama lengkap" type="text">
+                            </div>
+                            <div class="space-y-1">
+                                <label class="font-label-sm text-on-surface-variant" for="nomor_telepon">Nomor
+                                    Telepon</label>
+                                <input
+                                    class="w-full bg-surface-container-low border border-outline-variant/20 rounded-lg p-3 font-body-md form-input-focus transition-all"
+                                    id="nomor_telepon" placeholder="Contoh: 08123456789" type="tel">
+                            </div>
+                        </div>
+                        <div class="space-y-1">
+                            <label class="font-label-sm text-on-surface-variant" for="kecamatan">Pilih Kecamatan</label>
+                            <div class="relative">
+                                <select
+                                    class="w-full appearance-none bg-surface-container-low border border-outline-variant/20 rounded-lg p-3 font-body-md form-input-focus transition-all pr-10"
+                                    id="kecamatan">
+                                    <option disabled="" selected="" value="">Pilih Kecamatan Anda</option>
+                                    <option value="menteng">Menteng</option>
+                                    <option value="kebayoran">Kebayoran Baru</option>
+                                    <option value="serpong">Serpong</option>
+                                </select>
+                                <span
+                                    class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">expand_more</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- Section 2: Pilih Kurir -->
+                <section>
+                    <div class="flex items-center gap-base mb-stack-md">
+                        <span class="material-symbols-outlined text-primary"
+                            style="font-variation-settings: &quot;FILL&quot; 1;">local_shipping</span>
+                        <h2 class="font-headline-md text-headline-md text-on-surface">Pilih Kurir</h2>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-base">
+                        <!-- Card A: Reguler -->
+                        <div class="shipping-card active cursor-pointer border border-outline-variant/20 rounded-xl p-stack-md transition-all bg-surface-container-lowest hover:border-primary/50"
+                            onclick="selectShipping(this, 15000)">
+                            <div class="flex justify-between items-start mb-2">
+                                <div class="flex flex-col">
+                                    <span class="font-label-md text-primary">Reguler</span>
+                                    <span class="text-on-surface-variant text-label-sm">(2-3 hari)</span>
+                                </div>
+                                <span class="font-label-md text-on-surface">Rp 15.000</span>
+                            </div>
+                            <div class="flex items-center gap-2 mt-4 text-primary opacity-100 check-icon">
+                                <span class="material-symbols-outlined text-[20px]">check_circle</span>
+                                <span class="text-label-sm">Terpilih</span>
+                            </div>
+                        </div>
+                        <!-- Card B: Kargo -->
+                        <div class="shipping-card cursor-pointer border border-outline-variant/20 rounded-xl p-stack-md transition-all bg-surface-container-lowest hover:border-primary/50"
+                            onclick="selectShipping(this, 45000)">
+                            <div class="flex justify-between items-start mb-2">
+                                <div class="flex flex-col">
+                                    <span class="font-label-md text-primary">Kargo</span>
+                                    <span class="text-on-surface-variant text-label-sm">(5-7 hari)</span>
+                                </div>
+                                <span class="font-label-md text-on-surface">Rp 45.000</span>
+                            </div>
+                            <p class="text-label-sm text-on-surface-variant mt-1 italic">Ideal untuk barang besar</p>
+                            <div class="flex items-center gap-2 mt-4 text-primary opacity-0 check-icon">
+                                <span class="material-symbols-outlined text-[20px]">check_circle</span>
+                                <span class="text-label-sm">Terpilih</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            <!-- Right Column: Order Summary -->
+            <div class="lg:col-span-4 lg:sticky lg:top-stack-lg">
+                <div class="bg-surface-container-low rounded-xl p-stack-md shadow-sm border border-outline-variant/10">
+                    <h3 class="font-headline-md text-headline-md text-on-surface mb-stack-md">Ringkasan Pesanan</h3>
+                    <!-- Item List (diisi dari keranjang) -->
+                    <div class="space-y-stack-sm mb-stack-md" data-checkout-items></div>
+                    <!-- Price Breakdown -->
+                    <div class="border-t border-outline-variant/10 pt-stack-sm space-y-2 mb-stack-md">
+                        <div class="flex justify-between text-body-md text-on-surface-variant">
+                            <span class="">Subtotal</span>
+                            <span class="" id="display-subtotal">Rp 0</span>
+                        </div>
+                        <div class="flex justify-between text-body-md text-on-surface-variant">
+                            <span class="">Ongkos Kirim</span>
+                            <span id="display-shipping" class="">Rp 15.000</span>
+                        </div>
+                        <div class="flex justify-between text-body-md text-on-surface-variant">
+                            <span class="">Pajak (11%)</span>
+                            <span class="" id="display-tax">Rp 0</span>
+                        </div>
+                    </div>
+                    <!-- Total -->
+                    <div
+                        class="border-t border-outline-variant/10 pt-stack-sm mb-stack-md flex justify-between items-center">
+                        <span class="font-label-md text-on-surface">Total Tagihan</span>
+                        <span class="font-headline-md text-headline-md text-primary font-bold" id="display-total">Rp
+                            274.740</span>
+                    </div>
+                    <!-- CTA Button -->
+                    <button id="checkout-submit"
+                        class="w-full bg-primary text-on-primary py-4 rounded-full font-label-md hover:bg-surface-tint active:scale-[0.98] transition-all flex justify-center items-center gap-base">
+                        Lanjut ke Pembayaran
+                        <span class="material-symbols-outlined">arrow_forward</span>
+                    </button>
+                    <p class="hidden mt-2 text-center text-label-sm text-error" data-checkout-error></p>
+                    <div class="mt-stack-sm flex items-center justify-center gap-1 text-on-surface-variant/60">
+                        <span class="material-symbols-outlined text-sm">lock</span>
+                        <span class="text-[10px] uppercase tracking-widest font-bold">Encrypted Transaction</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Footer (As per JSON) -->
+    <footer class="w-full mt-stack-lg border-t border-outline-variant/10 bg-surface-container-low">
+        <div
+            class="flex flex-col md:flex-row justify-between items-center py-stack-md px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+            <div class="flex flex-col items-center md:items-start gap-1">
+                <h6 class="font-headline-md text-label-md uppercase tracking-widest text-primary mb-1">WEB STORE ONLINE</h6>
+                <p class="font-label-sm text-secondary">© 2026 WEB STORE ONLINE. Secure Checkout.</p>
+            </div>
+            <div class="flex gap-gutter mt-stack-sm md:mt-0">
+                <a class="font-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy
+                    Policy</a>
+                <a class="font-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of
+                    Service</a>
+                <a class="font-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Help
+                    Center</a>
+            </div>
+        </div>
+    </footer>
+    <!-- Data & Keranjang -->
+    <script src="../constants/store-api.js"></script>
+    <script src="../constants/cart.js"></script>
+    <script>
+        (function () {
+            "use strict";
+
+            const TAX_RATE = 0.11;
+            const state = { shippingCost: 15000, courier: "Reguler" };
+
+            function formatRp(value) {
+                return "Rp " + (Number(value) || 0).toLocaleString("id-ID");
+            }
+
+            function checkedItems() {
+                return (window.StoreCart ? StoreCart.getCheckedItems() : []);
+            }
+
+            // Isi otomatis data pelanggan yang sudah login (nama, telepon, kecamatan)
+            function prefillCustomerData() {
+                if (!window.StoreAPI || typeof StoreAPI.getCustomerSession !== "function") return;
+                const session = StoreAPI.getCustomerSession();
+                if (!session) return;
+                const nameEl = document.getElementById("nama_lengkap");
+                const phoneEl = document.getElementById("nomor_telepon");
+                const districtEl = document.getElementById("kecamatan");
+                if (nameEl && !nameEl.value && session.name) nameEl.value = session.name;
+                if (phoneEl && !phoneEl.value && session.phone) phoneEl.value = session.phone;
+                if (districtEl && session.district) {
+                    Array.from(districtEl.options).forEach(function (opt) {
+                        if (opt.text.trim().toLowerCase() === String(session.district).trim().toLowerCase()) {
+                            opt.selected = true;
+                        }
+                    });
+                }
+            }
+
+            function renderItems() {
+                const container = document.querySelector("[data-checkout-items]");
+                const items = checkedItems();
+                if (!items.length) {
+                    container.innerHTML =
+                        '<p class="text-label-md text-on-surface-variant">Keranjang kosong. ' +
+                        '<a class="text-primary font-semibold" href="../home/index.html">Mulai Belanja</a></p>';
+                    return;
+                }
+                container.innerHTML = items
+                    .map(function (item) {
+                        const img = item.image
+                            ? '<img alt="' + item.name + '" class="w-16 h-16 object-cover rounded-lg bg-white border border-outline-variant/10" src="' + item.image + '">'
+                            : '<div class="w-16 h-16 rounded-lg bg-surface-container border border-outline-variant/10 flex items-center justify-center"><span class="material-symbols-outlined text-on-surface-variant">image</span></div>';
+                        return (
+                            '<div class="flex gap-base">' +
+                            img +
+                            '<div class="flex-1">' +
+                            '<p class="font-label-md text-on-surface leading-tight">' + item.qty + "x " + item.name + "</p>" +
+                            '<p class="text-label-md text-on-surface-variant">' + formatRp(item.price * item.qty) + "</p>" +
+                            "</div></div>"
+                        );
+                    })
+                    .join("");
+            }
+
+            function computeTotals() {
+                const subtotal = StoreCart.getCheckedSubtotal();
+                const tax = Math.round(subtotal * TAX_RATE);
+                const total = subtotal + state.shippingCost + tax;
+                document.getElementById("display-subtotal").textContent = formatRp(subtotal);
+                document.getElementById("display-tax").textContent = formatRp(tax);
+                document.getElementById("display-shipping").textContent = formatRp(state.shippingCost);
+                document.getElementById("display-total").textContent = formatRp(total);
+                return { subtotal: subtotal, tax: tax, total: total };
+            }
+
+            // Dipanggil oleh onclick pada kartu kurir.
+            window.selectShipping = function (element, cost) {
+                document.querySelectorAll(".shipping-card").forEach(function (card) {
+                    card.classList.remove("active");
+                    card.querySelector(".check-icon").classList.add("opacity-0");
+                    card.querySelector(".check-icon").classList.remove("opacity-100");
+                });
+                element.classList.add("active");
+                element.querySelector(".check-icon").classList.remove("opacity-0");
+                element.querySelector(".check-icon").classList.add("opacity-100");
+
+                state.shippingCost = Number(cost) || 0;
+                const nameEl = element.querySelector(".font-label-md.text-primary");
+                state.courier = nameEl ? nameEl.textContent.trim() : "Reguler";
+                computeTotals();
+
+                element.style.transform = "scale(0.98)";
+                setTimeout(function () { element.style.transform = "scale(1)"; }, 100);
+            };
+
+            function showError(message) {
+                const el = document.querySelector("[data-checkout-error]");
+                el.textContent = message || "";
+                el.classList.toggle("hidden", !message);
+            }
+
+            async function handleSubmit() {
+                showError("");
+                const items = checkedItems();
+                if (!items.length) {
+                    showError("Keranjang masih kosong. Pilih produk terlebih dahulu.");
+                    return;
+                }
+                const name = document.getElementById("nama_lengkap").value.trim();
+                const phone = document.getElementById("nomor_telepon").value.trim();
+                const districtEl = document.getElementById("kecamatan");
+                const district = districtEl.value;
+                const districtLabel = districtEl.options[districtEl.selectedIndex]
+                    ? districtEl.options[districtEl.selectedIndex].text
+                    : district;
+
+                if (!name) { showError("Nama lengkap wajib diisi."); return; }
+                if (!phone) { showError("Nomor telepon wajib diisi."); return; }
+                if (!district) { showError("Silakan pilih kecamatan."); return; }
+
+                const totals = computeTotals();
+                const session = window.StoreAPI && typeof StoreAPI.getCustomerSession === "function"
+                    ? StoreAPI.getCustomerSession()
+                    : null;
+                const shippingAddress = session && session.address
+                    ? session.address + ", " + districtLabel
+                    : districtLabel;
+                const btn = document.getElementById("checkout-submit");
+                btn.disabled = true;
+                btn.style.opacity = "0.6";
+
+                try {
+                    const order = await StoreAPI.createOrder({
+                        customerName: name,
+                        customerPhone: phone,
+                        district: districtLabel,
+                        shippingAddress: shippingAddress,
+                        notes: "Kurir: " + state.courier + " (" + formatRp(state.shippingCost) + ")",
+                        items: items.map(function (item) {
+                            return {
+                                productId: item.productId,
+                                name: item.name,
+                                price: item.price,
+                                quantity: item.qty,
+                                subtotal: item.price * item.qty,
+                            };
+                        }),
+                        totalAmount: totals.total,
+                    });
+                    StoreCart.removeMany(items.map(function (i) { return i.productId; }));
+                    sessionStorage.setItem("wso_pending_order", order.orderId);
+                    window.location.href = "../payment/payment.html?order=" + encodeURIComponent(order.orderId);
+                } catch (err) {
+                    showError(err && err.message ? err.message : "Gagal membuat pesanan. Coba lagi.");
+                    btn.disabled = false;
+                    btn.style.opacity = "1";
+                }
+            }
+
+            document.getElementById("checkout-submit").addEventListener("click", handleSubmit);
+            document.addEventListener("cart:changed", function () {
+                renderItems();
+                computeTotals();
+            });
+
+            prefillCustomerData();
+            renderItems();
+            computeTotals();
+        })();
+    </script>
+
+
+</body>
+
+</html>

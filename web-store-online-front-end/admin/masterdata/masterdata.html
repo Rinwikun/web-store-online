@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>WEB STORE ONLINE | Data Manager</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Work+Sans:wght@300;400;500;600&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+
+    <!-- Configuration -->
+    <script src="../security/auth-guard.js"></script>
+    <script src="../constants/store-config.js"></script>
+    <script src="../constants/path.js"></script>
+    <!--Language-->
+    <script src="../constants/id.js"></script>
+    <script src="../constants/en.js"></script>
+    <script src="../constants/string-loader.js"></script>
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#e3e3de",
+                        "on-tertiary-fixed-variant": "#623f18",
+                        "secondary": "#5d5f5b",
+                        "error": "#ba1a1a",
+                        "on-background": "#1c1c19",
+                        "error-container": "#ffdad6",
+                        "surface": "#fcf9f4",
+                        "on-surface": "#1c1c19",
+                        "tertiary-fixed-dim": "#f0bd8b",
+                        "outline-variant": "#c2c9bb",
+                        "on-secondary-fixed": "#1a1c19",
+                        "outline": "#73796d",
+                        "surface-container-low": "#f6f3ee",
+                        "surface-container-highest": "#e5e2dd",
+                        "on-secondary-fixed-variant": "#454744",
+                        "surface-variant": "#e5e2dd",
+                        "secondary-container": "#e0e0db",
+                        "tertiary-container": "#90663b",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-container": "#d3ffc1",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "primary-container": "#4f7942",
+                        "inverse-on-surface": "#f3f0eb",
+                        "secondary-fixed-dim": "#c6c7c2",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed": "#2c1600",
+                        "on-primary-fixed-variant": "#28501e",
+                        "surface-tint": "#3f6833",
+                        "on-secondary-container": "#62635f",
+                        "inverse-surface": "#31302d",
+                        "primary": "#37602c",
+                        "inverse-primary": "#a4d393",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed-dim": "#a4d393",
+                        "surface-bright": "#fcf9f4",
+                        "background": "#fcf9f4",
+                        "surface-container-high": "#eae8e3",
+                        "on-primary-fixed": "#022100",
+                        "on-tertiary-container": "#fff0e5",
+                        "tertiary-fixed": "#ffdcbd",
+                        "surface-container": "#f0ede9",
+                        "tertiary": "#744e26",
+                        "surface-dim": "#dcdad5",
+                        "primary-fixed": "#c0f0ad",
+                        "on-surface-variant": "#42493e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "48px",
+                        "margin-desktop": "48px",
+                        "base": "8px",
+                        "stack-md": "24px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "stack-sm": "12px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Manrope"],
+                        "headline-lg-mobile": ["Manrope"],
+                        "body-md": ["Work Sans"],
+                        "body-lg": ["Work Sans"],
+                        "headline-xl": ["Manrope"],
+                        "label-md": ["Work Sans"],
+                        "headline-md": ["Manrope"],
+                        "label-sm": ["Work Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "500" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style rel="stylesheet" src="../masterdata/masterdata.css"></style>
+</head>
+
+<body class="bg-background">
+    <!-- Navigation Shell: SideNavBar -->
+    <aside class="fixed left-0 top-0 h-screen w-64 bg-surface-container-low border-r border-outline-variant flex flex-col p-4 space-y-2 z-50">
+        <div class="px-2 py-4 mb-6">
+            <p class="font-label-md text-label-md text-on-surface-variant opacity-70" data-string="mini">Loading...</p>
+            <h1 class="font-headline-lg text-headline-lg font-bold tracking-tight text-primary" data-string="appName" font-bold>Loading...</h1>
+            <p class="font-label-md text-label-md text-on-surface-variant opacity-70" data-string="companyIdentity">Loading...</p>
+        </div>
+        <nav class="flex-grow space-y-1" id="sidebar-nav" data-sidebar-nav data-active-nav="MASTER_DATA">
+            <!-- Navigation items dimuat otomatis oleh components/sidebar-nav.js -->
+        </nav>
+        <!--ADMIN PROFIL-->
+        <button onclick="window.location.href = window.PATH.PROFILE;" class="w-full text-left">
+            <div class="p-0,5 bg-surface-container mt-auto">
+                <div class="flex items-center gap-3 p-2 rounded-lg bg-surface-container-highest">
+                    <div data-admin-avatar
+                        class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-xs">AD</div>
+                    <div class="flex flex-col min-w-0">
+                        <span data-admin-username class="text-label-sm font-bold truncate">Memuat...</span>
+                        <span class="text-[10px] text-on-surface-variant opacity-70" data-string="admin.overview.sa"></span>
+                        <span data-admin-email class="font-label-sm text-label-sm text-on-surface-variant truncate">Memuat...</span>
+                    </div>
+                </div>
+            </div>
+        </button>
+        <!-- Shared Sidebar Components -->
+        <script src="../components/sidebar-nav.js"></script>
+        <script src="../components/sidebar-profile.js"></script>
+    </aside>
+    <!-- TopNavBar -->
+    <header class="flex justify-between items-center w-full pl-72 pr-12 h-16 sticky top-0 z-40 bg-surface border-b border-outline-variant">
+        <div class="flex items-center gap-4">
+            <h2 class="font-headline-md text-headline-md font-bold text-primary" data-string="admin.masterdata.masterdata"></h2>
+            <div class="h-6 w-px bg-outline-variant mx-2"></div>
+            <div class="relative group">
+                <span
+                    class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-on-surface-variant">search</span>
+                <input
+                    class="bg-surface-container-low border-none rounded-full pl-10 pr-4 py-1.5 text-sm w-80 focus:ring-2 focus:ring-primary/20 placeholder:text-on-surface-variant/60"
+                    data-string="admin.masterdata.databasesearchh" type="text" id="headerSearchInput" />
+            </div>
+        </div>
+        <!-- Show panel button — only visible when health panel is hidden -->
+        <button id="showHealthPanelBtn" type="button"
+            title="Tampilkan Database Health"
+            class="hidden items-center gap-2 px-3 py-1.5 rounded-lg border border-outline-variant text-sm text-on-surface-variant hover:bg-surface-container transition-colors">
+            <span class="material-symbols-outlined text-[18px]">monitoring</span>
+            <span class="font-label-md">Database Health</span>
+        </button>
+    </header>
+    <!-- Main Content Canvas -->
+    <main class="pl-64 min-h-screen flex items-start">
+        <!-- Center Content: The Database Hub -->
+        <div class="flex-1 min-w-0 flex flex-col bg-background">
+            <div class="px-8 pt-6 pb-0">
+            <!-- Header Section -->
+            <div class="flex flex-wrap justify-between items-end gap-4 mb-8">
+                <div>
+                    <div class="flex items-center gap-3 mb-1">
+                        <h3 class="font-headline-lg text-headline-lg text-on-surface" data-string="admin.masterdata.datamaneger"></h3>
+                        <span
+                            class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container text-[10px] font-bold uppercase tracking-wider" data-string="admin.masterdata.internaldata"></span>
+                        <span
+                            class="px-2 py-0.5 rounded bg-error-container text-on-error-container text-[10px] font-bold uppercase tracking-wider" data-string="admin.masterdata.administratoronly"></span>
+                    </div>
+                    <p class="font-body-md text-body-md text-on-surface-variant" data-string="admin.masterdata.description"></p>
+                </div>
+                <div class="flex gap-3">
+                    <input id="importDataFile" type="file" accept="application/json,.json" class="hidden" />
+                    <button id="importDataBtn" type="button"
+                        class="px-4 py-2 bg-surface-container border border-outline-variant rounded-lg font-label-md text-on-surface flex items-center gap-2 hover:bg-surface-container-high transition-all">
+                        <span class="material-symbols-outlined text-[20px]">upload_file</span>
+                        <span data-string="admin.masterdata.importdata"></span>
+                    </button>
+                    <button id="addNewProductBtn" type="button"
+                        class="px-4 py-2 bg-primary text-on-primary rounded-lg font-label-md flex items-center gap-2 hover:opacity-90 shadow-sm transition-all">
+                        <span class="material-symbols-outlined text-[20px]">add</span>
+                        <span data-string="admin.masterdata.addnewproduct"></span>
+                    </button>
+                </div>
+            </div>
+            <!-- Stats Row -->
+            <div class="grid grid-cols-4 gap-gutter mb-10">
+                <div class="bg-surface-container-low border border-outline-variant p-5 rounded-xl">
+                    <p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-2" data-string="admin.masterdata.totalproducts"></p>
+                    <div class="flex items-baseline gap-2">
+                        <span id="totalProductsValue" class="font-headline-md text-headline-md font-bold text-on-surface">0</span>
+                        <span id="totalProductsHint" class="text-xs text-primary font-bold">—</span>
+                    </div>
+                </div>
+                <div class="bg-surface-container-low border border-outline-variant p-5 rounded-xl">
+                    <p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-2" data-string="admin.masterdata.Ddatabasesize"></p>
+                    <div class="flex items-baseline gap-2">
+                        <span id="databaseSizeValue" class="font-headline-md text-headline-md font-bold text-on-surface">0</span>
+                        <span id="databaseSizeHint" class="text-xs text-on-surface-variant">records</span>
+                    </div>
+                </div>
+                <div class="bg-surface-container-low border border-outline-variant p-5 rounded-xl">
+                    <p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-2" data-string="admin.masterdata.uncategorized"></p>
+                    <div class="flex items-baseline gap-2">
+                        <span id="uncategorizedValue" class="font-headline-md text-headline-md font-bold text-tertiary">0</span>
+                        <span id="uncategorizedHint" class="text-xs text-error font-bold">—</span>
+                    </div>
+                </div>
+                <div class="bg-surface-container-low border border-outline-variant p-5 rounded-xl">
+                    <p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-2" data-string="admin.masterdata.needreview"></p>
+                    <div class="flex items-baseline gap-2">
+                        <span id="needReviewValue" class="font-headline-md text-headline-md font-bold text-on-surface">0</span>
+                        <span id="needReviewHint" class="text-xs text-on-surface-variant">—</span>
+                    </div>
+                </div>
+            </div>
+            </div><!-- end top section -->
+
+            <!-- Table section -->
+            <div class="flex flex-col px-8 pb-8">
+            <!-- Database Toolbar -->            <div class="bg-surface-container-lowest border border-outline-variant rounded-t-xl p-4 flex justify-between items-center">
+                <div class="flex items-center gap-4">
+                    <div class="relative">
+                        <span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-on-surface-variant text-[20px]">filter_list</span>
+                        <select class="bg-surface-container border border-outline-variant rounded-lg pl-10 pr-8 py-2 text-sm appearance-none focus:ring-primary" id="categoryFilter"></select>
+                    </div>
+                    
+                    <div class="relative min-w-[160px]">
+                        <select id="sortSelect" class="w-full pl-3 pr-10 py-2 appearance-none border border-outline rounded-lg bg-surface text-on-surface text-sm outline-none cursor-pointer hover:bg-surface-container transition-all duration-200">
+                            <option value="default">Default</option>
+                            <option value="nameAsc">Nama A-Z</option>
+                            <option value="nameDesc">Nama Z-A</option>
+                            <option value="purchaseAsc">Harga Beli ↑</option>
+                            <option value="purchaseDesc">Harga Beli ↓</option>
+                            <option value="sellingAsc">Harga Jual ↑</option>
+                            <option value="sellingDesc">Harga Jual ↓</option>
+                            <option value="stockAsc">Stok ↑</option>
+                            <option value="stockDesc">Stok ↓</option>
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-on-surface-variant">
+                            <span class="material-symbols-outlined text-sm">keyboard_arrow_down</span>
+                        </div>
+                    </div>
+
+                    <div id="searchWrapper" class="flex items-center gap-2 rounded-lg transition-all duration-300">
+                        <input id="searchInput" type="text" placeholder="Cari produk..." class="hidden bg-transparent outline-none text-on-surface w-full p-1 text-sm">
+                        <button id="toggleSearchBtn" class="p-2 text-on-surface-variant hover:bg-surface-container rounded-lg" title="Advanced Search" type="button">
+                            <span class="material-symbols-outlined">manage_search</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button class="p-2 text-on-surface-variant hover:bg-surface-container rounded-lg transition-colors active:scale-95" title="Refresh" id="refreshButton">
+                        <span class="material-symbols-outlined">refresh</span>
+                    </button>
+
+                    <!-- Export Button + Dropdown -->
+                    <div class="relative">
+                        <button class="p-2 text-on-surface-variant hover:bg-surface-container rounded-lg transition-colors active:scale-95" title="Export" id="exportButton">
+                            <span class="material-symbols-outlined">download</span>
+                        </button>
+                        <div id="exportDropdown" class="hidden absolute right-0 top-full mt-1 w-44 bg-surface-container-lowest border border-outline-variant rounded-xl shadow-lg z-50 py-1 overflow-hidden">
+                            <button id="exportCsvBtn" type="button" class="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-on-surface hover:bg-surface-container transition-colors">
+                                <span class="material-symbols-outlined text-[18px] text-on-surface-variant">table_chart</span>
+                                Export CSV
+                            </button>
+                            <button id="exportJsonBtn" type="button" class="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-on-surface hover:bg-surface-container transition-colors">
+                                <span class="material-symbols-outlined text-[18px] text-on-surface-variant">data_object</span>
+                                Export JSON
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Column Picker Button + Panel -->
+                    <div class="relative">
+                        <button class="p-2 text-on-surface-variant hover:bg-surface-container rounded-lg transition-colors active:scale-95" title="Columns" id="columnPickerButton">
+                            <span class="material-symbols-outlined">view_column</span>
+                        </button>
+                        <div id="columnPickerPanel" class="hidden absolute right-0 top-full mt-1 w-56 bg-surface-container-lowest border border-outline-variant rounded-xl shadow-lg z-50 overflow-hidden">
+                            <div class="px-4 py-3 border-b border-outline-variant">
+                                <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Tampilkan Kolom</p>
+                            </div>
+                            <div id="columnPickerList" class="py-1 max-h-72 overflow-y-auto"></div>
+                        </div>
+                    </div>
+
+                    <!-- Database Settings Button -->
+                    <button class="p-2 text-on-surface-variant hover:bg-surface-container rounded-lg transition-colors active:scale-95" title="DB Settings" id="databaseSettingsBtn">
+                        <span class="material-symbols-outlined">database</span>
+                    </button>
+                </div>
+            </div>
+            <!-- High Density Table -->
+            <div class="bg-surface-container-lowest border-x border-outline-variant overflow-x-auto">
+                <div id="tableLoading" class="hidden absolute inset-0 bg-surface/60 backdrop-blur-[1px] z-50 flex items-center justify-center">
+                    <!-- Loader Indicator Modern -->
+                    <div class="flex flex-col items-center gap-2">
+                        <span class="material-symbols-outlined animate-spin text-primary text-3xl">refresh</span>
+                        <span class="text-xs font-bold text-on-surface-variant">Memproses data...</span>
+                    </div>
+                </div>
+                <table class="w-full text-left border-collapse min-w-[1400px]">
+                    <thead class="bg-surface-container-low sticky top-0 border-b border-outline-variant z-[60]">
+                        <tr>
+                            <th class="px-4 py-3 font-label-sm text-on-surface-variant uppercase tracking-wider" data-string="admin.masterdata.tabel.image" data-column="image"></th>
+                            <th class="px-4 py-3 font-label-sm text-on-surface-variant uppercase tracking-wider" data-string="admin.masterdata.tabel.productname" data-column="productName"></th>
+                            <th class="px-4 py-3 font-label-sm text-on-surface-variant uppercase tracking-wider" data-string="admin.masterdata.tabel.internalid" data-column="internalId"></th>
+                            <th class="px-4 py-3 font-label-sm text-on-surface-variant uppercase tracking-wider" data-string="admin.masterdata.tabel.category" data-column="category"></th>
+                            <th class="px-4 py-3 font-label-sm text-on-surface-variant uppercase tracking-wider bg-surface-container" data-string="admin.masterdata.tabel.purchaseprice" data-column="purchasePrice"></th>
+                            <th class="px-4 py-3 font-label-sm text-on-surface-variant uppercase tracking-wider" data-string="admin.masterdata.tabel.sellingprice" data-column="sellingPrice"></th>
+                            <th class="px-4 py-3 font-label-sm text-on-surface-variant uppercase tracking-wider bg-surface-container" data-string="admin.masterdata.tabel.offerprice" data-column="offerPrice"></th>
+                            <th class="px-4 py-3 font-label-sm text-on-surface-variant uppercase tracking-wider" data-string="admin.masterdata.tabel.minoffer" data-column="minimumOfferPrice"></th>
+                            <th class="px-4 py-3 font-label-sm text-on-surface-variant uppercase tracking-wider" data-string="admin.masterdata.tabel.stock" data-column="stock"></th>
+                            <th class="px-4 py-3 font-label-sm text-on-surface-variant uppercase tracking-wider" data-string="admin.masterdata.tabel.status" data-column="status"></th>
+                            <th class="px-4 py-3 font-label-sm text-on-surface-variant uppercase tracking-wider" data-string="admin.masterdata.tabel.actions" data-column="actions"></th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-outline-variant/30" id="productTableBody"></tbody>
+                </table>
+            </div>
+            <!-- Database Footer -->
+            <div class="bg-surface-container-low border border-outline-variant rounded-b-xl p-4 flex justify-between items-center text-sm">
+                <div class="flex items-center gap-6">
+                    <div class="flex items-center gap-2">
+                        <span class="text-on-surface-variant" data-string="admin.masterdata.rowsperpage"></span>
+                        <select id="pageSizeSelect" class="bg-transparent border-none focus:ring-0 cursor-pointer font-bold">
+                            <option value="50">50</option>
+                            <option value="100">100</option>
+                            <option value="250">250</option>
+                        </select>
+                    </div>
+                    <span id="paginationInfo" class="text-on-surface-variant"></span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="firstPageButton" class="p-2 hover:bg-surface-container-high rounded disabled:opacity-30" disabled>
+                        <span class="material-symbols-outlined">first_page</span>
+                    </button>
+                    <button id="previousPageButton" class="p-2 hover:bg-surface-container-high rounded disabled:opacity-30" disabled>
+                        <span class="material-symbols-outlined">chevron_left</span>
+                    </button>
+                    <div  id="pageNumbers" class="flex gap-1"></div>
+                    <button id="nextPageButton" class="p-2 hover:bg-surface-container-high rounded disabled:opacity-30">
+                        <span class="material-symbols-outlined">chevron_right</span>
+                    </button>
+                    <button id="lastPageButton" class="p-2 hover:bg-surface-container-high rounded disabled:opacity-30">
+                        <span class="material-symbols-outlined">last_page</span>
+                    </button>
+                </div>
+            </div>
+            </div><!-- end table section -->
+        </div>
+        <!-- Right Side Panel: Health & Sync (tersembunyi di layar sempit agar tidak menutupi tombol konten) -->
+        <aside id="healthPanel" class="hidden xl:block w-80 bg-surface-container-low border-l border-outline-variant flex-shrink-0 self-start sticky top-16 max-h-[calc(100vh-4rem)] overflow-y-auto">
+            <!-- Panel Header with hide button -->
+            <div class="flex items-center justify-between px-5 py-4 border-b border-outline-variant">
+                <span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest" data-string="admin.masterdata.databasehealth"></span>
+                <button id="toggleHealthPanelBtn" type="button"
+                    title="Sembunyikan panel"
+                    class="p-1.5 rounded-lg hover:bg-surface-container text-on-surface-variant transition-colors">
+                    <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+                </button>
+            </div>
+            <!-- Panel Content (collapsible) -->
+            <div id="healthPanelContent" class="p-6 flex flex-col gap-8">
+            <section>
+                <div class="space-y-4">
+                    <div class="flex flex-col gap-2">
+                        <div class="flex justify-between text-sm">
+                            <span class="text-on-surface" data-string="admin.masterdata.integrityscore"></span>
+                            <span class="font-bold text-primary" id="integrityScoreValue">0%</span>
+                        </div>
+                        <div class="w-full h-2 bg-surface-container-highest rounded-full overflow-hidden">
+                            <div id="integrityScoreBar" class="h-full bg-primary w-0 transition-all duration-500"></div>
+                        </div>
+                    </div>
+                    <div class="p-4 bg-surface rounded-lg border border-outline-variant space-y-2">
+                        <div class="flex justify-between items-center text-sm">
+                            <span class="text-on-surface-variant" data-string="admin.masterdata.duplicateids"></span>
+                            <span class="font-bold text-on-surface" id="duplicateIdsValue">0</span>
+                        </div>
+                        <div class="flex justify-between items-center text-sm">
+                            <span class="text-on-surface-variant" data-string="admin.masterdata.missingcategories"></span>
+                            <span class="font-bold text-error" id="missingCategoriesValue">0</span>
+                        </div>
+                        <div class="flex justify-between items-center text-sm">
+                            <span class="text-on-surface-variant" data-string="admin.masterdata.orphanedtags"></span>
+                            <span class="font-bold text-on-surface" id="orphanedTagsValue">0</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section>
+                <h4 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-4" data-string="admin.masterdata.synchronization"></h4>
+                <div class="space-y-4">
+                    <div class="flex items-start gap-3">
+                        <div class="p-2 bg-secondary-container rounded-lg">
+                            <span class="material-symbols-outlined text-on-secondary-container">backup</span>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-on-surface" data-string="admin.masterdata.lastbackup"></p>
+                            <p class="text-xs text-on-surface-variant" id="lastBackupValue">—</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="p-2 bg-secondary-container rounded-lg">
+                            <span class="material-symbols-outlined text-on-secondary-container">sync</span>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold text-on-surface" data-string="admin.masterdata.cloudaync"></p>
+                            <p class="text-xs text-primary" id="cloudSyncValue">Checking...</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section>
+                <h4 class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-4" data-string="admin.masterdata.quickinsights"></h4>
+                <div class="space-y-2">
+                    <div class="bg-surface-container p-3 rounded-lg flex items-center gap-3">
+                        <span class="material-symbols-outlined text-tertiary">trending_up</span>
+                        <div class="text-[11px]">
+                            <p class="font-bold text-on-surface" data-string="admin.masterdata.pricefluctuations"></p>
+                            <p class="text-on-surface-variant" id="priceFluctuationsValue">—</p>
+                        </div>
+                    </div>
+                    <div class="bg-surface-container p-3 rounded-lg flex items-center gap-3">
+                        <span class="material-symbols-outlined text-primary">inventory</span>
+                        <div class="text-[11px]">
+                            <p class="font-bold text-on-surface" data-string="admin.masterdata.inventorygrowth"></p>
+                            <p class="text-on-surface-variant" id="inventoryGrowthValue">—</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <div class="mt-auto">
+                <button id="sqlConsoleBtn" class="w-full py-2.5 bg-surface border border-outline text-on-surface rounded-lg font-label-md flex items-center justify-center gap-2 hover:bg-surface-container transition-colors">
+                    <span class="material-symbols-outlined text-[18px]">terminal</span> SQL Console
+                </button>
+            </div>
+            </div><!-- end healthPanelContent -->
+        </aside>
+    </main>
+    <div id="addProductModal" class="hidden fixed inset-0 z-[70] items-center justify-center bg-on-surface/40 p-4">
+        <div class="w-full max-w-2xl bg-surface-container-lowest rounded-xl border border-outline-variant shadow-xl max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-outline-variant">
+                <h3 id="addProductModalTitle" class="font-headline-md text-headline-md text-on-surface" data-string="admin.masterdata.addnewproduct"></h3>
+                <button id="closeAddProductModal" type="button" class="p-2 rounded-lg hover:bg-surface-container">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <form id="addProductForm" class="px-6 py-5 space-y-4">
+                <p id="addProductFormError" class="hidden text-sm text-error bg-error-container px-3 py-2 rounded-lg"></p>
+                <div>
+                    <label class="block font-label-sm text-on-surface-variant mb-1" data-string="admin.masterdata.tabel.productname"></label>
+                    <input name="name" required maxlength="200" class="w-full px-3 py-2 rounded-lg bg-surface-container-low border border-outline-variant outline-none focus:ring-2 focus:ring-primary/20" />
+                </div>
+                <div>
+                    <label class="block font-label-sm text-on-surface-variant mb-1" data-string="admin.masterdata.tabel.category"></label>
+                    <select id="addProductCategory" name="category" class="w-full px-3 py-2 rounded-lg bg-surface-container-low border border-outline-variant outline-none">
+                        <option value="">Tanpa kategori</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block font-label-sm text-on-surface-variant mb-1">Gambar utama produk</label>
+                    <label for="masterProductImage" class="flex items-center gap-3 rounded-lg border border-dashed border-outline-variant bg-surface-container-low px-3 py-3 cursor-pointer hover:border-primary transition-colors">
+                        <span id="masterProductImagePreview" class="w-12 h-12 rounded-md bg-surface-container flex items-center justify-center overflow-hidden flex-shrink-0"><span class="material-symbols-outlined text-on-surface-variant">image</span></span>
+                        <span class="text-sm text-on-surface-variant">Pilih gambar utama (JPG, PNG, WEBP, maks. 10 MB)</span>
+                    </label>
+                    <input id="masterProductImage" name="thumbnail" type="file" accept="image/jpeg,image/png,image/webp,image/gif" class="hidden" />
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-label-sm text-on-surface-variant mb-1" data-string="admin.masterdata.tabel.purchaseprice"></label>
+                        <input name="purchasePrice" type="number" min="0" step="1" value="0" class="w-full px-3 py-2 rounded-lg bg-surface-container-low border border-outline-variant outline-none" />
+                    </div>
+                    <div>
+                        <label class="block font-label-sm text-on-surface-variant mb-1" data-string="admin.masterdata.tabel.sellingprice"></label>
+                        <input name="sellingPrice" type="number" min="0" step="1" value="0" class="w-full px-3 py-2 rounded-lg bg-surface-container-low border border-outline-variant outline-none" />
+                    </div>
+                    <div>
+                        <label class="block font-label-sm text-on-surface-variant mb-1" data-string="admin.masterdata.tabel.offerprice"></label>
+                        <input name="offerPrice" type="number" min="0" step="1" value="0" class="w-full px-3 py-2 rounded-lg bg-surface-container-low border border-outline-variant outline-none" />
+                    </div>
+                    <div>
+                        <label class="block font-label-sm text-on-surface-variant mb-1" data-string="admin.masterdata.tabel.minoffer"></label>
+                        <input name="minimumOfferPrice" type="number" min="0" step="1" value="0" class="w-full px-3 py-2 rounded-lg bg-surface-container-low border border-outline-variant outline-none" />
+                    </div>
+                    <div>
+                        <label class="block font-label-sm text-on-surface-variant mb-1" data-string="admin.masterdata.tabel.stock"></label>
+                        <input name="stock" type="number" min="0" step="1" value="0" class="w-full px-3 py-2 rounded-lg bg-surface-container-low border border-outline-variant outline-none" />
+                    </div>
+                    <div>
+                        <label class="block font-label-sm text-on-surface-variant mb-1">Minimum Stock</label>
+                        <input name="minimumStock" type="number" min="0" step="1" value="0" class="w-full px-3 py-2 rounded-lg bg-surface-container-low border border-outline-variant outline-none" />
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-label-sm text-on-surface-variant mb-1">Deskripsi</label>
+                    <textarea name="description" rows="3" class="w-full px-3 py-2 rounded-lg bg-surface-container-low border border-outline-variant outline-none"></textarea>
+                </div>
+                <div class="flex justify-end gap-3 pt-2">
+                    <button id="cancelAddProductBtn" type="button" class="px-4 py-2 rounded-lg border border-outline-variant font-label-md">Batal</button>
+                    <button id="submitAddProductBtn" type="submit" class="px-4 py-2 rounded-lg bg-primary text-on-primary font-label-md">Simpan Produk</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- Database Settings Modal -->
+    <div id="databaseSettingsModal" class="hidden fixed inset-0 z-[70] items-center justify-center bg-on-surface/40 p-4">
+        <div class="w-full max-w-md bg-surface-container-lowest rounded-xl border border-outline-variant shadow-xl">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-outline-variant">
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-primary">database</span>
+                    <h3 class="font-headline-md text-headline-md text-on-surface">Database Settings</h3>
+                </div>
+                <button id="closeDatabaseSettingsModal" type="button" class="p-2 rounded-lg hover:bg-surface-container">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div class="px-6 py-5 space-y-4">
+                <!-- Connection status -->
+                <div class="flex items-center justify-between p-3 bg-surface-container rounded-lg border border-outline-variant">
+                    <span class="text-sm text-on-surface-variant">Status koneksi</span>
+                    <span id="dbSettingsStatus" class="text-sm font-bold text-primary">Memeriksa...</span>
+                </div>
+                <!-- Detail stats -->
+                <div id="dbSettingsDetail" class="space-y-2 text-on-surface">
+                    <div class="flex justify-between text-sm"><span class="text-on-surface-variant">Memuat data...</span></div>
+                </div>
+            </div>
+            <div class="flex items-center justify-between px-6 py-4 border-t border-outline-variant gap-3">
+                <button id="recheckDatabaseBtn" type="button"
+                    class="flex items-center gap-2 px-4 py-2 rounded-lg border border-outline-variant text-on-surface text-sm hover:bg-surface-container transition-colors">
+                    <span class="material-symbols-outlined text-[18px]">refresh</span>
+                    Cek Ulang
+                </button>
+                <button id="backupDatabaseBtn" type="button"
+                    class="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary text-on-primary text-sm hover:opacity-90 transition-opacity">
+                    <span class="material-symbols-outlined text-[18px]">backup</span>
+                    Backup JSON
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="../masterdata/masterdata.js"></script>
+</body>
+
+</html>

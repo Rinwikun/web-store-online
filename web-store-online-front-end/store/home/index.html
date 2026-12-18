@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html class="light" lang="id" style="">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='2' y='2' width='60' height='60' rx='14' fill='%2337602c'/><path d='M18 40 L22 24 L42 24 L46 40 Z' fill='none' stroke='white' stroke-width='3' stroke-linejoin='round'/><circle cx='26' cy='48' r='4' fill='white'/><circle cx='42' cy='48' r='4' fill='white'/><path d='M22 28 L42 28' stroke='%23c0f0ad' stroke-width='3' stroke-linecap='round'/></svg>">
+    <title>WEB STORE ONLINE | Perabot Rumah Minimalis &amp; Estetis</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&amp;family=Work+Sans:wght@400;500;600&amp;display=swap"
+        rel="stylesheet">
+    <!-- Material Symbols -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <!-- Configuration -->
+    <script src="../constants/store-config.js"></script>
+    <script src="../constants/path.js"></script>
+    <!--Language-->
+    <script src="../constants/id.js"></script>
+    <script src="../constants/en.js"></script>
+    <script src="../constants/string-loader.js"></script>
+    <!--Sistem Navigasi Otomatis (Modular)-->
+    <script src="../constants/layout-loader.js"></script>
+    <script src="../constants/page-content.js"></script>
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#90663b",
+                        "secondary": "#5d5f5b",
+                        "outline-variant": "#c2c9bb",
+                        "on-primary-fixed-variant": "#28501e",
+                        "surface": "#fcf9f4",
+                        "on-background": "#1c1c19",
+                        "secondary-fixed-dim": "#c6c7c2",
+                        "on-primary-fixed": "#022100",
+                        "error": "#ba1a1a",
+                        "inverse-surface": "#31302d",
+                        "on-secondary-fixed-variant": "#454744",
+                        "tertiary-fixed-dim": "#f0bd8b",
+                        "outline": "#73796d",
+                        "on-tertiary": "#ffffff",
+                        "surface-dim": "#dcdad5",
+                        "on-secondary-fixed": "#1a1c19",
+                        "on-tertiary-fixed": "#2c1600",
+                        "secondary-fixed": "#e3e3de",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#3f6833",
+                        "on-primary-container": "#d3ffc1",
+                        "tertiary-fixed": "#ffdcbd",
+                        "inverse-on-surface": "#f3f0eb",
+                        "on-secondary-container": "#62635f",
+                        "on-error-container": "#93000a",
+                        "on-surface": "#1c1c19",
+                        "surface-variant": "#e5e2dd",
+                        "primary": "#37602c",
+                        "on-tertiary-container": "#fff0e5",
+                        "background": "#fcf9f4",
+                        "surface-bright": "#fcf9f4",
+                        "on-primary": "#ffffff",
+                        "on-surface-variant": "#42493e",
+                        "on-tertiary-fixed-variant": "#623f18",
+                        "surface-container-low": "#f6f3ee",
+                        "error-container": "#ffdad6",
+                        "inverse-primary": "#a4d393",
+                        "primary-container": "#4f7942",
+                        "surface-container-high": "#eae8e3",
+                        "surface-container": "#f0ede9",
+                        "tertiary": "#744e26",
+                        "primary-fixed": "#c0f0ad",
+                        "primary-fixed-dim": "#a4d393",
+                        "secondary-container": "#e0e0db",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-highest": "#e5e2dd",
+                        "on-error": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "48px",
+                        "stack-lg": "48px",
+                        "stack-sm": "12px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "stack-md": "24px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Work Sans"],
+                        "label-sm": ["Work Sans"],
+                        "headline-md": ["Manrope"],
+                        "headline-lg-mobile": ["Manrope"],
+                        "body-lg": ["Work Sans"],
+                        "headline-lg": ["Manrope"],
+                        "label-md": ["Work Sans"],
+                        "headline-xl": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        body {
+            background-color: #fcf9f4;
+            color: #1c1c19;
+            padding: 0px;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(180deg, rgba(252, 249, 244, 0) 0%, rgba(252, 249, 244, 0.9) 100%);
+        }
+        /* Efek Keadaan Awal (Halaman Baru Masuk / Fade In) */
+        /* 1. Keadaan Awal: Halaman baru sembunyi di sebelah kiri dan transparan */
+        .page-transition-enter {
+            opacity: 0 !important;
+            transform: translateX(-700x) !important; /* Geser ke kiri 40px */
+            transition: opacity 400ms cubic-bezier(0.25, 1, 0.5, 1), 
+                        transform 400ms cubic-bezier(0.25, 1, 0.5, 1) !important;
+        }
+
+        /* 2. Keadaan Aktif: Halaman masuk bergeser ke posisi normalnya */
+        .page-transition-active {
+            opacity: 1 !important;
+            transform: translateX(0) !important; /* Kembali ke posisi semula */
+        }
+
+        /* 3. Keadaan Keluar: Halaman lama menghilang bergeser halus ke arah kanan */
+        .page-transition-exit {
+            opacity: 0 !important;
+            transform: translateX(700) !important; /* Geser ke kanan saat keluar */
+            transition: opacity 300ms cubic-bezier(0.25, 1, 0.5, 1), 
+                        transform 300ms cubic-bezier(0.25, 1, 0.5, 1) !important;
+        }
+    </style>
+</head>
+
+<body class="font-body-md text-body-md antialiased overflow-x-hidden">
+    <!-- Top Navigation Bar -->
+    <div data-component="topbar"></div>
+    
+    <main >
+        <!-- Hero Section -->
+        <section class="relative w-full overflow-hidden bg-surface-container-low py-12 md:py-0">
+            <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 md:grid-cols-2 items-center gap-12 h-full md:min-h-[700px]">
+                <div class="z-10 order-2 md:order-1 flex flex-col justify-center animate-fade-in-up">
+                    <span
+                        class="text-primary font-semibold tracking-widest uppercase mb-4 font-label-sm text-label-sm">Premium
+                        Home Essentials</span>
+                    <h1 class="font-headline-xl text-headline-xl text-on-surface leading-tight mb-6">
+                        Lengkapi Kenyamanan <br class="hidden lg:block"> Rumah Anda
+                    </h1>
+                    <p class="text-body-lg text-on-surface-variant max-w-lg mb-10 leading-relaxed">
+                        Temukan koleksi perabotan minimalis untuk hunian yang lebih rapi dan estetis. Kualitas premium
+                        untuk kehidupan yang lebih tenang.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button
+                            class="px-10 py-4 bg-primary text-white font-label-md text-label-md rounded-lg shadow-sm hover:bg-primary-container hover:shadow-md transition-all active:scale-95">
+                            Belanja Sekarang
+                        </button>
+                        <button
+                            class="px-10 py-4 border-2 border-primary text-primary font-label-md text-label-md rounded-lg hover:bg-primary/5 transition-all active:scale-95">
+                            Lihat Katalog
+                        </button>
+                    </div>
+                </div>
+                <div
+                    class="order-1 md:order-2 relative h-[400px] md:h-[600px] w-full rounded-2xl overflow-hidden shadow-xl">
+                    <img alt="Modular Wardrobe Minimalist Design" class="absolute inset-0 w-full h-full object-cover"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGk9wJh1pgAnnWIEw21fajv6leAu-Sa_JTiJWQ1YZ1mdvSNQjjnfW4_fKcAJorUCRWC9WPGNdtYO21erGqzZng4lbk75wsEEyH8klkM-oYlMJ3kuyTlAwgFi3bgyoPmBhU_iBN8RqH8davsHRsoLp9DUdY3xyeOonA3An5qoVZ7xLLcJu_3S-Jx-hissVV-F7EfMSooM-S9P1LCRcCdJcP0HgSfO9nQp5wKJHUqsPxLUg2tBkrsCydMA">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+                </div>
+            </div>
+        </section>
+        <!-- Product Categories -->
+        <section class="py-stack-lg bg-surface">
+            <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+                <div class="flex flex-col items-center mb-12 text-center">
+                    <h2 class="font-headline-lg text-headline-lg text-on-surface mb-2">Kategori Pilihan</h2>
+                    <div class="w-16 h-1 bg-primary rounded-full"></div>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-6">
+                    <a class="group flex flex-col items-center p-8 bg-surface-container-low rounded-2xl hover:bg-surface-container transition-all hover:-translate-y-1"
+                        data-path="STORAGE">
+                        <div class="w-16 h-16 rounded-full bg-white flex items-center justify-center mb-4 shadow-sm group-hover:bg-primary group-hover:text-white transition-all">
+                            <span class="material-symbols-outlined text-3xl" data-icon="inventory_2">inventory_2</span>
+                        </div>
+                        <span class="font-label-md text-label-md text-on-surface text-center" data-string="user.topbar.pageone"></span>
+                    </a>
+                    <a class="group flex flex-col items-center p-8 bg-surface-container-low rounded-2xl hover:bg-surface-container transition-all hover:-translate-y-1"
+                        data-path="CLEANINGTOOLS">
+                        <div class="w-16 h-16 rounded-full bg-white flex items-center justify-center mb-4 shadow-sm group-hover:bg-primary group-hover:text-white transition-all">
+                            <span class="material-symbols-outlined text-3xl"
+                                data-icon="cleaning_services">cleaning_services</span>
+                        </div>
+                        <span class="font-label-md text-label-md text-on-surface text-center" data-string="user.topbar.pagetwo"></span>
+                    </a>
+                    <a class="group flex flex-col items-center p-8 bg-surface-container-low rounded-2xl hover:bg-surface-container transition-all hover:-translate-y-1"
+                        data-path="CONVENIENCE">
+                        <div class="w-16 h-16 rounded-full bg-white flex items-center justify-center mb-4 shadow-sm group-hover:bg-primary group-hover:text-white transition-all">
+                            <span class="material-symbols-outlined text-3xl" data-icon="bed">bed</span>
+                        </div>
+                        <span class="font-label-md text-label-md text-on-surface text-center" data-string="user.topbar.pagethree"></span>
+                    </a>
+                    <a class="group flex flex-col items-center p-8 bg-surface-container-low rounded-2xl hover:bg-surface-container transition-all hover:-translate-y-1"
+                        data-path="HOMELECTRONICS">
+                        <div class="w-16 h-16 rounded-full bg-white flex items-center justify-center mb-4 shadow-sm group-hover:bg-primary group-hover:text-white transition-all">
+                            <span class="material-symbols-outlined text-3xl" data-icon="devices">devices</span>
+                        </div>
+                        <span class="font-label-md text-label-md text-on-surface text-center" data-string="user.topbar.pagefour"></span>
+                    </a>
+                    <a class="group flex flex-col items-center p-8 bg-surface-container-low rounded-2xl hover:bg-surface-container transition-all hover:-translate-y-1"
+                        data-path="KITCHEN">
+                        <div class="w-16 h-16 rounded-full bg-white flex items-center justify-center mb-4 shadow-sm group-hover:bg-primary group-hover:text-white transition-all">
+                            <span class="material-symbols-outlined text-3xl" data-icon="kitchen">kitchen</span>
+                        </div>
+                        <span class="font-label-md text-label-md text-on-surface text-center" data-string="user.topbar.pagefive"></span>
+                    </a>
+                    <a class="group flex flex-col items-center p-8 bg-surface-container-low rounded-2xl hover:bg-surface-container transition-all hover:-translate-y-1"
+                        data-path="BATHROOM">
+                        <div class="w-16 h-16 rounded-full bg-white flex items-center justify-center mb-4 shadow-sm group-hover:bg-primary group-hover:text-white transition-all">
+                            <span class="material-symbols-outlined text-3xl" data-icon="kitchen">kitchen</span>
+                        </div>
+                        <span class="font-label-md text-label-md text-on-surface text-center" data-string="user.topbar.pagesix"></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+        <!-- Featured Products Grid -->
+        <section class="py-stack-lg bg-surface-container-lowest">
+            <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+                <div class="flex justify-between items-end mb-12">
+                    <div>
+                        <h2 class="font-headline-lg text-headline-lg text-on-surface mb-2">Produk Unggulan</h2>
+                        <p class="text-on-surface-variant font-body-md text-body-md">Koleksi terlaris bulan ini untuk
+                            rumah Anda.</p>
+                    </div>
+                    <a class="text-primary font-semibold flex items-center gap-1 hover:gap-2 transition-all font-label-md text-label-md"
+                        href="#">
+                        Lihat Semua <span class="material-symbols-outlined text-sm"
+                            data-icon="arrow_forward">arrow_forward</span>
+                    </a>
+                </div>
+                <!-- Grid produk asli dari backend (semua kategori) -->
+                <div data-product-grid data-template="home" data-category="" data-limit="8"
+                    class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter"></div>
+            </div>
+        </section>
+        <!-- Newsletter Section (High-End Aesthetic) -->
+        <section class="py-stack-lg bg-primary overflow-hidden relative">
+            <div
+                class="absolute top-0 right-0 w-1/3 h-full bg-primary-container/20 -skew-x-12 transform translate-x-20">
+            </div>
+            <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop relative z-10">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h2 class="font-headline-lg text-headline-lg text-white mb-4">Dapatkan Inspirasi Rumah</h2>
+                        <p class="text-white/80 font-body-lg text-body-lg">Berlangganan buletin kami untuk info produk
+                            terbaru, tips dekorasi, dan penawaran spesial eksklusif.</p>
+                    </div>
+                    <form class="flex flex-col sm:flex-row gap-4">
+                        <input
+                            class="flex-grow px-6 py-4 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-white/30 transition-all font-body-md text-body-md"
+                            placeholder="Alamat email Anda" type="email">
+                        <button
+                            class="px-8 py-4 bg-white text-primary font-bold rounded-lg hover:bg-surface-container transition-all active:scale-95 font-label-md text-label-md"
+                            type="submit">
+                            Langganan
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <div data-component="footer"></div>
+    <!-- Data produk asli dari backend -->
+    <script src="../constants/store-api.js"></script>
+    <script src="../constants/product-grid.js"></script>
+    <script>
+        // Micro-interactions and effects
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-sm', 'bg-white/95', 'backdrop-blur-md');
+            } else {
+                header.classList.remove('shadow-sm', 'bg-white/95', 'backdrop-blur-md');
+            }
+        });
+
+        // Simple cart counter mock logic
+        const cartButtons = document.querySelectorAll('button[data-icon="add_shopping_cart"]');
+        const cartBadge = document.querySelector('button[data-icon="shopping_cart"] span');
+        let cartCount = 2;
+
+        cartButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                cartCount++;
+                cartBadge.innerText = cartCount;
+
+                // Visual feedback
+                btn.classList.add('bg-tertiary-container');
+                setTimeout(() => btn.classList.remove('bg-tertiary-container'), 500);
+            });
+        });
+         document.addEventListener("DOMContentLoaded", () => {
+            // Tambahkan class awal ke body
+            document.body.classList.add("page-transition-enter");
+            
+            // Picu animasi masuk pada frame berikutnya
+            requestAnimationFrame(() => {
+                setTimeout(() => {
+                    document.body.classList.add("page-transition-active");
+                }, 60); // Delay mikro agar browser sempat membaca perubahan class
+            });
+        });
+        document.querySelectorAll('[data-path]').forEach(element => {
+            const key = element.dataset.path;
+            
+            // 1. Tetap pasang atribut href asli agar ramah SEO dan UX (klik kanan open in new tab tetap berfungsi)
+            if (window.PATH && window.PATH[key]) {
+                element.href = window.PATH[key];
+            }
+
+            // 2. Intersepsi aksi klik untuk memicu animasi transisi keluar (Fade Out)
+            element.addEventListener('click', function (e) {
+                const pathKey = this.getAttribute('data-path');
+                const targetUrl = window.PATH ? window.PATH[pathKey] : null; 
+                
+                // Validasi: Pastikan rute target terdaftar dan bukan halaman saat ini
+                if (targetUrl && window.location.pathname !== new URL(targetUrl, window.location.origin).pathname) {
+                    e.preventDefault(); // Tahan pemindahan halaman instan bawaan browser
+                    
+                    // Pasang kelas animasi keluar pada elemen body
+                    document.body.classList.remove("page-transition-active");
+                    document.body.classList.add("page-transition-exit");
+                    
+                    // Eksekusi perpindahan halaman setelah durasi transisi visual selesai (250ms)
+                    setTimeout(() => {
+                        window.location.href = targetUrl;
+                    }, 300); 
+                }
+            });
+        });
+    </script>
+
+
+</body>
+
+</html>

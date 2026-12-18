@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>WEB STORE ONLINE - Masuk &amp; Daftar</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0%25' y1='0%25' x2='0%25' y2='100%25'><stop offset='0%25' stop-color='%234f7942'/><stop offset='100%25' stop-color='%2337602c'/></linearGradient></defs><rect width='64' height='64' rx='14' fill='url(%23g)'/><path d='M18 22 L16 46 L48 46 L46 22 Z' fill='none' stroke='white' stroke-width='3' stroke-linejoin='round'/><path d='M24 16 L40 16 L42 22 L22 22 Z' fill='none' stroke='white' stroke-width='3' stroke-linejoin='round'/><circle cx='27' cy='34' r='3' fill='white'/><circle cx='37' cy='34' r='3' fill='white'/></svg>">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Work+Sans:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@100..900&amp;family=Work+Sans:wght@100..900&amp;display=swap"
+        rel="stylesheet">
+
+    <!-- Configuration -->
+    <script src="../constants/store-config.js"></script>
+    <script src="../constants/path.js"></script>
+    <!--Language-->
+    <script src="../constants/id.js"></script>
+    <script src="../constants/en.js"></script>
+    <script src="../constants/string-loader.js"></script>
+    <!--Sistem Navigasi Otomatis (Modular)-->
+    <script src="../constants/layout-loader.js"></script>
+    <!--API Toko (register/login pelanggan)-->
+    <script src="../constants/store-api.js"></script>
+        
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#e3e3de",
+                        "inverse-on-surface": "#f3f0eb",
+                        "primary-fixed": "#c0f0ad",
+                        "inverse-surface": "#31302d",
+                        "surface": "#fcf9f4",
+                        "surface-dim": "#dcdad5",
+                        "secondary-container": "#e0e0db",
+                        "error-container": "#ffdad6",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-container": "#fff0e5",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#90663b",
+                        "on-primary-container": "#d3ffc1",
+                        "surface-container-high": "#eae8e3",
+                        "on-surface": "#1c1c19",
+                        "on-secondary-container": "#62635f",
+                        "on-tertiary-fixed": "#2c1600",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#f0bd8b",
+                        "secondary-fixed-dim": "#c6c7c2",
+                        "secondary": "#5d5f5b",
+                        "surface-variant": "#e5e2dd",
+                        "on-primary-fixed": "#022100",
+                        "on-secondary-fixed": "#1a1c19",
+                        "primary-container": "#4f7942",
+                        "tertiary-fixed": "#ffdcbd",
+                        "background": "#fcf9f4",
+                        "surface-container-highest": "#e5e2dd",
+                        "primary": "#37602c",
+                        "on-background": "#1c1c19",
+                        "outline-variant": "#c2c9bb",
+                        "error": "#ba1a1a",
+                        "surface-tint": "#3f6833",
+                        "outline": "#73796d",
+                        "surface-container-low": "#f6f3ee",
+                        "primary-fixed-dim": "#a4d393",
+                        "on-error": "#ffffff",
+                        "on-surface-variant": "#42493e",
+                        "surface-bright": "#fcf9f4",
+                        "surface-container": "#f0ede9",
+                        "on-primary-fixed-variant": "#28501e",
+                        "inverse-primary": "#a4d393",
+                        "on-tertiary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "12px",
+                        "gutter": "24px",
+                        "margin-desktop": "48px",
+                        "stack-lg": "48px",
+                        "margin-mobile": "16px",
+                        "base": "8px",
+                        "stack-md": "24px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Manrope"],
+                        "body-lg": ["Work Sans"],
+                        "headline-xl": ["Manrope"],
+                        "label-md": ["Work Sans"],
+                        "body-md": ["Work Sans"],
+                        "headline-md": ["Manrope"],
+                        "label-sm": ["Work Sans"],
+                        "headline-lg-mobile": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "500" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        body {
+            background-color: #fcf9f4;
+            color: #1c1c19;
+        }
+
+        .form-input-focus:focus {
+            outline: none;
+            border-color: #37602c;
+            box-shadow: 0 0 0 1px #37602c;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen font-body-md text-body-md overflow-x-hidden">
+    <!-- Top Navigation Bar (Partial usage for logo and back-to-home) -->
+    <header class="bg-surface border-b border-outline-variant fixed top-0 w-full z-50">
+        <div class="flex justify-between items-center w-full px-margin-desktop max-w-container-max mx-auto h-20">
+            <div class="font-headline-lg text-headline-lg font-bold text-primary tracking-tight" data-string="appName" id="login-store-name"></div>
+            <button onclick="window.location.href = window.PATH.HOME;">
+                <a class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors font-label-md">
+                    <span class="material-symbols-outlined">arrow_back</span>
+                    <span data-string="user.loginregister.rth"></span>
+                </a>
+            </button>
+        </div>
+    </header>
+    <main class="pt-32 pb-stack-lg px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-stack-lg min-h-[700px]">
+            <!-- Left Side: Login Form -->
+            <section
+                class="flex flex-col justify-center p-8 md:p-12 bg-surface-container-low rounded-xl border border-outline-variant/30">
+                <div class="max-w-md w-full mx-auto">
+                    <h1 class="font-headline-xl text-headline-xl mb-base text-on-surface" data-string="user.loginregister.login.titlelogin"></h1>
+                    <p class="text-on-surface-variant font-body-md mb-stack-lg" data-string="user.loginregister.login.desklogin"></p>
+                    <form class="space-y-stack-md" id="loginForm">
+                        <div class="space-y-2">
+                            <label
+                                class="block font-label-md text-on-surface-variant uppercase tracking-wider text-[10px]"
+                                for="login_identifier" data-string="user.loginregister.login.inputemailno"></label>
+                            <input
+                                class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg p-4 font-body-md form-input-focus transition-all"
+                                id="login_identifier" name="login_identifier" data-string="user.loginregister.login.placeholderinput" required=""
+                                type="text">
+                        </div>
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center">
+                                <label
+                                    class="block font-label-md text-on-surface-variant uppercase tracking-wider text-[10px]"
+                                    for="login_password" data-string="user.loginregister.login.inputpassword"></label>
+                                <a class="text-primary font-label-sm hover:underline" data-string="user.loginregister.login.forget" href="#"></a>
+                            </div>
+                            <input
+                                class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg p-4 font-body-md form-input-focus transition-all"
+                                id="login_password" name="password" placeholder="••••••••" required="" type="password">
+                        </div>
+                        <div class="flex items-center gap-2 py-2">
+                            <input class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary"
+                                id="remember" type="checkbox">
+                            <label class="text-on-surface-variant font-label-md" for="remember" data-string="user.loginregister.login.buttoncheck"></label>
+                        </div>
+                        <button
+                            class="w-full bg-primary text-on-primary font-label-md py-4 rounded-lg hover:opacity-90 active:scale-[0.98] transition-all flex justify-center items-center gap-2"
+                            type="submit">
+                            <span data-string="user.loginregister.login.buttonenter"></span>
+                            <span class="material-symbols-outlined text-[20px]">login</span>
+                        </button>
+                        <div data-login-message class="hidden rounded-lg p-3 text-sm font-medium"></div>
+                    </form>
+                    <div class="mt-stack-lg pt-stack-md border-t border-outline-variant/30 flex flex-col items-center">
+                        <p class="text-on-surface-variant font-body-md mb-stack-sm" data-string="user.loginregister.login.or"></p>
+                        <div class="flex gap-4 w-full">
+                            <button class="flex-1 flex justify-center items-center gap-2 py-3 px-4 border border-outline-variant rounded-lg bg-surface-container-lowest hover:bg-surface-variant transition-colors">
+                                <img alt="Google" class="w-5 h-5"
+                                    src="https://cdn-icons-png.flaticon.com/512/300/300221.png">
+                                <span class="font-label-md" data-string="user.loginregister.login.google"></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Right Side: Registration Form -->
+            <section
+                class="relative group overflow-hidden bg-white rounded-xl border border-outline-variant shadow-sm p-8 md:p-12">
+                <!-- Atmospheric Background Detail -->
+                <div class="absolute -top-24 -right-24 w-64 h-64 bg-primary-fixed/20 rounded-full blur-[80px]"></div>
+                <div class="relative max-w-md w-full mx-auto h-full flex flex-col">
+                    <h2 class="font-headline-lg text-headline-lg mb-base text-on-surface" data-string="user.loginregister.register.titleregister"></h2>
+                    <p class="text-on-surface-variant font-body-md mb-stack-lg" data-string="user.loginregister.register.deskregister"></p>
+                    <form class="space-y-stack-sm flex-grow" id="registerForm">
+                        <div class="space-y-1">
+                            <label class="block font-label-sm text-on-surface-variant" for="reg_nama" data-string="user.loginregister.register.fullname"></label>
+                            <input class="w-full bg-surface border border-outline-variant rounded-lg p-3 font-body-md form-input-focus"
+                                id="reg_nama" data-string="user.loginregister.register.placeholdername" required="" type="text">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="block font-label-sm text-on-surface-variant" for="reg_wa" data-string="user.loginregister.register.no"></label>
+                            <div class="relative">
+                                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant font-body-md">+62</span>
+                                <input class="w-full bg-surface border border-outline-variant rounded-lg p-3 pl-14 font-body-md form-input-focus"
+                                    id="reg_wa" data-string="user.loginregister.register.placeholderinputno" required="" type="tel">
+                            </div>
+                        </div>
+                        <div class="space-y-1">
+                            <label class="block font-label-sm text-on-surface-variant" for="reg_alamat" data-string="user.loginregister.register.address"></label>
+                            <textarea class="w-full bg-surface border border-outline-variant rounded-lg p-3 font-body-md form-input-focus resize-none"
+                                id="reg_alamat" data-string="user.loginregister.register.placeholderaddress" required=""
+                                rows="2"></textarea>
+                        </div>
+                        <div class="space-y-1">
+                            <label class="block font-label-sm text-on-surface-variant" for="reg_kec" data-string="user.loginregister.register.subdistrict"></label>
+                            <select class="w-full bg-surface border border-outline-variant rounded-lg p-3 font-body-md form-input-focus"
+                                id="reg_kec" required="">
+                                <option data-string="user.loginregister.subdistrict.selectionsubdistrict" disabled="" selected="" value=""></option>
+                                <option data-string="user.loginregister.subdistrict.subdistrict1" value="1"></option>
+                                <option data-string="user.loginregister.subdistrict.subdistrict2" value="2"></option>
+                                <option data-string="user.loginregister.subdistrict.subdistrict3" value="3"></option>
+                                <option data-string="user.loginregister.subdistrict.subdistrict4" value="4"></option>
+                                <option data-string="user.loginregister.subdistrict.else" id="else" value="5"></option>
+                            </select>
+                        </div>
+                        <div class="space-y-1">
+                            <label class="block font-label-sm text-on-surface-variant" for="reg_email" data-string="user.loginregister.register.email"></label>
+                            <input class="w-full bg-surface border border-outline-variant rounded-lg p-3 font-body-md form-input-focus"
+                                id="reg_email" data-string="user.loginregister.register.placeholderemail" required="" type="email">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="block font-label-sm text-on-surface-variant" for="reg_password" data-string="user.loginregister.register.password"></label>
+                            <input class="w-full bg-surface border border-outline-variant rounded-lg p-3 font-body-md form-input-focus"
+                                id="reg_password" data-string="user.loginregister.register.inputpassword" required="" type="password">
+                        </div>
+                        <div class="pt-stack-md">
+                            <p class="text-[11px] text-on-surface-variant mb-4 leading-relaxed">
+                                Dengan mendaftar, Anda menyetujui <a class="text-primary underline" href="#" data-path="TERMS">Syarat
+                                    &amp; Ketentuan</a> serta <a class="text-primary underline" href="#" data-path="PRIVACY_POLICY">Kebijakan
+                                    Privasi</a> <span data-string="appName"></span>.
+                            </p>
+                            <button class="w-full bg-secondary text-on-secondary font-label-md py-4 rounded-lg hover:bg-primary transition-colors active:scale-[0.98]"
+                                type="submit" data-string="user.loginregister.register.enterregister">
+                                Daftar Akun
+                            </button>
+                            <div data-register-message class="hidden mt-3 rounded-lg p-3 text-sm font-medium"></div>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </div>
+        <!-- Visual Content / Lifestyle Section -->
+        <section class="mt-stack-lg grid grid-cols-1 md:grid-cols-3 gap-gutter">
+            <div class="relative h-64 rounded-xl overflow-hidden group">
+                <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-all duration-500 z-10">
+                </div>
+                <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+                    data-alt="A minimalist and aesthetically pleasing overhead shot of organized household cleaning supplies including natural fiber brushes, a glass spray bottle with sage green contents, and a stack of cream-colored linen towels. The lighting is soft and bright, emphasizing a clean and serene home environment."
+                    style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBof184K-XhI7KV5_j0ehdbVQhQh2qmxXaAN4j2qd7j9PO_ISvgUcUjVE64Cove_e4qbW0ua5dFf5l5BCEzTDVkt-yGZJ63K77GPIILzvE3yn3NFtSjtmd-c-Ia57YgexYelJTI9F-gTsh9_Rn3hinH8QtSU1ENOTtkSHKNxN0jKSIjbJYitY6E5oW-ArM9OrM2cHqgh3iDGEkG7frSZHUw1clqu1i-kaJLUgaqFzduWvZMnmLNC97a1A')">
+                </div>
+                <div class="absolute bottom-4 left-4 z-20">
+                    <span
+                        class="bg-surface-container-low/90 backdrop-blur-md px-3 py-1 rounded-full text-on-surface font-label-sm">Eksklusif</span>
+                </div>
+            </div>
+            <div class="relative h-64 rounded-xl overflow-hidden group">
+                <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-all duration-500 z-10">
+                </div>
+                <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+                    data-alt="A modern kitchen counter featuring high-end ceramic cookware in muted earth tones. The scene is illuminated by warm morning sunlight streaming through a window, creating long soft shadows on a clean marble countertop. The atmosphere is calm, inviting, and professional, perfectly reflecting the brand's quiet utility aesthetic."
+                    style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDP5WsXlVseFoMcQzWAYhi0k0uNZ7Tottmy46uSDHUtYzzOmDOMh5TrVikvOIHPIb5SkGxb4JxpzghcdB-0jW-foUL6Zbg9zUkAEdS2hnwZ0nNj-I24W6dvs2v4kcZbEbZIFVQdoq4V5MLQOjVCd_GZ-xsaVYN9kDYEJzflcB4D-jgOwNkDrAgOTQRxlAWAmDLjvNbI5jKhUcMw5zQRo-BGSyLW7rgBwvIdtGqOA2J_BtCUyLmKFNINZw')">
+                </div>
+            </div>
+            <div class="relative h-64 rounded-xl overflow-hidden group">
+                <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-all duration-500 z-10">
+                </div>
+                <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
+                    data-alt="Close-up detail of high-quality household storage bins made of sustainable light wood and recycled plastics. The bins are perfectly aligned in a well-lit pantry with a minimalist color palette of whites, grays, and soft greens. The mood is one of organized serenity and modern domestic bliss."
+                    style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCG64dFlOHCdQ0ql-HhfXQ4xnRbZi88gIac6WjqnoeeToELCPoUbNLIbFlHuBtb_yQlglmYx-hFCg0KRliCZV3w3fZHUimec6XHo_oVc9S8dbKuJMAnqYCW4QItC8SpuXnI71F8qF1C8cOxB35EeUAA-NBto38IeUyY3JIBplLvdkpbreKpupaeLa9aQoeuRZUssH_iGLSC2DbyG4x024xvaq9v76WoeUxwZNsVwX5WQ9UfXSRObNUKyg')">
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer class="bg-surface-container-highest border-t border-outline-variant mt-stack-lg">
+        <div
+            class="w-full py-stack-lg px-margin-desktop grid grid-cols-1 md:grid-cols-4 gap-gutter max-w-container-max mx-auto">
+            <div class="col-span-1 md:col-span-1">
+                <div class="font-headline-md text-headline-md font-bold text-on-surface tracking-tight mb-stack-sm" data-string="appName"></div>
+                <p class="text-on-surface-variant font-body-md pr-4">Solusi perlengkapan rumah tangga terbaik untuk
+                    hunian yang nyaman dan terorganisir.</p>
+            </div>
+            <div>
+                <h4 class="font-label-md text-on-surface-variant mb-stack-sm uppercase">Layanan</h4>
+                <ul class="space-y-2">
+                    <li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Shipping
+                            Policy</a></li>
+                    <li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Returns</a>
+                    </li>
+                    <li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Contact
+                            Support</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-label-md text-on-surface-variant mb-stack-sm uppercase">Perusahaan</h4>
+                <ul class="space-y-2">
+                    <li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">About Us</a>
+                    </li>
+                    <li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy
+                            Policy</a></li>
+                    <li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of
+                            Service</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-label-md text-on-surface-variant mb-stack-sm uppercase">Newsletter</h4>
+                <p class="text-on-surface-variant font-label-sm mb-4">Dapatkan info promo terbaru langsung di email
+                    Anda.</p>
+                <div class="flex">
+                    <input
+                        class="w-full bg-surface border border-outline-variant rounded-l-lg p-2 font-body-md focus:outline-none focus:border-primary"
+                        placeholder="Email Anda" type="email">
+                    <button
+                        class="bg-primary text-on-primary px-4 rounded-r-lg hover:bg-primary-container transition-colors">
+                        <span class="material-symbols-outlined">send</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-outline-variant/30 py-6 text-center text-on-surface-variant font-label-sm">
+            © 2026 <span data-string="appName"></span>. All rights reserved.
+        </div>
+    </footer>
+    <script>
+        // ── Helpers ──────────────────────────────────────────────────────────
+        function showMsg(el, text, type) {
+            if (!el) return;
+            el.textContent = text;
+            el.classList.remove('hidden', 'bg-error-container', 'text-on-error-container', 'bg-primary-container', 'text-on-primary-container');
+            if (type === 'error') el.classList.add('bg-error-container', 'text-on-error-container');
+            else el.classList.add('bg-primary-container', 'text-on-primary-container');
+        }
+
+        function hideMsg(el) {
+            if (!el) return;
+            el.classList.add('hidden');
+            el.textContent = '';
+        }
+
+        function normalizePhone(raw) {
+            let digits = String(raw || '').replace(/\D/g, '');
+            if (!digits) return '';
+            if (digits.startsWith('0')) digits = '62' + digits.slice(1);
+            else if (!digits.startsWith('62')) digits = '62' + digits;
+            return digits;
+        }
+
+        const loginMsg = document.querySelector('[data-login-message]');
+        const registerMsg = document.querySelector('[data-register-message]');
+
+        // ── Register ─────────────────────────────────────────────────────────
+        const registerForm = document.getElementById('registerForm');
+        registerForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            hideMsg(registerMsg);
+
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+
+            const name = document.getElementById('reg_nama').value.trim();
+            const phone = normalizePhone(document.getElementById('reg_wa').value);
+            const address = document.getElementById('reg_alamat').value.trim();
+            const kecSelect = document.getElementById('reg_kec');
+            const district = kecSelect.options[kecSelect.selectedIndex]?.textContent?.trim() || '';
+            const email = document.getElementById('reg_email').value.trim();
+            const password = document.getElementById('reg_password').value;
+
+            if (!name || !phone || !address || !district || !email || !password) {
+                showMsg(registerMsg, 'Mohon lengkapi semua kolom pendaftaran.', 'error');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<span class="animate-spin material-symbols-outlined">sync</span> Memproses...';
+
+            try {
+                const result = await StoreAPI.registerCustomer({ name, phone, address, district, email, password });
+                showMsg(registerMsg, result?.message || 'Pendaftaran berhasil! Silakan login dengan akun Anda.', 'success');
+                registerForm.reset();
+                // Bantu pengguna: isi identifier login dengan email yang baru didaftarkan.
+                const loginIdentifier = document.getElementById('login_identifier');
+                if (loginIdentifier) loginIdentifier.value = email;
+            } catch (err) {
+                showMsg(registerMsg, err.message || 'Pendaftaran gagal. Coba lagi.', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalText;
+            }
+        });
+
+        // ── Login ────────────────────────────────────────────────────────────
+        const loginForm = document.getElementById('loginForm');
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            hideMsg(loginMsg);
+
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+
+            const identifier = document.getElementById('login_identifier').value.trim();
+            const password = document.getElementById('login_password').value;
+
+            if (!identifier || !password) {
+                showMsg(loginMsg, 'Email/nomor HP dan password wajib diisi.', 'error');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<span class="animate-spin material-symbols-outlined">sync</span> Memproses...';
+
+            try {
+                const result = await StoreAPI.loginCustomer({ identifier, password });
+                StoreAPI.saveCustomerSession(result?.customer, result?.token);
+                showMsg(loginMsg, 'Login berhasil. Mengalihkan...', 'success');
+                const homeUrl = window.PATH?.HOME || '../home/index.html';
+                window.setTimeout(() => { window.location.href = homeUrl; }, 600);
+            } catch (err) {
+                showMsg(loginMsg, err.message || 'Login gagal. Periksa kembali data Anda.', 'error');
+                btn.disabled = false;
+                btn.innerHTML = originalText;
+            }
+        });
+
+        // Sticky Header effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.classList.add('shadow-sm');
+            } else {
+                header.classList.remove('shadow-sm');
+            }
+        });
+        document.querySelectorAll('[data-path]').forEach(element => {
+            const key = element.dataset.path;
+            
+            // 1. Tetap pasang atribut href asli agar ramah SEO dan UX (klik kanan open in new tab tetap berfungsi)
+            if (window.PATH && window.PATH[key]) {
+                element.href = window.PATH[key];
+            }
+
+            // 2. Intersepsi aksi klik untuk memicu animasi transisi keluar (Fade Out)
+            element.addEventListener('click', function (e) {
+                const pathKey = this.getAttribute('data-path');
+                const targetUrl = window.PATH ? window.PATH[pathKey] : null; 
+                
+                // Validasi: Pastikan rute target terdaftar dan bukan halaman saat ini
+                if (targetUrl && window.location.pathname !== new URL(targetUrl, window.location.origin).pathname) {
+                    e.preventDefault(); // Tahan pemindahan halaman instan bawaan browser
+                    
+                    // Pasang kelas animasi keluar pada elemen body
+                    document.body.classList.remove("page-transition-active");
+                    document.body.classList.add("page-transition-exit");
+                    
+                    // Eksekusi perpindahan halaman setelah durasi transisi visual selesai (250ms)
+                    setTimeout(() => {
+                        window.location.href = targetUrl;
+                    }, 300); 
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

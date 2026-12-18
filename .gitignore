@@ -1,0 +1,24 @@
+﻿# Dependencies
+**/node_modules/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Local database and uploaded customer files
+web-store-online-backend/data/
+web-store-online-backend/uploads/
+uploads/
+
+# Local logs and generated files
+*.log
+.DS_Store
+Thumbs.db
+
+# Explicitly excluded local folder
+web-store-online-backend/Abaikan-Tidak usah baca/
+
+# Local seed and customer data
+web-store-online-front-end/admin/data/
+web-store-online-backend/Abaikan-Tidak usah baca!/

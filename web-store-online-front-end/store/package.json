@@ -1,0 +1,12 @@
+{
+  "name": "web-store-online-store",
+  "version": "1.0.0",
+  "description": "Storefront Customer Application",
+  "scripts": {
+    "dev": "live-server --port=3000 --cors --open=home",
+    "start": "live-server --port=3000 --cors --open=home"
+  },
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
+}

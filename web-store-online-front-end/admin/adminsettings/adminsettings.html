@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html class="light" lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Admin Settings - WEB STORE ONLINE Admin</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Work+Sans:wght@400;500;600&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+
+    <!-- Configuration -->
+    <script src="../security/auth-guard.js"></script>
+    <script src="../constants/store-config.js"></script>
+    <script src="../constants/path.js"></script>
+    <!--Language-->
+    <script src="../constants/id.js"></script>
+    <script src="../constants/en.js"></script>
+    <script src="../constants/string-loader.js"></script>
+
+    <!-- Tailwind Theme Configuration -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#e3e3de",
+                        "inverse-on-surface": "#f3f0eb",
+                        "primary-fixed": "#c0f0ad",
+                        "inverse-surface": "#31302d",
+                        "surface": "#fcf9f4",
+                        "surface-dim": "#dcdad5",
+                        "secondary-container": "#e0e0db",
+                        "error-container": "#ffdad6",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-container": "#fff0e5",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#90663b",
+                        "on-primary-container": "#d3ffc1",
+                        "surface-container-high": "#eae8e3",
+                        "on-surface": "#1c1c19",
+                        "on-secondary-container": "#62635f",
+                        "on-tertiary-fixed": "#2c1600",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#f0bd8b",
+                        "secondary-fixed-dim": "#c6c7c2",
+                        "secondary": "#5d5f5b",
+                        "surface-variant": "#e5e2dd",
+                        "on-primary-fixed": "#022100",
+                        "on-secondary-fixed": "#1a1c19",
+                        "primary-container": "#4f7942",
+                        "tertiary-fixed": "#ffdcbd",
+                        "background": "#fcf9f4",
+                        "surface-container-highest": "#e5e2dd",
+                        "primary": "#37602c",
+                        "on-background": "#1c1c19",
+                        "outline-variant": "#c2c9bb",
+                        "error": "#ba1a1a",
+                        "surface-tint": "#3f6833",
+                        "outline": "#73796d",
+                        "surface-container-low": "#f6f3ee",
+                        "primary-fixed-dim": "#a4d393",
+                        "on-error": "#ffffff",
+                        "on-surface-variant": "#42493e",
+                        "surface-bright": "#fcf9f4",
+                        "surface-container": "#f0ede9",
+                        "on-primary-fixed-variant": "#28501e",
+                        "inverse-primary": "#a4d393",
+                        "on-tertiary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "12px",
+                        "gutter": "24px",
+                        "margin-desktop": "48px",
+                        "stack-lg": "48px",
+                        "margin-mobile": "16px",
+                        "base": "8px",
+                        "stack-md": "24px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Manrope"],
+                        "body-lg": ["Work Sans"],
+                        "headline-xl": ["Manrope"],
+                        "label-md": ["Work Sans"],
+                        "body-md": ["Work Sans"],
+                        "headline-md": ["Manrope"],
+                        "label-sm": ["Work Sans"],
+                        "headline-lg-mobile": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "500" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+
+<body class="bg-background">
+    <!-- Navigation Shell: SideNavBar -->
+    <aside class="fixed left-0 top-0 h-screen w-64 bg-surface-container-low border-r border-outline-variant flex flex-col p-4 space-y-2 z-50">
+        <div class="px-2 py-4 mb-6">
+            <p class="font-label-md text-label-md text-on-surface-variant opacity-70" data-string="mini">Loading...</p>
+            <h1 class="font-headline-lg text-headline-lg font-bold tracking-tight text-primary" data-string="appName" font-bold>Loading...</h1>
+            <p class="font-label-md text-label-md text-on-surface-variant opacity-70" data-string="companyIdentity">Loading...</p>
+        </div>
+        <nav class="flex-grow space-y-1" id="sidebar-nav" data-sidebar-nav data-active-nav="ADMIN_SETTINGS">
+            <!-- Navigation items dimuat otomatis oleh components/sidebar-nav.js -->
+        </nav>
+        <button onclick="window.location.href = window.PATH.PROFILE;" class="w-full text-left">
+            <div class="p-0,5 bg-surface-container mt-auto">
+                <div class="flex items-center gap-3 p-2 rounded-lg bg-surface-container-highest">
+                    <div data-admin-avatar
+                        class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-xs">AD</div>
+                    <div class="flex flex-col min-w-0">
+                        <span data-admin-username class="text-label-sm font-bold truncate">Memuat...</span>
+                        <span class="text-[10px] text-on-surface-variant opacity-70" data-string="admin.overview.sa"></span>
+                        <span data-admin-email class="font-label-sm text-label-sm text-on-surface-variant truncate">Memuat...</span>
+                    </div>
+                </div>
+            </div>
+        </button>
+        <!-- Shared Sidebar Components -->
+        <script src="../components/sidebar-nav.js"></script>
+        <script src="../components/sidebar-profile.js"></script>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="ml-64 p-8">
+        <div class="max-w-4xl mx-auto">
+            <!-- Header -->
+            <div class="mb-8">
+                <h1 class="font-headline-xl text-headline-xl text-on-surface mb-2">Admin Settings</h1>
+                <p class="font-body-md text-body-md text-on-surface-variant">Pengaturan sistem admin dan konfigurasi keamanan</p>
+            </div>
+
+            <!-- SecretKey Settings Section -->
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 mb-6">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="material-symbols-outlined text-primary text-2xl">key</span>
+                    <h2 class="font-headline-md text-headline-md text-on-surface">Pengaturan SecretKey</h2>
+                </div>
+
+                <form id="secretKeyForm" class="space-y-4">
+                    <div>
+                        <label class="block font-label-sm text-on-surface-variant mb-2">Encoded SecretKey</label>
+                        <input type="text" id="encodedSecretKey" name="encoded" 
+                            class="w-full px-4 py-3 rounded-lg bg-surface-container border border-outline-variant outline-none focus:ring-2 focus:ring-primary/20"
+                            placeholder="Contoh: NT^2" value="NT^2">
+                        <p class="text-xs text-on-surface-variant mt-1">Nilai encoded untuk rumus encoding produk</p>
+                    </div>
+
+                    <div>
+                        <label class="block font-label-sm text-on-surface-variant mb-2">Algorithm</label>
+                        <input type="text" id="algorithm" name="algorithm" 
+                            class="w-full px-4 py-3 rounded-lg bg-surface-container border border-outline-variant outline-none focus:ring-2 focus:ring-primary/20"
+                            value="WSO-V1" readonly>
+                        <p class="text-xs text-on-surface-variant mt-1">Algoritma encoding (read-only)</p>
+                    </div>
+
+                    <div>
+                        <label class="block font-label-sm text-on-surface-variant mb-2">Version</label>
+                        <input type="number" id="version" name="version" 
+                            class="w-full px-4 py-3 rounded-lg bg-surface-container border border-outline-variant outline-none focus:ring-2 focus:ring-primary/20"
+                            value="1" readonly>
+                        <p class="text-xs text-on-surface-variant mt-1">Versi sistem encoding (read-only)</p>
+                    </div>
+
+                    <div class="pt-4">
+                        <button type="submit" class="px-6 py-3 rounded-lg bg-primary text-on-primary font-label-md hover:opacity-90 transition-opacity">
+                            Simpan SecretKey
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Encoding Formula Settings Section -->
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 mb-6">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="material-symbols-outlined text-primary text-2xl">calculate</span>
+                    <h2 class="font-headline-md text-headline-md text-on-surface">Pengaturan Rumus Encoding</h2>
+                </div>
+
+                <form id="encodingFormulaForm" class="space-y-4">
+                    <div>
+                        <label class="block font-label-sm text-on-surface-variant mb-2">Mapping Karakter (0-9)</label>
+                        <div class="grid grid-cols-5 gap-3">
+                            <div class="flex items-center gap-2">
+                                <span class="font-label-sm text-on-surface-variant w-4">0:</span>
+                                <input type="text" id="char0" maxlength="1" 
+                                    class="w-full px-3 py-2 rounded-lg bg-surface-container border border-outline-variant outline-none focus:ring-2 focus:ring-primary/20 text-center"
+                                    value="T">
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="font-label-sm text-on-surface-variant w-4">1:</span>
+                                <input type="text" id="char1" maxlength="1" 
+                                    class="w-full px-3 py-2 rounded-lg bg-surface-container border border-outline-variant outline-none focus:ring-2 focus:ring-primary/20 text-center"
+                                    value="U">
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="font-label-sm text-on-surface-variant w-4">2:</span>
+                                <input type="text" id="char2" maxlength="1" 
+                                    class="w-full px-3 py-2 rounded-lg bg-surface-container border border-outline-variant outline-none focus:ring-2 focus:ring-primary/20 text-center"
+                                    value="N">
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="font-label-sm text-on-surface-variant w-4">3:</span>
+                                <input type="text" id="char3" maxlength="1" 
+                                    class="w-full px-3 py-2 rounded-lg bg-surface-container border border-outline-variant outline-none focus:ring-2 focus:ring-primary/20 text-center"
+                                    value="A">
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="font-label-sm text-on-surface-variant w-4">4:</span>
+                                <input type="text" id="char4" maxlength="1" 
+                                    class="w-full px-3 py-2 rounded-lg bg-surface-container border border-outline-variant outline-none focus:ring-2 focus:ring-primary/20 text-center"
+                                    value="S">
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="font-label-sm text-on-surface-variant w-4">5:</span>
+                                <input type="text" id="char5" maxlength="1" 
+                                    class="w-full px-3 py-2 rounded-lg bg-surface-container border border-outline-variant outline-none focus:ring-2 focus:ring-primary/20 text-center"
+                                    value="J">
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="font-label-sm text-on-surface-variant w-4">6:</span>
+                                <input type="text" id="char6" maxlength="1" 
+                                    class="w-full px-3 py-2 rounded-lg bg-surface-container border border-outline-variant outline-none focus:ring-2 focus:ring-primary/20 text-center"
+                                    value="Y">
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="font-label-sm text-on-surface-variant w-4">7:</span>
+                                <input type="text" id="char7" maxlength="1" 
+                                    class="w-full px-3 py-2 rounded-lg bg-surface-container border border-outline-variant outline-none focus:ring-2 focus:ring-primary/20 text-center"
+                                    value="B">
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="font-label-sm text-on-surface-variant w-4">8:</span>
+                                <input type="text" id="char8" maxlength="1" 
+                                    class="w-full px-3 py-2 rounded-lg bg-surface-container border border-outline-variant outline-none focus:ring-2 focus:ring-primary/20 text-center"
+                                    value="C">
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="font-label-sm text-on-surface-variant w-4">9:</span>
+                                <input type="text" id="char9" maxlength="1" 
+                                    class="w-full px-3 py-2 rounded-lg bg-surface-container border border-outline-variant outline-none focus:ring-2 focus:ring-primary/20 text-center"
+                                    value="D">
+                            </div>
+                        </div>
+                        <p class="text-xs text-on-surface-variant mt-2">Setiap angka (0-9) akan diubah menjadi karakter sesuai mapping ini</p>
+                    </div>
+
+                    <div class="pt-4">
+                        <button type="submit" class="px-6 py-3 rounded-lg bg-primary text-on-primary font-label-md hover:opacity-90 transition-opacity">
+                            Simpan Rumus Encoding
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Language Settings Section -->
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="material-symbols-outlined text-primary text-2xl">language</span>
+                    <h2 class="font-headline-md text-headline-md text-on-surface">Pengaturan Bahasa</h2>
+                </div>
+
+                <form id="languageForm" class="space-y-4">
+                    <div>
+                        <label class="block font-label-sm text-on-surface-variant mb-2">Bahasa Default</label>
+                        <select id="languageSelect" name="language" 
+                            class="w-full px-4 py-3 rounded-lg bg-surface-container border border-outline-variant outline-none focus:ring-2 focus:ring-primary/20">
+                            <option value="id">Bahasa Indonesia</option>
+                            <option value="en">English</option>
+                        </select>
+                        <p class="text-xs text-on-surface-variant mt-1">Pilih bahasa default untuk antarmuka admin</p>
+                    </div>
+
+                    <div class="pt-4">
+                        <button type="submit" class="px-6 py-3 rounded-lg bg-primary text-on-primary font-label-md hover:opacity-90 transition-opacity">
+                            Simpan Bahasa
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="hidden fixed bottom-4 right-4 px-6 py-3 rounded-lg shadow-lg z-50 transition-all duration-300"></div>
+
+    <script type="module" src="./adminsettings.js"></script>
+</body>
+</html>

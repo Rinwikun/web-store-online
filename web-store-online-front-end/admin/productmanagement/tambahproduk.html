@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html class="light" lang="id" style="">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Halaman Tambah Produk Baru - WEB STORE ONLINE</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <!-- Google Fonts: Manrope & Work Sans -->
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;family=Work+Sans:wght@400;500;600&amp;display=swap"
+        rel="stylesheet">
+    <!-- Material Symbols Outlined -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <!-- Configuration -->
+    <script src="../security/auth-guard.js"></script>
+    <script src="../constants/store-config.js"></script>
+    <script src="../constants/path.js"></script>
+    <!--Language-->
+    <script src="../constants/id.js"></script>
+    <script src="../constants/en.js"></script>
+    <script src="../constants/string-loader.js"></script>
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-highest": "#e5e2dd",
+                        "outline-variant": "#c2c9bb",
+                        "surface-dim": "#dcdad5",
+                        "on-secondary-container": "#62635f",
+                        "surface-container-high": "#eae8e3",
+                        "on-tertiary-fixed-variant": "#623f18",
+                        "inverse-surface": "#31302d",
+                        "inverse-primary": "#a4d393",
+                        "tertiary-fixed": "#ffdcbd",
+                        "on-tertiary-container": "#fff0e5",
+                        "on-primary-fixed": "#022100",
+                        "on-error-container": "#93000a",
+                        "on-background": "#1c1c19",
+                        "secondary-fixed-dim": "#c6c7c2",
+                        "surface-container": "#f0ede9",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "primary-fixed-dim": "#a4d393",
+                        "primary-fixed": "#c0f0ad",
+                        "surface-variant": "#e5e2dd",
+                        "surface-tint": "#3f6833",
+                        "secondary": "#5d5f5b",
+                        "on-primary": "#ffffff",
+                        "primary": "#37602c",
+                        "on-secondary-fixed-variant": "#454744",
+                        "surface-container-low": "#f6f3ee",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#fcf9f4",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed-variant": "#28501e",
+                        "on-tertiary-fixed": "#2c1600",
+                        "background": "#fcf9f4",
+                        "inverse-on-surface": "#f3f0eb",
+                        "tertiary-container": "#90663b",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#42493e",
+                        "secondary-fixed": "#e3e3de",
+                        "primary-container": "#4f7942",
+                        "on-primary-container": "#d3ffc1",
+                        "on-secondary-fixed": "#1a1c19",
+                        "secondary-container": "#e0e0db",
+                        "on-surface": "#1c1c19",
+                        "surface-container-lowest": "#ffffff",
+                        "surface": "#fcf9f4",
+                        "tertiary-fixed-dim": "#f0bd8b",
+                        "tertiary": "#744e26",
+                        "outline": "#73796d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "12px",
+                        "margin-desktop": "48px",
+                        "stack-lg": "48px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "base": "8px",
+                        "stack-md": "24px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "headline-xl": ["Manrope"],
+                        "headline-md": ["Manrope"],
+                        "body-md": ["Work Sans"],
+                        "label-md": ["Work Sans"],
+                        "label-sm": ["Work Sans"],
+                        "headline-lg": ["Manrope"],
+                        "body-lg": ["Work Sans"],
+                        "headline-lg-mobile": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        body {
+            background-color: #fcf9f4;
+            /* Theme background */
+            color: #1c1c19;
+            /* Theme on-background */
+        }
+
+        .form-card {
+            background-color: #ffffff;
+            /* surface-container-lowest */
+            border: 1px solid #c2c9bb;
+            /* outline-variant */
+            transition: box-shadow 0.3s ease;
+        }
+
+        .form-card:hover {
+            box-shadow: 0 4px 20px rgba(79, 121, 66, 0.05);
+        }
+
+        .input-base {
+            @apply w-full px-4 py-3 bg-surface-container-low border border-outline-variant rounded transition-all duration-200 outline-none;
+        }
+
+        .input-base:focus {
+            @apply border-primary ring-1 ring-primary;
+        }
+    </style>
+</head>
+
+<body class="font-body-md text-body-md antialiased min-h-screen flex flex-col">
+    <!-- Main Content -->
+    <main class="flex-grow w-full max-w-container-max mx-auto px-margin-desktop py-stack-lg">
+        <!-- Page Header -->
+        <div class="mb-stack-md">
+            <button onclick="window.location.href = window.PATH.PRODUCT" class="flex items-center gap-2 text-primary font-medium hover:underline transition-all group mb-2">
+                <span
+                    class="material-symbols-outlined text-[20px] transition-transform group-hover:-translate-x-1">arrow_back</span>
+                <span class="font-label-md text-label-md">Kembali ke Daftar Produk</span>
+            </button>
+            <h2 id="pageTitle" class="font-headline-lg text-headline-lg text-on-background">Tambah Produk Baru</h2>
+        </div>
+        <form class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-start" id="add-product-form">
+            <!-- LEFT COLUMN -->
+            <div class="md:col-span-7 space-y-gutter">
+                <div class="form-card p-6 rounded-xl space-y-stack-md">
+                    <h3 class="font-headline-md text-headline-md border-b border-outline-variant pb-2">Informasi Utama
+                    </h3>
+                    <!-- Nama Produk -->
+                    <div class="space-y-2">
+                        <label class="font-label-md text-label-md text-on-surface-variant" for="product_name">Nama
+                            Produk</label>
+                        <input
+                            class="w-full px-4 py-3 bg-surface-container-low border border-outline-variant rounded transition-all focus:border-primary focus:ring-1 focus:ring-primary outline-none"
+                            id="product_name" name="product_name" placeholder="Contoh: Rak Kayu Minimalis Oak"
+                            type="text">
+                    </div>
+                    <!-- Kategori -->
+                    <div class="space-y-2">
+                        <label class="font-label-md text-label-md text-on-surface-variant"
+                            for="category">Kategori</label>
+                        <div class="relative">
+                            <select
+                                class="w-full px-4 py-3 bg-surface-container-low border border-outline-variant rounded appearance-none focus:border-primary focus:ring-1 focus:ring-primary outline-none"
+                                id="category" name="category">
+                                <option value="">Memuat kategori...</option>
+                            </select>
+                            <span
+                                class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-on-surface-variant">expand_more</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <!-- Harga Produk -->
+                        <div class="space-y-2">
+                            <label class="font-label-md text-label-md text-on-surface-variant" for="price">Harga Produk</label>
+                            <div class="relative">
+                                <span class="absolute left-4 top-1/2 -translate-y-1/2 font-medium text-on-surface-variant">Rp</span>
+                                <input
+                                    class="w-full pl-12 pr-4 py-3 bg-surface-container-low border border-outline-variant rounded transition-all focus:border-primary focus:ring-1 focus:ring-primary outline-none"
+                                    id="price" name="sellingPrice" placeholder="0" type="number" min="0">
+                            </div>
+                        </div>
+                        <!-- Jumlah Stok -->
+                        <div class="space-y-2">
+                            <label class="font-label-md text-label-md text-on-surface-variant" for="stock">Jumlah Stok</label>
+                            <input
+                                class="w-full px-4 py-3 bg-surface-container-low border border-outline-variant rounded transition-all focus:border-primary focus:ring-1 focus:ring-primary outline-none"
+                                id="stock" name="stock" placeholder="0" type="number" min="0">
+                        </div>
+                    </div>
+                    <!-- Harga Diskon -->
+                    <div class="space-y-2">
+                        <label class="font-label-md text-label-md text-on-surface-variant" for="offerPrice">Harga Diskon <span class="text-on-surface-variant/60 font-normal">(Opsional)</span></label>
+                        <div class="relative">
+                            <span class="absolute left-4 top-1/2 -translate-y-1/2 font-medium text-on-surface-variant">Rp</span>
+                            <input
+                                class="w-full pl-12 pr-4 py-3 bg-surface-container-low border border-outline-variant rounded transition-all focus:border-primary focus:ring-1 focus:ring-primary outline-none"
+                                id="offerPrice" name="offerPrice" type="number" min="0" placeholder="Kosongkan jika tidak ada diskon">
+                        </div>
+                    </div>
+                    <!-- Deskripsi Produk -->
+                    <div class="space-y-2">
+                        <label class="font-label-md text-label-md text-on-surface-variant" for="description">Deskripsi Produk</label>
+                        <div class="border border-outline-variant rounded bg-surface-container-low overflow-hidden">
+                            <div class="flex gap-2 p-2 bg-surface-container border-b border-outline-variant">
+                                <button
+                                    class="material-symbols-outlined p-1 hover:bg-surface-variant rounded text-on-surface-variant"
+                                    type="button">format_bold</button>
+                                <button
+                                    class="material-symbols-outlined p-1 hover:bg-surface-variant rounded text-on-surface-variant"
+                                    type="button">format_italic</button>
+                                <button
+                                    class="material-symbols-outlined p-1 hover:bg-surface-variant rounded text-on-surface-variant"
+                                    type="button">format_list_bulleted</button>
+                                <button
+                                    class="material-symbols-outlined p-1 hover:bg-surface-variant rounded text-on-surface-variant"
+                                    type="button">link</button>
+                            </div>
+                            <textarea
+                                class="w-full p-4 bg-transparent outline-none resize-none focus:ring-0 border-none"
+                                id="description" name="description" placeholder="Jelaskan detail produk Anda di sini..."
+                                rows="6"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- RIGHT COLUMN -->
+            <div class="md:col-span-5 space-y-gutter">
+                <!-- Media Upload -->
+                <div class="form-card p-6 rounded-xl space-y-stack-md">
+                    <div class="flex justify-between items-center border-b border-outline-variant pb-2">
+                        <h3 class="font-headline-md text-headline-md">Upload Media</h3>
+                        <span class="text-label-sm font-label-sm text-outline">1 video + 3 gambar</span>
+                    </div>
+                    <div class="border-2 border-dashed border-outline-variant rounded-xl p-8 flex flex-col items-center justify-center bg-surface-container-low hover:bg-surface-container-highest transition-colors cursor-pointer group"
+                        id="drop-zone">
+                        <div class="bg-primary-container/10 p-4 rounded-full mb-4 group-hover:scale-110 transition-transform">
+                            <span class="material-symbols-outlined text-primary text-4xl"
+                                data-weight="fill">cloud_upload</span>
+                        </div>
+                        <p class="font-label-md text-label-md text-on-surface mb-1 text-center">Tarik dan lepas media di sini</p>
+                        <p class="font-label-sm text-label-sm text-on-surface-variant text-center">Video atau gambar, maks. 10 MB per gambar
+                        </p>
+                        <input id="mediaInput" accept="image/*,video/mp4,video/webm,video/quicktime" class="hidden" multiple type="file">
+                    </div>
+                    <!-- PENTING: input slot khusus ini SENGAJA ditaruh di LUAR #drop-zone.
+                         Kalau ditaruh di dalam #drop-zone, klik "Ganti Gambar/Video" (lewat <label for="...">)
+                         akan ikut ke-bubble ke listener drop-zone dan salah membuka upload umum. -->
+                    <input id="videoSlotInput" accept="video/mp4,video/webm,video/quicktime" class="sr-only" type="file">
+                    <input id="thumbnailSlotInput" accept="image/jpeg,image/png,image/webp,image/gif" class="sr-only" type="file">
+                    <input id="gallery0SlotInput" accept="image/jpeg,image/png,image/webp,image/gif" class="sr-only" type="file">
+                    <input id="gallery1SlotInput" accept="image/jpeg,image/png,image/webp,image/gif" class="sr-only" type="file">
+                    <p class="text-xs text-on-surface-variant">Urutan media: video produk, gambar utama (dipakai sebagai preview di daftar produk), gambar tambahan 1, gambar tambahan 2.</p>
+                    <div id="mediaSlots" class="grid grid-cols-4 gap-2">
+                        <button type="button" data-slot="video" class="media-slot aspect-square bg-surface-container-low rounded-lg border border-dashed border-outline-variant flex flex-col gap-1 items-center justify-center text-outline"><span class="material-symbols-outlined">video_library</span><span class="text-[10px] font-bold">VIDEO</span></button>
+                        <button type="button" data-slot="thumbnail" class="media-slot aspect-square bg-surface-container-low rounded-lg border border-dashed border-primary flex flex-col gap-1 items-center justify-center text-primary"><span class="material-symbols-outlined">add_photo_alternate</span><span class="text-[10px] font-bold">GAMBAR UTAMA</span></button>
+                        <button type="button" data-slot="gallery0" class="media-slot aspect-square bg-surface-container-low rounded-lg border border-dashed border-outline-variant flex flex-col gap-1 items-center justify-center text-outline"><span class="material-symbols-outlined">add</span><span class="text-[10px] font-bold">GAMBAR 1</span></button>
+                        <button type="button" data-slot="gallery1" class="media-slot aspect-square bg-surface-container-low rounded-lg border border-dashed border-outline-variant flex flex-col gap-1 items-center justify-center text-outline"><span class="material-symbols-outlined">add</span><span class="text-[10px] font-bold">GAMBAR 2</span></button>
+                    </div>
+                </div>
+                <!-- Spesifikasi Fisik -->
+                <div class="form-card p-6 rounded-xl space-y-stack-md">
+                    <h3 class="font-headline-md text-headline-md border-b border-outline-variant pb-2">Spesifikasi Fisik
+                    </h3>
+                    <!-- Dimensi -->
+                    <div class="space-y-3">
+                        <label class="font-label-md text-label-md text-on-surface-variant">Dimensi Produk (cm)</label>
+                        <div class="grid grid-cols-3 gap-3">
+                            <div class="relative">
+                                <input
+                                    class="w-full p-3 bg-surface-container-low border border-outline-variant rounded text-center outline-none focus:border-primary"
+                                    id="length" name="length" min="0" placeholder="P" type="number">
+                                <span
+                                    class="absolute -bottom-5 left-0 w-full text-[10px] text-center text-outline uppercase font-bold">Panjang</span>
+                            </div>
+                            <div class="relative">
+                                <input
+                                    class="w-full p-3 bg-surface-container-low border border-outline-variant rounded text-center outline-none focus:border-primary"
+                                    id="width" name="width" min="0" placeholder="L" type="number">
+                                <span
+                                    class="absolute -bottom-5 left-0 w-full text-[10px] text-center text-outline uppercase font-bold">Lebar</span>
+                            </div>
+                            <div class="relative">
+                                <input
+                                    class="w-full p-3 bg-surface-container-low border border-outline-variant rounded text-center outline-none focus:border-primary"
+                                    id="height" name="height" min="0" placeholder="T" type="number">
+                                <span
+                                    class="absolute -bottom-5 left-0 w-full text-[10px] text-center text-outline uppercase font-bold">Tinggi</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Berat -->
+                    <div class="space-y-2 pt-4">
+                        <label class="font-label-md text-label-md text-on-surface-variant" for="weight">Berat
+                            Produk</label>
+                        <div class="flex gap-0 overflow-hidden border border-outline-variant rounded">
+                            <input
+                                class="flex-grow px-4 py-3 bg-surface-container-low border-none focus:ring-0 outline-none"
+                                id="weight" name="weight" min="0" placeholder="0.0" type="number">
+                            <select id="weightUnit" name="weightUnit"
+                                class="bg-surface-container px-3 border-l border-outline-variant font-label-sm text-label-sm outline-none">
+                                <option>kg</option>
+                                <option>gr</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <!-- Spesifikasi Produk (dinamis sesuai kategori) -->
+                <div class="form-card p-6 rounded-xl space-y-stack-md">
+                    <h3 class="font-headline-md text-headline-md border-b border-outline-variant pb-2">Spesifikasi Produk</h3>
+                    <p id="specEmptyHint" class="text-sm text-on-surface-variant">
+                        Pilih kategori dulu untuk melihat spesifikasi yang relevan.
+                    </p>
+                    <div id="dynamicSpecsContainer" class="space-y-4"></div>
+                </div>
+            </div>
+            <!-- Footer Actions -->
+            <div class="md:col-span-12 flex justify-end items-center gap-4 py-6 border-t border-outline-variant mt-4">
+                <p id="formError" class="hidden flex-1 text-sm text-error bg-error-container px-4 py-2 rounded-lg"></p>
+                <button id="cancelBtn"
+                    class="px-8 py-3 rounded-full border border-primary text-primary font-semibold hover:bg-primary/5 transition-all"
+                    type="button">Batal</button>
+                <button id="submitBtn"
+                    class="px-10 py-3 rounded-full bg-primary-container text-on-primary-container font-bold shadow-sm hover:opacity-90 hover:scale-[1.02] active:scale-95 transition-all flex items-center gap-2"
+                    type="submit">
+                    <span class="material-symbols-outlined text-[20px]">save</span>
+                    Simpan Produk
+                </button>
+            </div>
+        </form>
+    </main>
+    <div id="videoPreviewModal" class="hidden fixed inset-0 z-[100] items-center justify-center bg-black/70 p-4" role="dialog" aria-modal="true" aria-label="Preview video produk">
+        <div class="w-full max-w-3xl rounded-xl bg-surface-container-lowest shadow-2xl overflow-hidden">
+            <div class="flex items-center justify-between px-5 py-4 border-b border-outline-variant">
+                <h3 class="font-headline-md text-lg">Preview Video Produk</h3>
+                <button id="closeVideoPreview" type="button" class="p-2 rounded-lg hover:bg-surface-container" aria-label="Tutup preview"><span class="material-symbols-outlined">close</span></button>
+            </div>
+            <div class="bg-black aspect-video flex items-center justify-center"><video id="productVideoPreview" class="w-full h-full" controls playsinline></video></div>
+            <div class="flex justify-end gap-3 px-5 py-4">
+                <button id="replaceVideoBtn" type="button" class="px-4 py-2 rounded-lg bg-primary text-on-primary font-label-md flex items-center gap-2"><span class="material-symbols-outlined text-[18px]">swap_horiz</span>Ganti Video</button>
+            </div>
+        </div>
+    </div>
+    <div id="imagePreviewModal" class="hidden fixed inset-0 z-[100] items-center justify-center bg-black/70 p-4" role="dialog" aria-modal="true" aria-label="Preview gambar produk">
+        <div class="w-full max-w-4xl rounded-xl bg-surface-container-lowest shadow-2xl overflow-hidden">
+            <div class="flex items-center justify-between px-5 py-4 border-b border-outline-variant">
+                <h3 id="imagePreviewTitle" class="font-headline-md text-lg">Preview Gambar Produk</h3>
+                <button id="closeImagePreview" type="button" class="p-2 rounded-lg hover:bg-surface-container" aria-label="Tutup preview"><span class="material-symbols-outlined">close</span></button>
+            </div>
+            <div class="bg-surface-container-low h-[min(62vh,560px)] flex items-center justify-center p-4"><img id="productImagePreview" class="max-w-full max-h-full object-contain rounded-lg" alt="Preview gambar produk"></div>
+            <div class="flex justify-end gap-3 px-5 py-4 border-t border-outline-variant">
+                <label id="replaceImageBtn" for="thumbnailSlotInput" class="px-4 py-2 rounded-lg bg-primary text-on-primary font-label-md flex items-center gap-2 cursor-pointer"><span class="material-symbols-outlined text-[18px]">swap_horiz</span>Ganti Gambar</label>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="./tambahproduk.js"></script>
+</body>
+
+</html>

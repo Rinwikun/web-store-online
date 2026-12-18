@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Pesanan - WEB STORE ONLINE Admin</title>
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&amp;family=Work+Sans:wght@400;500;600&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+
+    <!-- Configuration -->
+    <script src="../security/auth-guard.js"></script>
+    <script src="../constants/store-config.js"></script>
+    <script src="../constants/path.js"></script>
+    <!--Language-->
+    <script src="../constants/id.js"></script>
+    <script src="../constants/en.js"></script>
+    <script src="../constants/string-loader.js"></script>
+
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background-color: #fcf9f4;
+            /* surface */
+        }
+
+        .headline {
+            font-family: 'Manrope', sans-serif;
+        }
+
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f0ede9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #c2c9bb;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #73796d;
+        }
+
+        .modal-overlay {
+            backdrop-filter: blur(4px);
+            background-color: rgba(28, 28, 25, 0.4);
+            transition: opacity 0.3s ease;
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-fixed": "#e3e3de",
+                        "inverse-on-surface": "#f3f0eb",
+                        "primary-fixed": "#c0f0ad",
+                        "inverse-surface": "#31302d",
+                        "surface": "#fcf9f4",
+                        "surface-dim": "#dcdad5",
+                        "secondary-container": "#e0e0db",
+                        "error-container": "#ffdad6",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-container": "#fff0e5",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#90663b",
+                        "on-primary-container": "#d3ffc1",
+                        "surface-container-high": "#eae8e3",
+                        "on-surface": "#1c1c19",
+                        "on-secondary-container": "#62635f",
+                        "on-tertiary-fixed": "#2c1600",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#f0bd8b",
+                        "secondary-fixed-dim": "#c6c7c2",
+                        "secondary": "#5d5f5b",
+                        "surface-variant": "#e5e2dd",
+                        "on-primary-fixed": "#022100",
+                        "on-secondary-fixed": "#1a1c19",
+                        "primary-container": "#4f7942",
+                        "tertiary-fixed": "#ffdcbd",
+                        "background": "#fcf9f4",
+                        "surface-container-highest": "#e5e2dd",
+                        "primary": "#37602c",
+                        "on-background": "#1c1c19",
+                        "outline-variant": "#c2c9bb",
+                        "error": "#ba1a1a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed-variant": "#623f18",
+                        "on-secondary-fixed-variant": "#454744",
+                        "tertiary": "#744e26",
+                        "surface-tint": "#3f6833",
+                        "outline": "#73796d",
+                        "surface-container-low": "#f6f3ee",
+                        "primary-fixed-dim": "#a4d393",
+                        "on-error": "#ffffff",
+                        "on-surface-variant": "#42493e",
+                        "surface-bright": "#fcf9f4",
+                        "surface-container": "#f0ede9",
+                        "on-primary-fixed-variant": "#28501e",
+                        "inverse-primary": "#a4d393",
+                        "on-tertiary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "12px",
+                        "gutter": "24px",
+                        "margin-desktop": "48px",
+                        "stack-lg": "48px",
+                        "margin-mobile": "16px",
+                        "base": "8px",
+                        "stack-md": "24px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Manrope"],
+                        "body-lg": ["Work Sans"],
+                        "headline-xl": ["Manrope"],
+                        "label-md": ["Work Sans"],
+                        "body-md": ["Work Sans"],
+                        "headline-md": ["Manrope"],
+                        "label-sm": ["Work Sans"],
+                        "headline-lg-mobile": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "500" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-surface text-on-surface">
+    <!-- Sidebar Navigation -->
+    <aside
+        class="fixed left-0 top-0 h-screen w-64 bg-surface-container-low border-r border-outline-variant flex flex-col p-4 space-y-2 z-50">
+        <div class="px-2 py-4 mb-6">
+            <p class="font-label-md text-label-md text-on-surface-variant opacity-70" data-string="mini">Loading...</p>
+            <h1 class="font-headline-lg text-headline-lg font-bold tracking-tight text-primary" data-string="appName" font-bold>Loading...</h1>
+            <p class="font-label-md text-label-md text-on-surface-variant opacity-70" data-string="companyIdentity">Loading...</p>
+        </div>
+        <nav class="flex-grow space-y-1" id="sidebar-nav" data-sidebar-nav data-active-nav="ORDER">
+            <!-- Navigation items dimuat otomatis oleh components/sidebar-nav.js -->
+        </nav>
+        <!--ADMIN PROFIL-->
+        <button onclick="window.location.href = window.PATH.PROFILE;" class="w-full text-left">
+            <div class="p-0,5 bg-surface-container mt-auto">
+                <div class="flex items-center gap-3 p-2 rounded-lg bg-surface-container-highest">
+                    <div data-admin-avatar
+                        class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-xs">AD</div>
+                    <div class="flex flex-col min-w-0">
+                        <span data-admin-username class="text-label-sm font-bold truncate">Memuat...</span>
+                        <span class="text-[10px] text-on-surface-variant opacity-70" data-string="admin.overview.sa"></span>
+                        <span data-admin-email class="font-label-sm text-label-sm text-on-surface-variant truncate">Memuat...</span>
+                    </div>
+                </div>
+            </div>
+        </button>
+        <!-- Shared Sidebar Components -->
+        <script src="../components/sidebar-nav.js"></script>
+        <script src="../components/sidebar-profile.js"></script>
+    </aside>
+    <!-- Main Content Canvas -->
+    <main class="md:ml-64 min-h-screen p-margin-mobile md:p-margin-desktop">
+        <!-- Header Section -->
+        <header class="flex flex-col md:flex-row md:items-center justify-between mb-stack-lg gap-4">
+            <div>
+                <h2 class="font-headline-lg text-headline-lg text-on-surface" data-string="admin.orders.manajemenpesanan"></h2>
+                <p class="font-body-md text-body-md text-on-surface-variant" data-string="admin.orders.deskripsi"></p>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="relative group">
+                    <span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline"
+                        data-icon="search">search</span>
+                    <input
+                        class="pl-10 pr-4 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low focus:border-primary focus:ring-0 transition-all w-full md:w-96 font-body-md text-body-md"
+                        id="searchInput" data-string="admin.orders.searchorder" placeholder="Loading..." type="text" />
+                </div>
+                <button
+                    class="bg-surface-container-highest p-2.5 rounded-xl text-on-surface-variant hover:bg-surface-variant transition-colors">
+                    <span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
+                </button>
+            </div>
+        </header>
+        <!-- Stats Overview Row -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter mb-stack-lg">
+            <div
+                class="bg-surface-container-low p-6 rounded-2xl border border-outline-variant/30 flex items-center justify-between">
+                <div>
+                    <p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1" data-string="admin.orders.totalpesanan"></p>
+                    <h3 class="font-headline-md text-headline-md text-on-surface" id="statTotal">0</h3>
+                </div>
+                <div class="w-12 h-12 rounded-xl bg-primary-container/20 flex items-center justify-center text-primary">
+                    <span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+                </div>
+            </div>
+            <div
+                class="bg-surface-container-low p-6 rounded-2xl border border-outline-variant/30 flex items-center justify-between">
+                <div>
+                    <p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1" data-string="admin.orders.menunggu"></p>
+                    <h3 class="font-headline-md text-headline-md text-on-surface" id="statPending">0</h3>
+                </div>
+                <div
+                    class="w-12 h-12 rounded-xl bg-tertiary-container/20 flex items-center justify-center text-tertiary">
+                    <span class="material-symbols-outlined" data-icon="pending">pending</span>
+                </div>
+            </div>
+            <div
+                class="bg-surface-container-low p-6 rounded-2xl border border-outline-variant/30 flex items-center justify-between">
+                <div>
+                    <p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1" data-string="admin.orders.diproses"></p>
+                    <h3 class="font-headline-md text-headline-md text-on-surface" id="statProcessing">0</h3>
+                </div>
+                <div
+                    class="w-12 h-12 rounded-xl bg-secondary-container/50 flex items-center justify-center text-secondary">
+                    <span class="material-symbols-outlined" data-icon="conveyor_belt">conveyor_belt</span>
+                </div>
+            </div>
+            <div
+                class="bg-surface-container-low p-6 rounded-2xl border border-outline-variant/30 flex items-center justify-between">
+                <div>
+                    <p class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1" data-string="admin.orders.selesai"></p>
+                    <h3 class="font-headline-md text-headline-md text-on-surface" id="statCompleted">0</h3>
+                </div>
+                <div class="w-12 h-12 rounded-xl bg-primary-fixed/30 flex items-center justify-center text-primary">
+                    <span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+                </div>
+            </div>
+        </div>
+        <!-- Orders Table Container -->
+        <div class="bg-surface-container-lowest rounded-3xl border border-outline-variant overflow-hidden shadow-sm">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b border-outline-variant bg-surface-container-low">
+                            <th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant">ID Pesanan</th>
+                            <th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant">Nama Pembeli</th>
+                            <th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant">Tanggal</th>
+                            <th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant">Total Bayar</th>
+                            <th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant">Status</th>
+                            <th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant">Bukti Transfer</th>
+                            <th class="px-6 py-4 font-label-md text-label-md text-on-surface-variant">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-outline-variant/30" id="orderTableBody">
+                        <!-- Populated dynamically by order.js -->
+                    </tbody>
+                </table>
+            </div>
+            <!-- Pagination -->
+            <div
+                class="px-6 py-4 flex items-center justify-between bg-surface-container-low border-t border-outline-variant">
+                <span class="font-label-sm text-label-sm text-on-surface-variant" id="paginationInfo">Memuat data...</span>
+                <div class="flex items-center gap-2">
+                    <button
+                        class="w-10 h-10 flex items-center justify-center rounded-xl border border-outline-variant text-on-surface-variant hover:bg-surface-variant transition-colors disabled:opacity-30"
+                        disabled="">
+                        <span class="material-symbols-outlined" data-icon="chevron_left">chevron_left</span>
+                    </button>
+                    <button
+                        class="w-10 h-10 flex items-center justify-center rounded-xl bg-primary text-on-primary font-bold shadow-sm">1</button>
+                    <button
+                        class="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-surface-variant text-on-surface-variant transition-colors">2</button>
+                    <button
+                        class="w-10 h-10 flex items-center justify-center rounded-xl hover:bg-surface-variant text-on-surface-variant transition-colors">3</button>
+                    <button
+                        class="w-10 h-10 flex items-center justify-center rounded-xl border border-outline-variant text-on-surface-variant hover:bg-surface-variant transition-colors">
+                        <span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Modal: Bukti Transfer -->
+    <div class="fixed inset-0 z-50 hidden opacity-0 transition-all duration-300 pointer-events-none" id="transferModal">
+        <div class="modal-overlay absolute inset-0" data-modal-close="transferModal"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-lg p-margin-mobile">
+            <div
+                class="bg-surface rounded-3xl overflow-hidden shadow-2xl border border-outline-variant transform scale-95 opacity-0 transition-all duration-300 modal-content">
+                <div
+                    class="p-6 border-b border-outline-variant flex items-center justify-between bg-surface-container-low">
+                    <div>
+                        <h3 class="font-headline-md text-headline-md text-on-surface">Bukti Transfer</h3>
+                        <p class="font-label-md text-label-md text-on-surface-variant" id="modalOrderID">Pesanan #TJ-00000</p>
+                    </div>
+                    <button
+                        class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant text-on-surface-variant transition-colors"
+                        data-modal-close="transferModal">
+                        <span class="material-symbols-outlined" data-icon="close">close</span>
+                    </button>
+                </div>
+                <div class="p-6">
+                    <div
+                        class="aspect-[3/4] w-full rounded-2xl border-2 border-dashed border-outline-variant overflow-hidden bg-surface-container relative">
+                        <img class="w-full h-full object-contain"
+                            id="receiptImage"
+                            src=""
+                            alt="Bukti Transfer" />
+                    </div>
+                    <div class="mt-6 flex flex-col gap-3">
+                        <div class="flex items-center justify-between p-3 bg-surface-container-high rounded-xl">
+                            <span class="font-body-md text-body-md font-semibold text-on-surface">Validasi Manual</span>
+                            <div class="flex gap-2">
+                                <button
+                                    class="px-4 py-2 bg-error text-on-error rounded-lg text-label-sm font-bold shadow-sm hover:opacity-90 active:scale-95 transition-all flex items-center gap-1"
+                                    id="modalRejectBtn">
+                                    <span class="material-symbols-outlined text-[16px]">cancel</span>
+                                    Tolak
+                                </button>
+                                <button
+                                    class="px-4 py-2 bg-primary text-on-primary rounded-lg text-label-sm font-bold shadow-sm hover:opacity-90 active:scale-95 transition-all flex items-center gap-1"
+                                    id="modalConfirmBtn">
+                                    <span class="material-symbols-outlined text-[16px]">check_circle</span>
+                                    Konfirmasi
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Alasan Penolakan Pesanan -->
+    <div class="fixed inset-0 z-50 hidden opacity-0 transition-all duration-300 pointer-events-none" id="rejectReasonModal">
+        <div class="modal-overlay absolute inset-0" data-modal-close="rejectReasonModal"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-md p-4">
+            <div class="bg-surface rounded-3xl overflow-hidden shadow-2xl border border-outline-variant transform scale-95 opacity-0 transition-all duration-300 modal-content p-6">
+                <div class="flex items-center justify-between pb-4 border-b border-outline-variant">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-error-container text-on-error-container flex items-center justify-center">
+                            <span class="material-symbols-outlined text-[22px]">error</span>
+                        </div>
+                        <div>
+                            <h3 class="font-headline-md text-headline-md text-on-surface">Tolak Pesanan</h3>
+                            <p class="font-label-sm text-label-sm text-on-surface-variant" id="rejectModalOrderId">#TJ-00000</p>
+                        </div>
+                    </div>
+                    <button class="w-8 h-8 rounded-full hover:bg-surface-variant flex items-center justify-center text-on-surface-variant" data-modal-close="rejectReasonModal">
+                        <span class="material-symbols-outlined text-[20px]">close</span>
+                    </button>
+                </div>
+                <div class="py-4">
+                    <label for="rejectReasonInput" class="block font-label-md text-label-md text-on-surface mb-2">
+                        Alasan Gagal / Penolakan <span class="text-error">*</span>
+                    </label>
+                    <textarea id="rejectReasonInput" rows="4"
+                        class="w-full p-3 bg-surface-container-low border border-outline-variant rounded-xl font-body-md text-body-md focus:ring-2 focus:ring-error focus:border-transparent outline-none resize-none"
+                        placeholder="Contoh: Bukti transfer tidak valid, nominal tidak sesuai, atau stok barang habis..."></textarea>
+                    <p class="text-xs text-on-surface-variant mt-1.5 opacity-70">Alasan ini akan disimpan dalam catatan status pesanan.</p>
+                </div>
+                <div class="flex justify-end gap-3 pt-3 border-t border-outline-variant">
+                    <button type="button" class="px-5 py-2.5 rounded-full border border-outline-variant font-label-md hover:bg-surface-variant transition-colors" data-modal-close="rejectReasonModal">
+                        Batal
+                    </button>
+                    <button type="button" id="submitRejectReasonBtn" class="px-6 py-2.5 rounded-full bg-error text-on-error font-label-md font-bold shadow-md hover:opacity-90 active:scale-95 transition-all">
+                        Kirim Alasan Gagal
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Konfirmasi Akhir Kirim Penolakan -->
+    <div class="fixed inset-0 z-50 hidden opacity-0 transition-all duration-300 pointer-events-none" id="rejectConfirmModal">
+        <div class="modal-overlay absolute inset-0" data-modal-close="rejectConfirmModal"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-sm p-4">
+            <div class="bg-surface rounded-3xl overflow-hidden shadow-2xl border border-error/30 transform scale-95 opacity-0 transition-all duration-300 modal-content p-6 text-center">
+                <div class="w-14 h-14 rounded-full bg-error/10 text-error mx-auto flex items-center justify-center mb-4">
+                    <span class="material-symbols-outlined text-[32px]">report_problem</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md text-on-surface mb-2">Konfirmasi Penolakan</h3>
+                <p class="font-body-md text-body-md text-on-surface-variant mb-4">
+                    Apakah Anda yakin ingin mengirim pesan kegagalan ini dan menolak pesanan <span id="confirmRejectOrderId" class="font-bold text-on-surface"></span>?
+                </p>
+                <div class="bg-surface-container-low p-3 rounded-xl text-left text-xs text-on-surface-variant mb-6 max-h-24 overflow-y-auto border border-outline-variant/30" id="confirmRejectReasonPreview">
+                </div>
+                <div class="flex gap-3 justify-center">
+                    <button type="button" class="flex-1 py-2.5 rounded-full border border-outline-variant font-label-md hover:bg-surface-variant transition-colors" data-modal-close="rejectConfirmModal">
+                        Kembali
+                    </button>
+                    <button type="button" id="confirmRejectFinalBtn" class="flex-1 py-2.5 rounded-full bg-error text-on-error font-label-md font-bold shadow-md hover:opacity-90 active:scale-95 transition-all">
+                        Ya, Tolak
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Global Floating Action Menu Container (Outside Table to prevent overflow clip) -->
+    <div id="floatingAksiMenu" class="fixed z-[9999] hidden bg-surface-container-lowest border border-outline-variant rounded-2xl shadow-2xl overflow-hidden py-1 w-56 transition-all">
+    </div>
+
+    <script type="module" src="./order.js"></script>
+</body>
+
+</html>

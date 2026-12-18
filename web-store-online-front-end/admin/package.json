@@ -1,0 +1,13 @@
+{
+  "name": "web-store-online-admin",
+  "version": "1.0.0",
+  "description": "Backoffice Admin Dashboard Application",
+  "scripts": {
+    "dev": "live-server --port=3001 --cors --open=masterdata/masterdata.html",
+    "dev:dashboard": "live-server --port=3001 --cors --open=admin",
+    "start": "live-server --port=3001 --cors --open=masterdata/masterdata.html"
+  },
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
+}

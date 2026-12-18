@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Bahasa - WEB STORE ONLINE</title>
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Work+Sans:wght@400;500;600&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Material Symbols -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .language-card.active {
+            border-color: #37602c;
+            background-color: #f6f3ee;
+        }
+
+        .language-card.active .check-indicator {
+            opacity: 1;
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#744e26",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#e3e3de",
+                        "on-surface": "#1c1c19",
+                        "on-primary-fixed-variant": "#28501e",
+                        "on-tertiary-fixed": "#2c1600",
+                        "outline-variant": "#c2c9bb",
+                        "on-tertiary": "#ffffff",
+                        "inverse-surface": "#31302d",
+                        "secondary": "#5d5f5b",
+                        "surface": "#fcf9f4",
+                        "secondary-container": "#e0e0db",
+                        "on-secondary-container": "#62635f",
+                        "on-error-container": "#93000a",
+                        "outline": "#73796d",
+                        "on-error": "#ffffff",
+                        "surface-container-highest": "#e5e2dd",
+                        "primary-container": "#4f7942",
+                        "on-background": "#1c1c19",
+                        "surface-tint": "#3f6833",
+                        "surface-bright": "#fcf9f4",
+                        "surface-container": "#f0ede9",
+                        "background": "#fcf9f4",
+                        "on-secondary": "#ffffff",
+                        "on-surface-variant": "#42493e",
+                        "surface-variant": "#e5e2dd",
+                        "on-primary-container": "#d3ffc1",
+                        "tertiary-fixed": "#ffdcbd",
+                        "inverse-on-surface": "#f3f0eb",
+                        "tertiary-fixed-dim": "#f0bd8b",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed-variant": "#454744",
+                        "on-primary-fixed": "#022100",
+                        "surface-container-high": "#eae8e3",
+                        "error": "#ba1a1a",
+                        "surface-container-low": "#f6f3ee",
+                        "primary-fixed": "#c0f0ad",
+                        "on-tertiary-container": "#fff0e5",
+                        "tertiary-container": "#90663b",
+                        "secondary-fixed-dim": "#c6c7c2",
+                        "on-tertiary-fixed-variant": "#623f18",
+                        "error-container": "#ffdad6",
+                        "primary": "#37602c",
+                        "inverse-primary": "#a4d393",
+                        "primary-fixed-dim": "#a4d393",
+                        "on-secondary-fixed": "#1a1c19",
+                        "surface-dim": "#dcdad5"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-lg": "48px",
+                        "margin-mobile": "16px",
+                        "stack-md": "24px",
+                        "gutter": "24px",
+                        "base": "8px",
+                        "container-max": "1280px",
+                        "stack-sm": "12px",
+                        "margin-desktop": "48px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Manrope"],
+                        "label-sm": ["Work Sans"],
+                        "label-md": ["Work Sans"],
+                        "headline-xl": ["Manrope"],
+                        "body-md": ["Work Sans"],
+                        "body-lg": ["Work Sans"],
+                        "headline-lg": ["Manrope"],
+                        "headline-lg-mobile": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "500" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+
+<body class="bg-surface text-on-surface font-body-md min-h-screen flex flex-col">
+    <!-- Top Navigation Bar -->
+    <header class="bg-surface w-full top-0 sticky z-50">
+        <nav class="flex justify-between items-center h-16 px-margin-desktop w-full max-w-container-max mx-auto">
+            <div
+                class="font-headline-md text-headline-md font-bold text-primary cursor-pointer active:scale-95 transition-transform">
+                WEB STORE ONLINE
+            </div>
+            <div class="hidden md:flex items-center gap-8 font-body-md text-body-md">
+                <a class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="#">Shop</a>
+                <a class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer"
+                    href="#">Sustainability</a>
+                <a class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer"
+                    href="#">Journal</a>
+            </div>
+            <div class="flex items-center gap-base">
+                <span
+                    class="material-symbols-outlined p-2 cursor-pointer transition-transform active:scale-95 text-on-surface-variant hover:text-primary">shopping_bag</span>
+                <span
+                    class="material-symbols-outlined p-2 cursor-pointer transition-transform active:scale-95 text-on-surface-variant hover:text-primary">person</span>
+            </div>
+        </nav>
+    </header>
+    <!-- Page Header Injection Area -->
+    <div class="bg-surface-container-low py-12 border-b border-outline-variant/10" data-component="pageheader"
+        data-page-id="LANGUAGE">
+        <div class="max-w-container-max mx-auto px-margin-desktop">
+            <h1 class="font-headline-xl text-headline-xl text-on-surface">Pilih Bahasa</h1>
+            <p class="font-body-lg text-body-lg text-on-surface-variant mt-2 max-w-2xl">Atur preferensi bahasa Anda
+                untuk pengalaman berbelanja yang lebih personal dan nyaman di WEB STORE ONLINE.</p>
+        </div>
+    </div>
+    <!-- Main Content Area -->
+    <main class="flex-grow flex items-center justify-center py-stack-lg px-margin-mobile">
+        <div
+            class="w-full max-w-4xl bg-surface-container-lowest rounded-xl p-stack-md shadow-sm border border-outline-variant/5">
+            <!-- Language Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 mb-stack-lg">
+                <!-- Bahasa Indonesia -->
+                <button
+                    class="language-card active group relative flex flex-col items-center justify-center p-8 rounded-xl border border-outline-variant hover:border-primary hover:shadow-md hover:scale-105 transition-all duration-300 bg-surface"
+                    onclick="selectLanguage(this)">
+                    <div
+                        class="check-indicator opacity-100 absolute top-4 right-4 text-primary transition-opacity duration-200">
+                        <span class="material-symbols-outlined"
+                            style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                    </div>
+                    <div
+                        class="w-20 h-20 rounded-full mb-4 overflow-hidden border-2 border-surface-container-highest shadow-inner">
+                        <img class="w-full h-full object-cover"
+                            data-alt="A close-up, high-quality studio photograph of a circular flag of Indonesia, featuring a crisp horizontal red and white split. The lighting is soft and even, highlighting the fine texture of the premium fabric. The background is a warm minimalist alabaster, maintaining a clean and serene aesthetic consistent with organic minimalist design."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0GexsoyClkq3qOb5VJJymOJbCcx6cDN_B46Jqn9tc0wSnrnneTotq9jp-v_eb8KsvsCqlJnFcnnHrwm02JEkcMK9E0XX51M3rH8Syqi-lHimNi-cMx-aBkb3kSA3OgeYIE87Kyp-YnoXamc1Bti5V5KeDl16tb9F1cJ9PJrfS4PtD8GOrGCgan09KehZDftPZuJ3FrHxBlXPi3tqDhmfrBaWac_iy8yqCsAfj12VHcfziXI8LalgUNw" />
+                    </div>
+                    <span class="font-headline-md text-headline-md text-on-surface mb-1">Bahasa Indonesia</span>
+                    <span class="font-label-md text-label-md text-on-surface-variant">Indonesia</span>
+                </button>
+                <!-- English -->
+                <button
+                    class="language-card group relative flex flex-col items-center justify-center p-8 rounded-xl border border-outline-variant hover:border-primary hover:shadow-md hover:scale-105 transition-all duration-300 bg-surface"
+                    onclick="selectLanguage(this)">
+                    <div
+                        class="check-indicator opacity-0 absolute top-4 right-4 text-primary transition-opacity duration-200">
+                        <span class="material-symbols-outlined"
+                            style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                    </div>
+                    <div
+                        class="w-20 h-20 rounded-full mb-4 overflow-hidden border-2 border-surface-container-highest shadow-inner">
+                        <img class="w-full h-full object-cover"
+                            data-alt="A high-resolution, circular rendering of the Union Jack flag of the United Kingdom, presented with elegant fabric textures. The deep navy, vibrant red, and crisp white colors are balanced under soft gallery lighting. The overall mood is professional and premium, set against a warm minimalist background of soft sage and alabaster tones."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCS6YZyXuJXIPhhT4DCCOqchWAcvkLCDuPUShB2biLRbnYQlFziGmgl_XT-ZvI3fDE-7GRnkvAQK_5CUL6-WvM5BGNCFlxGFXDk-PtcDHeVYUxDGBmeMGpc8ruR4WaRx_f-C-YDPGZEAwirshiXTRKI9SzZAs6LTSLdO1G-DgriYA8iHdvK1RkyqFp4RxhnYI8ADLV9pmLNdKAauTMeJRrBlnrnZIfnn4NBgDiqyraFqO4ngsp6DAK23w" />
+                    </div>
+                    <span class="font-headline-md text-headline-md text-on-surface mb-1">English</span>
+                    <span class="font-label-md text-label-md text-on-surface-variant">Inggris</span>
+                </button>
+                <!-- Chinese Simplified -->
+                <button
+                    class="language-card group relative flex flex-col items-center justify-center p-8 rounded-xl border border-outline-variant hover:border-primary hover:shadow-md hover:scale-105 transition-all duration-300 bg-surface"
+                    onclick="selectLanguage(this)">
+                    <div
+                        class="check-indicator opacity-0 absolute top-4 right-4 text-primary transition-opacity duration-200">
+                        <span class="material-symbols-outlined"
+                            style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                    </div>
+                    <div
+                        class="w-20 h-20 rounded-full mb-4 overflow-hidden border-2 border-surface-container-highest shadow-inner">
+                        <img class="w-full h-full object-cover"
+                            data-alt="A beautifully composed circular representation of the Chinese flag, with its iconic gold stars on a vibrant red field. The fabric texture is visible and tactile, suggesting high-quality material. The lighting creates a subtle depth and warmth, perfectly aligning with a sophisticated, organic minimalist UI design and a palette of warm earth tones."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPStqI9i8YUZT10PUHrJcvfQDYSLLsRoOFPJfcAZAmfGBS7wonb2wFvVLZTgF-4xT516qfnR8pe3ByCnBxIk9Yb5BLsOO75BDKTjLPRElrHyAwtzkk56fqzfqE9rUuZGf4HH-zzzdG3S9c9Rf843pf8F8ELiXCukMiDEbhZTRyu3Msd_rCqwN6ifG1QJdbqN1NTcu5giRetGC1XiFvaNyZlcyATAkoidunFztIjKKKpK3ZN5N618eIEQ" />
+                    </div>
+                    <span class="font-headline-md text-headline-md text-on-surface mb-1">简体中文</span>
+                    <span class="font-label-md text-label-md text-on-surface-variant">Bahasa Mandarin</span>
+                </button>
+            </div>
+            <!-- Primary Action -->
+            <div class="flex justify-center">
+                <button
+                    class="bg-primary text-on-primary font-headline-md text-headline-md py-4 px-12 rounded-xl shadow-sm hover:shadow-md active:scale-95 transition-all duration-200 w-full sm:w-auto">
+                    Simpan Perubahan
+                </button>
+            </div>
+        </div>
+    </main>
+    <!-- Footer -->
+    <footer class="bg-surface-container w-full py-stack-lg border-t border-outline-variant/10">
+        <div
+            class="flex flex-col md:flex-row justify-between items-center px-margin-desktop w-full max-w-container-max mx-auto gap-gutter">
+            <div class="flex flex-col items-center md:items-start">
+                <div class="font-headline-md text-headline-md font-bold text-primary mb-2">WEB STORE ONLINE</div>
+                <p class="font-label-sm text-label-sm text-on-surface-variant">© 2024 WEB STORE ONLINE. All rights reserved.
+                </p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-6 font-label-md text-label-md text-on-surface-variant">
+                <a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+                <a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+                <a class="hover:text-primary transition-colors" href="#">Shipping Info</a>
+                <a class="hover:text-primary transition-colors" href="#">Contact</a>
+            </div>
+        </div>
+    </footer>
+    <!-- Micro-interactions Script -->
+    <script>
+        function selectLanguage(element) {
+            // Remove active state from all cards
+            document.querySelectorAll('.language-card').forEach(card => {
+                card.classList.remove('active');
+                card.querySelector('.check-indicator').classList.add('opacity-0');
+                card.querySelector('.check-indicator').classList.remove('opacity-100');
+            });
+
+            // Add active state to clicked card
+            element.classList.add('active');
+            element.querySelector('.check-indicator').classList.remove('opacity-0');
+            element.querySelector('.check-indicator').classList.add('opacity-100');
+
+            // Optional: visual feedback
+            console.log('Language selected:', element.querySelector('.font-headline-md').innerText);
+        }
+        document.querySelectorAll('[data-path]').forEach(element => {
+            const key = element.dataset.path;
+            
+            // 1. Tetap pasang atribut href asli agar ramah SEO dan UX (klik kanan open in new tab tetap berfungsi)
+            if (window.PATH && window.PATH[key]) {
+                element.href = window.PATH[key];
+            }
+
+            // 2. Intersepsi aksi klik untuk memicu animasi transisi keluar (Fade Out)
+            element.addEventListener('click', function (e) {
+                const pathKey = this.getAttribute('data-path');
+                const targetUrl = window.PATH ? window.PATH[pathKey] : null; 
+                
+                // Validasi: Pastikan rute target terdaftar dan bukan halaman saat ini
+                if (targetUrl && window.location.pathname !== new URL(targetUrl, window.location.origin).pathname) {
+                    e.preventDefault(); // Tahan pemindahan halaman instan bawaan browser
+                    
+                    // Pasang kelas animasi keluar pada elemen body
+                    document.body.classList.remove("page-transition-active");
+                    document.body.classList.add("page-transition-exit");
+                    
+                    // Eksekusi perpindahan halaman setelah durasi transisi visual selesai (250ms)
+                    setTimeout(() => {
+                        window.location.href = targetUrl;
+                    }, 300); 
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
