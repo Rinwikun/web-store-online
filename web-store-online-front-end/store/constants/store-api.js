@@ -15,8 +15,11 @@
 (function () {
     "use strict";
 
-    const API_BASE_URL = "http://localhost:5000/api";
-    const IMAGE_BASE_URL = "http://localhost:5000/uploads";
+    const API_ORIGIN = ["localhost", "127.0.0.1"].includes(window.location.hostname)
+        ? `http://${window.location.hostname}:5000`
+        : window.location.origin;
+    const API_BASE_URL = `${API_ORIGIN}/api`;
+    const IMAGE_BASE_URL = `${API_ORIGIN}/uploads`;
 
     let categoriesCache = null;
 

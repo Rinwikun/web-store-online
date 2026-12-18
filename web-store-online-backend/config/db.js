@@ -1,77 +1,41 @@
-/**
- * ----------------------------------------------------------------------
- * Web Store Online Backend
- * ----------------------------------------------------------------------
- * File        : config/db.js
- * Description : MongoDB Connection Configuration
- * Architecture: Enterprise Configuration Pattern
- * Sprint      : Sprint 22 - Task 22-09
- * ----------------------------------------------------------------------
- */
+import Admin from '../models/Admin.js';
+import { supabase, throwSupabaseError } from '../database/supabase.js';
+import { ensureStorageBuckets } from '../database/storage.js';
 
-import mongoose from "mongoose";
+let readinessCheck;
 
-/**
- * Connect to MongoDB using Mongoose.
- *
- * Reads MONGO_URI from environment variables.
- * Logs connection status and handles graceful shutdown.
- *
- * @returns {Promise<void>}
- */
 const connectDB = async () => {
-
-    try {
-
-        const uri = process.env.MONGO_URI;
-
-        if (!uri) {
-
-            console.error("[Database] MONGO_URI is not defined in .env");
-            process.exit(1);
-
-        }
-
-        await mongoose.connect(uri);
-
-        console.log(`[Database] MongoDB Connected: ${mongoose.connection.host}`);
-
-        // Auto-seed default superadmin if database has no admin
-        try {
-            const Admin = (await import("../models/Admin.js")).default;
-            const count = await Admin.countDocuments();
-            if (count === 0) {
-                const defaultAdmin = new Admin({
-                    username: "admin",
-                    email: "admin@webstoreonline.com",
-                    password: "admin123",
-                    role: "superadmin"
-                });
-                await defaultAdmin.save();
-                console.log("[Database] Initial superadmin created (admin@webstoreonline.com / admin123)");
+    if (!readinessCheck) {
+        readinessCheck = (async () => {
+            if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
+                throw new Error('Set JWT_SECRET to a random value of at least 32 characters.');
             }
-        } catch (seedErr) {
-            console.warn("[Database] Initial admin check notice:", seedErr.message);
-        }
+            const { error } = await supabase.rpc('count_app_documents', {
+                p_collection: 'admins', p_filter: {},
+            });
+            throwSupabaseError(error, 'Check Supabase schema');
+            await ensureStorageBuckets();
 
-    } catch (error) {
-
-        console.error(`[Database] Connection failed: ${error.message}`);
-        process.exit(1);
-
+            if (await Admin.countDocuments() === 0) {
+                const password = process.env.ADMIN_INITIAL_PASSWORD;
+                if (!password || password.length < 12) {
+                    throw new Error('Set ADMIN_INITIAL_PASSWORD (at least 12 characters) before starting an empty production database.');
+                }
+                await Admin.create({
+                    username: process.env.ADMIN_INITIAL_USERNAME || 'admin',
+                    email: process.env.ADMIN_INITIAL_EMAIL || 'admin@webstoreonline.com',
+                    password,
+                    role: 'superadmin',
+                });
+                console.log('[Database] Initial administrator created from deployment environment.');
+            }
+            console.log('[Database] Supabase Postgres is ready.');
+        })().catch((error) => {
+            readinessCheck = null;
+            throw error;
+        });
     }
-
+    return readinessCheck;
 };
-
-/**
- * Graceful shutdown handler.
- */
-process.on("SIGINT", async () => {
-
-    await mongoose.connection.close();
-    console.log("[Database] MongoDB connection closed (SIGINT).");
-    process.exit(0);
-
-});
 
 export default connectDB;

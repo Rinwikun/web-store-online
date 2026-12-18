@@ -17,6 +17,7 @@
 
 import Order from "../models/Order.js";
 import MasterProduct from "../models/MasterProduct.js";
+import { getOrderProofUrl } from "../database/storage.js";
 
 // ── helpers ───────────────────────────────────────────────────────────────────
 
@@ -49,17 +50,21 @@ export async function getAll(req, res, next) {
             ];
         }
 
-        const [orders, total] = await Promise.all([
+        const [storedOrders, total] = await Promise.all([
             Order.find(filter).sort({ createdAt: -1 }).skip(skip).limit(pageSize).lean(),
             Order.countDocuments(filter),
         ]);
+        const orders = await Promise.all(storedOrders.map(async (order) => ({
+            ...order,
+            transferProof: order.transferProof ? await getOrderProofUrl(order.transferProof) : null,
+        })));
 
         // Stats
-        const stats = await Order.aggregate([
-            { $match: { deletedAt: null } },
-            { $group: { _id: "$orderStatus", count: { $sum: 1 } } },
-        ]);
-        const statMap = Object.fromEntries(stats.map((s) => [s._id, s.count]));
+        const statuses = ["PENDING", "CHECKING", "PROCESSING", "SHIPPING", "COMPLETED", "CANCELLED"];
+        const statusCounts = await Promise.all(statuses.map((orderStatus) =>
+            Order.countDocuments({ deletedAt: null, orderStatus })
+        ));
+        const statMap = Object.fromEntries(statuses.map((orderStatus, index) => [orderStatus, statusCounts[index]]));
 
         return ok(res, {
             orders,
@@ -95,7 +100,10 @@ export async function getById(req, res, next) {
 
         if (!order) return fail(res, "Pesanan tidak ditemukan.", 404);
 
-        return ok(res, order);
+        return ok(res, {
+            ...order,
+            transferProof: order.transferProof ? await getOrderProofUrl(order.transferProof) : null,
+        });
     } catch (err) {
         next(err);
     }
@@ -189,7 +197,9 @@ export async function uploadProof(req, res, next) {
         }
         await order.save();
 
-        return ok(res, order, "Bukti transfer berhasil diunggah.");
+        const responseOrder = order.toObject();
+        responseOrder.transferProof = await getOrderProofUrl(order.transferProof);
+        return ok(res, responseOrder, "Bukti transfer berhasil diunggah.");
     } catch (err) {
         next(err);
     }

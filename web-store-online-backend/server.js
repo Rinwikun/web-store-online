@@ -1,7 +1,7 @@
 // server.js
+import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
-import dotenv from 'dotenv';
 import { globalLimiter } from './middlewares/defender.js';
 import connectDB from './config/db.js';
 import adminRoutes from './routes/adminRoutes.js';
@@ -17,9 +17,6 @@ import helmet from "helmet";
 import morgan from "morgan";
 import compression from "compression";
 import cookieParser from "cookie-parser";
-
-// Load Konfigurasi Lingkungan
-dotenv.config();
 
 const app = express();
 app.use(
@@ -47,6 +44,13 @@ const allowedOrigins = [
     'http://localhost:3000', 'http://127.0.0.1:3000',
     'http://localhost:3001', 'http://127.0.0.1:3001'
 ];
+for (const origin of (process.env.FRONTEND_ORIGINS || '').split(',').map((value) => value.trim()).filter(Boolean)) {
+    allowedOrigins.push(origin);
+}
+for (const variable of ['VERCEL_URL', 'VERCEL_PROJECT_PRODUCTION_URL']) {
+    const domain = process.env[variable];
+    if (domain) allowedOrigins.push(domain.startsWith('http') ? domain : `https://${domain}`);
+}
 const isProductionEnv = process.env.NODE_ENV === 'production';
 const isLocalDevOrigin = (origin) => /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
 app.use(cors({
@@ -69,7 +73,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 
 // 3. Akses Folder Upload Gambar secara Aman (path produk & bukti transfer)
-app.use('/uploads', express.static('uploads'));
+// Product media and order proofs are served from Supabase Storage.
 
 // 4. AKTIFKAN DEFENDER GLOBAL (Memproteksi semua jalur API /api/*)
 app.use('/api/', globalLimiter);
@@ -100,19 +104,13 @@ app.use((req, res) => {
 app.use(ErrorHandlerMiddleware);
 
 
-// Jalankan Mesin Server dalam IIFE async
-// agar connectDB() bisa di-await sebelum server mulai menerima request
-(async () => {
-    // Coba koneksi ke database terlebih dahulu
-    await connectDB();
+export { app, connectDB };
 
-    // Nyalakan server Express setelah proses koneksi selesai
-    // (baik berhasil maupun gagal — server tetap jalan)
-    app.listen(PORT, () => {
-        console.log(`==================================================`);
-        console.log(` 🏢 Server WEB STORE ONLINE Berhasil Mengudara!`);
-        console.log(` 🌐 URL Utama    : http://localhost:${PORT}`);
-        console.log(` 🛡️ Defender State: SEPARATED & ACTIVE`);
-        console.log(`==================================================`);
+if (!process.env.VERCEL && process.env.NODE_ENV !== 'test') {
+    connectDB().then(() => {
+        app.listen(PORT, () => console.log(`[API] web-store-online listening on port ${PORT}`));
+    }).catch((error) => {
+        console.error('[API] Startup failed:', error.message);
+        process.exitCode = 1;
     });
-})();
+}

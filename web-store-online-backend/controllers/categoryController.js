@@ -66,30 +66,11 @@ export async function getAll(req, res, next) {
         // Products may store the category reference in either `categoryId` or `category` field
         // depending on which form field was used when saving.
         const ids = categories.map((c) => c.categoryId);
-        const counts = await MasterProduct.aggregate([
-            {
-                $match: {
-                    deletedAt: null,
-                    $or: [
-                        { categoryId: { $in: ids } },
-                        { category:   { $in: ids } },
-                    ],
-                },
-            },
-            {
-                $group: {
-                    _id: {
-                        $cond: [
-                            { $in: ["$categoryId", ids] },
-                            "$categoryId",
-                            "$category",
-                        ],
-                    },
-                    count: { $sum: 1 },
-                },
-            },
-        ]);
-        const countMap = Object.fromEntries(counts.map((c) => [c._id, c.count]));
+        const counts = await Promise.all(ids.map(async (categoryId) => [categoryId, await MasterProduct.countDocuments({
+            deletedAt: null,
+            $or: [{ categoryId }, { category: categoryId }],
+        })]));
+        const countMap = Object.fromEntries(counts);
 
         const result = categories.map((cat) => ({
             ...cat.toObject(),

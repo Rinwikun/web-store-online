@@ -657,7 +657,7 @@
         };
 
         function loadPaymentInfo() {
-            fetch('http://localhost:5000/api/admin/shop-settings', { headers: { Accept: 'application/json' } })
+            fetch(`${window.WSO_API_ORIGIN}/api/admin/shop-settings`, { headers: { Accept: 'application/json' } })
                 .then(function(res) { return res.ok ? res.json() : null; })
                 .then(function(payload) {
                     const s = payload && payload.data;

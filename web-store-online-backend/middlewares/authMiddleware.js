@@ -15,7 +15,8 @@ export const protect = async (req, res, next) => {
 
     if (token) {
         try {
-            const secret = process.env.JWT_SECRET || 'fallback_secret_for_development_only';
+            const secret = process.env.JWT_SECRET;
+            if (!secret) throw new Error('JWT_SECRET is not configured');
             const decoded = jwt.verify(token, secret);
 
             req.admin = await Admin.findById(decoded.id).select('-password');

@@ -651,7 +651,7 @@
                     Memuat pesanan...
                 </div>`;
                 try {
-                    const res = await fetch("http://localhost:5000/api/admin/orders?limit=200", {
+                    const res = await fetch(`${window.WSO_API_ORIGIN}/api/admin/orders?limit=200`, {
                         headers: { Accept: "application/json" },
                     });
                     const payload = await res.json();

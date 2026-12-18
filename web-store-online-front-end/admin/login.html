@@ -257,6 +257,9 @@
         class="absolute bottom-0 right-1/4 w-[600px] h-[600px] bg-surface-dim/30 rounded-full blur-[150px] -z-10 pointer-events-none">
     </div>
     <script>
+        const API_ORIGIN = ['localhost', '127.0.0.1'].includes(window.location.hostname)
+            ? `http://${window.location.hostname}:5000`
+            : window.location.origin;
         // ── Popup error bergaya (pengganti alert) ──────────────────────────────
         function showErrorPopup(message, title = 'Login Gagal') {
             let overlay = document.getElementById('loginErrorPopup');
@@ -324,7 +327,7 @@
                 const email = document.getElementById('email').value;
                 const password = document.getElementById('password').value;
                 
-                fetch('http://localhost:5000/api/admin/login', {
+                fetch(`${API_ORIGIN}/api/admin/login`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json'
@@ -358,7 +361,7 @@
                 .catch(error => {
                     submitBtn.innerHTML = `<span>Login Sekarang</span><span class="material-symbols-outlined text-[18px]">arrow_forward</span>`;
                     const detail = error && error.message ? `\nDetail: ${error.message}` : '';
-                    showErrorPopup(`Tidak dapat terhubung ke server backend (http://localhost:5000). Pastikan backend sedang berjalan.${detail}`, 'Koneksi Gagal');
+                    showErrorPopup(`Tidak dapat terhubung ke server backend. Pastikan layanan API aktif.${detail}`, 'Koneksi Gagal');
                     console.error('Error:', error);
                 });
             }
@@ -383,7 +386,7 @@
         document.getElementById('forgotPasswordForm').addEventListener('submit', async (event) => {
             event.preventDefault();
             try {
-                const response = await fetch('http://localhost:5000/api/admin/forgot-password', {
+                const response = await fetch(`${API_ORIGIN}/api/admin/forgot-password`, {
                     method: 'POST', headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ email: document.getElementById('resetEmail').value.trim() })
                 });
@@ -398,7 +401,7 @@
         document.getElementById('resetPasswordForm').addEventListener('submit', async (event) => {
             event.preventDefault();
             try {
-                const response = await fetch('http://localhost:5000/api/admin/reset-password', {
+                const response = await fetch(`${API_ORIGIN}/api/admin/reset-password`, {
                     method: 'POST', headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ token: document.getElementById('resetToken').value.trim(), password: document.getElementById('newPassword').value })
                 });

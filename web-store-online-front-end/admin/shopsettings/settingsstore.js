@@ -92,7 +92,7 @@ async function loadSettings() {
     } catch (err) {
         console.warn("Gagal memuat pengaturan toko:", err.message);
         showPopup(
-            "Gagal memuat pengaturan dari server. Pastikan backend berjalan di http://localhost:5000. Detail: " +
+            "Gagal memuat pengaturan dari server. Pastikan layanan API aktif. Detail: " +
                 err.message,
             { title: "Gagal Memuat" }
         );

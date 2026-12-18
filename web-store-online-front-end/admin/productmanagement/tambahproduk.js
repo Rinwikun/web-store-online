@@ -25,7 +25,8 @@ const MEDIA_DEBUG_ENABLED = true;
 let debugPopupTimer;
 
 const escapeHtml = (value) => String(value || "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
-const resolveUrl = (path) => path && (/^(https?:|blob:)/.test(path) ? path : `http://localhost:5000/${String(path).replace(/^\//, "")}`);
+const LOCAL_API_ORIGIN = ['localhost', '127.0.0.1'].includes(window.location.hostname) ? `http://${window.location.hostname}:5000` : window.location.origin;
+const resolveUrl = (path) => path && (/^(https?:|blob:)/.test(path) ? path : `${LOCAL_API_ORIGIN}/${String(path).replace(/^\//, "")}`);
 const field = (name) => form.querySelector(`[name="${name}"]`);
 
 function mediaDebugState() {

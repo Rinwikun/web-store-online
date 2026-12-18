@@ -1,0 +1,11 @@
+{
+  "name": "web-store-online",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "web-store-online-backend"
+  ],
+  "engines": {
+    "node": ">=20"
+  }
+}

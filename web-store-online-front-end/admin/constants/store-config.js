@@ -60,7 +60,11 @@ window.applyStoreName = function (name) {
 // Sinkronkan nama toko dari backend agar perubahan di Pengaturan Toko
 // langsung berlaku global di semua halaman (tanpa edit file manual).
 (function syncStoreNameFromBackend() {
-    fetch("http://localhost:5000/api/admin/shop-settings", {
+    const apiOrigin = ["localhost", "127.0.0.1"].includes(window.location.hostname)
+        ? `http://${window.location.hostname}:5000`
+        : "";
+    window.WSO_API_ORIGIN = apiOrigin || window.location.origin;
+    fetch(`${apiOrigin}/api/admin/shop-settings`, {
         headers: { Accept: "application/json" }
     })
         .then((res) => (res.ok ? res.json() : null))
